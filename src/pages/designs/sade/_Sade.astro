@@ -7,6 +7,7 @@ interface Props { title?: string; here?: 'work' | 'index' | 'about' }
 const { title, here } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const root = `${base}/designs/sade`;
+import Panels from './_Panels.astro';
 ---
 <!doctype html>
 <html lang="en">
@@ -16,6 +17,7 @@ const root = `${base}/designs/sade`;
   <meta name="robots" content="noindex" />
   <title>{title ? `${title} | Studio No Frame` : 'Studio No Frame'}</title>
   <link rel="icon" href={`${base}/favicon.png`} />
+  <script is:inline>document.documentElement.classList.add('s-js');</script>
 </head>
 <body>
   <header class="s-head">
@@ -24,6 +26,7 @@ const root = `${base}/designs/sade`;
       <a href={`${root}/`} class:list={[here === 'work' && 'on']}>Work</a>
       <a href={`${root}/index/`} class:list={[here === 'index' && 'on']}>Index</a>
       <a href={`${root}/about/`} class:list={[here === 'about' && 'on']}>About</a>
+      <button type="button" data-menu>Menu</button>
     </nav>
   </header>
   <main><slot /></main>
@@ -31,7 +34,9 @@ const root = `${base}/designs/sade`;
     <span>Studio No Frame, Berlin</span>
     <a href="mailto:contact@noframe.studio">contact@noframe.studio</a>
     <a href="https://www.instagram.com/studio.no.frame/">Instagram</a>
+    <button type="button" data-reach>Reach out</button>
   </footer>
+  <Panels />
 </body>
 </html>
 
@@ -46,14 +51,54 @@ const root = `${base}/designs/sade`;
   a { color: inherit; text-decoration: none; }
   img { display: block; max-width: 100%; height: auto; }
   .mute { color: var(--mute); }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; letter-spacing: inherit; text-align: left; }
+
+  /* page transition: main fades in on load, out before leaving (JS only) */
+  html.s-js main { opacity: 0; transition: opacity .5s ease; }
+  html.s-js.s-ready main { opacity: 1; }
+  html.s-js.s-leave main { opacity: 0; transition-duration: .35s; }
+  html.s-locked { overflow: hidden; }
 
   .s-head { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: baseline; padding: var(--g); background: var(--paper); }
   .s-head nav { display: flex; gap: 24px; }
-  .s-head nav a { color: var(--mute); transition: color .2s; }
-  .s-head nav a:hover, .s-head nav a.on { color: var(--ink); }
+  .s-head nav a, .s-head nav button { color: var(--mute); transition: color .4s; }
+  .s-head nav a:hover, .s-head nav a.on, .s-head nav button:hover { color: var(--ink); }
 
   .s-foot { display: flex; gap: 24px; flex-wrap: wrap; padding: 120px var(--g) var(--g); color: var(--mute); }
-  .s-foot a:hover { color: var(--ink); }
+  .s-foot a, .s-foot button { color: var(--mute); transition: color .4s; }
+  .s-foot a:hover, .s-foot button:hover { color: var(--ink); }
+
+  /* panels: Menu (full screen) and Reach out (narrow), sliding in from the right */
+  .s-dim { position: fixed; inset: 0; z-index: 8; background: rgba(0,0,0,.12); opacity: 0; transition: opacity .6s ease; }
+  .s-dim.on { opacity: 1; }
+  .s-menu, .s-reach { position: fixed; top: 0; right: 0; bottom: 0; z-index: 9; background: var(--paper); transform: translateX(100%); transition: transform .6s cubic-bezier(.2,.7,.2,1), visibility 0s linear .6s; visibility: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .s-menu.open, .s-reach.open { transform: none; visibility: visible; transition-delay: 0s; }
+  .s-menu { left: 0; }
+  .s-reach { width: min(480px, 100%); }
+  .s-x { position: absolute; top: var(--g); right: var(--g); line-height: 1.4; color: var(--mute); transition: color .4s; }
+  .s-x:hover { color: var(--ink); }
+  .s-menu-in { display: grid; grid-template-columns: 1fr 1fr; gap: var(--g); min-height: 100%; padding: 120px var(--g) var(--g); align-content: start; }
+  .s-menu-main { display: flex; flex-direction: column; align-items: flex-start; gap: .1em; font-size: clamp(28px, 4vw, 52px); line-height: 1.15; letter-spacing: -0.015em; }
+  .s-menu-main a:hover, .s-menu-main button:hover { color: var(--mute); }
+  .s-menu-side { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+  .s-menu-cats { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .s-menu-cats p { margin: 0 0 8px; }
+  .s-menu-cats a:hover { color: var(--mute); }
+  .s-menu-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .s-menu-contact a:hover { color: var(--ink); }
+  /* the lines of the menu follow one another */
+  .s-menu-in a, .s-menu-in button, .s-menu-in p { opacity: 0; transform: translateX(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1), color .4s; }
+  .s-menu.open .s-menu-in a, .s-menu.open .s-menu-in button, .s-menu.open .s-menu-in p { opacity: 1; transform: none; transition-delay: calc(.15s + var(--i, 0) * .06s), calc(.15s + var(--i, 0) * .06s), 0s; }
+  .s-reach-in { padding: 120px var(--g) var(--g); max-width: 34em; }
+  .s-reach-in p { margin: 0 0 1.4em; }
+  .s-reach-in a { transition: color .4s; }
+  .s-reach-in a:hover { color: var(--mute); }
+  .s-reach-in .mute a:hover { color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.s-js main, .s-dim, .s-menu, .s-reach, .s-menu-in a, .s-menu-in button, .s-menu-in p, .s-head nav a, .s-foot a, .s-foot button, .s-x { transition: none !important; }
+    .s-menu-in a, .s-menu-in button, .s-menu-in p { transition-delay: 0s !important; }
+  }
 
   /* work: two columns of large photographs, title and place under each */
   .s-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px var(--g); padding: 40px var(--g) 0; align-items: start; }
@@ -90,6 +135,10 @@ const root = `${base}/designs/sade`;
 
   @media (max-width: 760px) {
     :root { --g: 16px; }
+    .s-head nav { gap: 16px; }
+    .s-menu-in { grid-template-columns: 1fr; padding-top: 96px; gap: 56px; }
+    .s-menu-side { gap: 40px; }
+    .s-reach-in { padding-top: 96px; }
     .s-grid, .s-pj-top, .s-about { grid-template-columns: 1fr; }
     .s-grid { gap: 48px; }
     .s-index a { grid-template-columns: 1fr 6ch; }

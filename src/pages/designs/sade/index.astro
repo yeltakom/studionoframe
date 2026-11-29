@@ -21,13 +21,14 @@ const rhythm = ['full', 'full', 'r', 'full', 'l', 'full', 'full', 'c'];
   </div>
 </Sade>
 <style>
-  .ev-line { max-width: 30em; margin: 0; opacity: 0; transform: translateY(16px); animation: ev-in 1s .1s cubic-bezier(.2,.7,.2,1) forwards; padding: 80px var(--g) 140px; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.2; letter-spacing: -0.01em; }
+  .ev-line { max-width: 30em; margin: 0; padding: 80px var(--g) 140px; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.2; letter-spacing: -0.01em; }
   .ev-ab { display: grid; gap: 140px; padding: 0 var(--g); }
-  .ev-ab a { display: block; opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
-  .ev-ab a.in { opacity: 1; transform: none; }
+  html.s-js .ev-line:not(.in), html.s-js .ev-ab a:not(.in) { opacity: 0; transform: translateY(40px); }
+  .ev-line, .ev-ab a { transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .ev-ab a { display: block; transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
   .ev-ab a p { transition: transform .5s ease; }
   .ev-ab a:hover p { transform: translateX(6px); }
-  @media (prefers-reduced-motion: reduce) { .ev-ab a { opacity: 1; transform: none; transition: none; } }
+  @media (prefers-reduced-motion: reduce) { html.s-js .ev-line:not(.in), html.s-js .ev-ab a:not(.in) { opacity: 1; transform: none; } .ev-line, .ev-ab a { transition: none; } }
   .ev-ab img { width: 100%; max-height: 92vh; object-fit: contain; object-position: left top; transition: opacity .6s; }
   .ev-ab a:hover img { opacity: .9; }
   .ev-ab p { margin: 12px 0 0; }
@@ -36,9 +37,14 @@ const rhythm = ['full', 'full', 'r', 'full', 'l', 'full', 'full', 'c'];
   .ev-ab .c { width: 42%; margin: 0 auto; }
   .ev-ab .r img, .ev-ab .l img, .ev-ab .c img { object-position: left top; }
   @media (max-width: 760px) { .ev-line { padding: 40px var(--g) 60px; } .ev-ab { gap: 56px; } .ev-ab a { width: 100% !important; margin: 0 !important; } }
-  @keyframes ev-in { to { opacity: 1; transform: none; } }
 </style>
 <script>
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-  document.querySelectorAll('.ev-ab a').forEach((a) => io.observe(a));
+  /* reveal on entering the viewport; a manual check covers browsers that
+     delay IntersectionObserver until the first scroll */
+  const els = [...document.querySelectorAll('.ev-line, .ev-ab a')];
+  const show = (el: Element) => el.classList.add('in');
+  const check = () => { const h = innerHeight; els.forEach((el) => { if (el.classList.contains('in')) return; const r = el.getBoundingClientRect(); if (r.top < h * 0.92 && r.bottom > 0) show(el); }); };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach((el) => io.observe(el));
+  check(); requestAnimationFrame(check); addEventListener('load', check); addEventListener('scroll', check, { passive: true }); addEventListener('resize', check);
 </script>

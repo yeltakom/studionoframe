@@ -1,0 +1,106 @@
+---
+/* The two sliding panels of the sade shell: the full-screen Menu and the
+   narrower Reach out. Markup only; styles live in _Sade.astro, behaviour in
+   the script below. Both start off-screen to the right (translateX) and
+   slide in over .6s; the lines of the menu follow one after another. */
+import { CATEGORIES } from '../../../lib/categories';
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const root = `${base}/designs/sade`;
+---
+<div class="s-dim" data-close hidden></div>
+
+<section class="s-menu" id="s-menu" aria-hidden="true" aria-label="Menu">
+  <button type="button" class="s-x" data-close>Close</button>
+  <div class="s-menu-in">
+    <nav class="s-menu-main" aria-label="Pages">
+      <a href={`${root}/`} style="--i:0">Work</a>
+      <a href={`${root}/index/`} style="--i:1">Index</a>
+      <a href={`${root}/about/`} style="--i:2">About</a>
+      <button type="button" data-reach style="--i:3">Contact</button>
+    </nav>
+    <div class="s-menu-side">
+      <div class="s-menu-cats">
+        <p class="mute" style="--i:4">Practice</p>
+        {CATEGORIES.map((c, i) => <a href={`${root}/index/#${c.key}`} style={`--i:${5 + i}`}>{c.title}</a>)}
+      </div>
+      <div class="s-menu-contact mute">
+        <a href="mailto:contact@noframe.studio" style={`--i:${6 + CATEGORIES.length}`}>contact@noframe.studio</a>
+        <a href="https://www.instagram.com/studio.no.frame/" style={`--i:${7 + CATEGORIES.length}`}>Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s-reach" id="s-reach" aria-hidden="true" aria-label="Reach out">
+  <button type="button" class="s-x" data-close>Close</button>
+  <div class="s-reach-in">
+    <p>Studio No Frame, Berlin. For exhibition architecture, production and curation, write with the exhibition, the venue and the dates. We reply with the full portfolio.</p>
+    <p><a href="mailto:contact@noframe.studio">contact@noframe.studio</a><br /><a href="https://www.instagram.com/studio.no.frame/">Instagram</a></p>
+    <p class="mute">Looking for an internship? <a href={`${base}/internships`}>Read the internships page.</a></p>
+  </div>
+</section>
+
+<script>
+  const html = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const menu = document.getElementById('s-menu')!;
+  const reach = document.getElementById('s-reach')!;
+  const dim = document.querySelector<HTMLElement>('.s-dim')!;
+  let openEl: HTMLElement | null = null;
+  let lastFocus: HTMLElement | null = null;
+
+  function show(panel: HTMLElement) {
+    if (openEl && openEl !== panel) hide(openEl, true);
+    openEl = panel;
+    lastFocus = document.activeElement as HTMLElement;
+    dim.hidden = false;
+    requestAnimationFrame(() => { dim.classList.add('on'); panel.classList.add('open'); });
+    panel.setAttribute('aria-hidden', 'false');
+    html.classList.add('s-locked');
+    panel.querySelector<HTMLElement>('.s-x')?.focus({ preventScroll: true });
+  }
+  function hide(panel: HTMLElement, keepDim = false) {
+    panel.classList.remove('open');
+    panel.setAttribute('aria-hidden', 'true');
+    if (panel === openEl) openEl = null;
+    if (!keepDim) {
+      dim.classList.remove('on');
+      html.classList.remove('s-locked');
+      const done = () => { if (!openEl) dim.hidden = true; };
+      reduce ? done() : setTimeout(done, 600);
+      lastFocus?.focus({ preventScroll: true });
+    }
+  }
+  const closeAll = () => { if (openEl) hide(openEl); };
+
+  (window as any).sadeMenu = () => show(menu);
+  (window as any).sadeReachOut = () => show(reach);
+
+  document.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-menu],[data-reach],[data-close]');
+    if (!t) return;
+    e.preventDefault();
+    if (t.hasAttribute('data-close')) closeAll();
+    else if (t.hasAttribute('data-menu')) show(menu);
+    else show(reach);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+
+  /* page transitions: fade main out before leaving for another sade page */
+  const root = menu.querySelector('a')!.getAttribute('href')!; // `${base}/designs/sade/`
+  html.classList.add('s-ready');
+  addEventListener('pageshow', (e) => { if (e.persisted) { html.classList.remove('s-leave'); html.classList.add('s-ready'); closeAll(); } });
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as HTMLElement).closest('a');
+    if (!a || a.target || a.hasAttribute('download') || !a.href) return;
+    const u = new URL(a.href);
+    if (u.origin !== location.origin || !u.pathname.startsWith(root)) return;
+    if (u.pathname === location.pathname && u.hash) { closeAll(); return; }
+    e.preventDefault();
+    if (reduce) { location.href = a.href; return; }
+    closeAll();
+    html.classList.add('s-leave');
+    setTimeout(() => { location.href = a.href; }, 380);
+  });
+</script>

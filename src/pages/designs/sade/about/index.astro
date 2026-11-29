@@ -91,9 +91,9 @@ const strip = all.filter((p) => p.data.cover).slice(0, 10);
   </section>
 </Sade>
 <style>
-  .rv { opacity: 0; transform: translateY(32px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
-  .rv.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+  html.s-js .rv:not(.in) { opacity: 0; transform: translateY(32px); }
+  .rv { transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  @media (prefers-reduced-motion: reduce) { html.s-js .rv:not(.in) { opacity: 1; transform: none; } .rv { transition: none; } }
 
   .ab-top { padding: 80px var(--g) 140px; }
   .ab-big { max-width: 22em; margin: 0; font-size: clamp(28px, 4vw, 56px); line-height: 1.08; letter-spacing: -0.02em; }
@@ -137,6 +137,12 @@ const strip = all.filter((p) => p.data.cover).slice(0, 10);
   }
 </style>
 <script>
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
-  document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+  /* reveal on entering the viewport; a manual check covers browsers that
+     delay IntersectionObserver until the first scroll */
+  const els = [...document.querySelectorAll('.rv')];
+  const show = (el: Element) => el.classList.add('in');
+  const check = () => { const h = innerHeight; els.forEach((el) => { if (el.classList.contains('in')) return; const r = el.getBoundingClientRect(); if (r.top < h * 0.92 && r.bottom > 0) show(el); }); };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach((el) => io.observe(el));
+  check(); requestAnimationFrame(check); addEventListener('load', check); addEventListener('scroll', check, { passive: true }); addEventListener('resize', check);
 </script>

@@ -1,4 +1,10 @@
 ---
+/* Project page of the "Sade" trial: title, one lead photograph across the
+   page, text beside the facts, then the photographs (landscape ones full
+   width, upright ones half width, left and right in turn), the drawings as
+   a block of their own at the end, previous and next. Every image keeps its
+   own proportions; nothing is cropped. Styles live in this file so the shell
+   can change without touching the page. */
 import { render } from 'astro:content';
 import Sade from './_Sade.astro';
 import { getCatalogue } from '../../../lib/categories';
@@ -6,48 +12,252 @@ import { srcset, dims } from '../../../lib/img';
 
 export async function getStaticPaths() {
   const works = (await getCatalogue('en')).sort((a, b) => b.year - a.year || a.data.order - b.data.order);
-  return works.map((p, i) => ({ params: { slug: p.id }, props: { p, next: works[i + 1] ?? works[0] } }));
+  return works.map((p, i) => ({
+    params: { slug: p.id },
+    props: { p, prev: works[(i - 1 + works.length) % works.length], next: works[(i + 1) % works.length] },
+  }));
 }
-const { p, next } = Astro.props;
+const { p, prev, next } = Astro.props;
 const d = p.data;
 const { Content } = await render(p.entry);
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
-const caps = d.captions as { image: string; text: string; credit: string }[];
-const capOf = (src: string) => caps.find((c) => c.image === src)?.text ?? '';
-/* landscape photographs and drawings run full width; upright ones take half
-   the page, alternating left and right */
+const root = `${base}/designs/sade`;
+
+type Cap = { image: string; text: string; credit: string };
+const caps = (d.captions ?? []) as Cap[];
+const capOf = (src: string) => caps.find((c) => c.image === src || src.endsWith(c.image) || c.image.endsWith(src.split('/').pop() ?? '#'));
+const caption = (src: string) => {
+  const c = capOf(src);
+  const text = (c?.text || '').trim();
+  const generic = !text || /^(installation view|ausstellungsansicht)$/i.test(text);
+  const credit = (c?.credit || d.photo || '').trim();
+  return { text: generic ? '' : text, credit };
+};
+const alt = (src: string) => caption(src).text || `${d.title}, ${d.venue}`;
+
+/* the cover leads; drawings (…-dwg-NN) leave the photographs and gather at the end */
+const all = [...new Set(d.images as string[])];
+const isDwg = (src: string) => /-dwg-/.test(src);
+const lead: string | undefined = d.cover || all.find((s) => !isDwg(s));
+const photos = all.filter((s) => s !== lead && !isDwg(s));
+const drawings = all.filter(isDwg);
 let side = 0;
-const ims = [...new Set(d.images as string[])].map((src) => {
+const shots = photos.map((src) => {
   const { w, h } = dims(src);
   const half = w / h < 1.1;
-  return { src, w, h, half, right: half ? side++ % 2 === 1 : false };
+  return { src, w, h, half, right: half && side++ % 2 === 1 };
 });
-const facts = [
+const facts: [string, string | undefined][] = [
   ['Venue', d.venue], [d.dates ? 'Dates' : 'Year', d.dates || d.year], ['Role', d.role],
   ['Curator', d.curator], ['Artists', d.artists], ['Team', d.team], ['Photography', d.photo],
-].filter(([, v]) => v);
+];
+const shown = facts.filter(([, v]) => v);
+const total = (lead ? 1 : 0) + photos.length + drawings.length;
 ---
 <Sade title={d.title} here="work">
-  <section class="s-pj-top">
-    <div>
+  <article class="sp">
+    <header class="sp-head">
       <h1>{d.title}</h1>
-      <p class="mute" style="margin:0">{d.venue}, {d.year}</p>
-      <div class="s-text"><Content /></div>
-    </div>
-    <dl class="s-facts">
-      {facts.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
-    </dl>
-  </section>
-  <div class="s-ims">
-    {ims.map((m, i) => (
-      <figure class:list={[m.half && 'half', m.right && 'r']}>
-        <img src={`${base}${m.src}`} srcset={srcset(base, m.src)} sizes={m.half ? '50vw' : '100vw'} width={m.w} height={m.h} alt={capOf(m.src) || d.title} loading={i ? 'lazy' : undefined} decoding="async" />
-        {capOf(m.src) && <figcaption>{capOf(m.src)}</figcaption>}
+      <p class="mute">{d.venue}, {d.year}</p>
+    </header>
+
+    {lead && (() => { const c = caption(lead); const { w, h } = dims(lead); return (
+      <figure class="sp-fig sp-lead in">
+        <img src={`${base}${lead}`} srcset={srcset(base, lead)} sizes="100vw" width={w} height={h} alt={alt(lead)} fetchpriority="high" decoding="async" />
+        {(c.text || c.credit) && <figcaption>{c.text}{c.text && c.credit && ' · '}{c.credit}</figcaption>}
       </figure>
-    ))}
-  </div>
-  <nav class="s-next">
-    <a href={`${base}/designs/sade/`} class="mute">All work</a>
-    <a href={`${base}/designs/sade/${next.id}/`}>Next: {next.data.title}</a>
-  </nav>
+    ); })()}
+
+    <section class="sp-body sp-up">
+      <div class="sp-text"><Content /></div>
+      <dl class="sp-facts">
+        {shown.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+      </dl>
+    </section>
+
+    {shots.length > 0 && (
+      <div class="sp-ims">
+        {shots.map((m) => { const c = caption(m.src); return (
+          <figure class:list={['sp-fig', 'sp-up', m.half && 'half', m.right && 'r']}>
+            <img src={`${base}${m.src}`} srcset={srcset(base, m.src)} sizes={m.half ? '(min-width: 761px) 50vw, 100vw' : '100vw'} width={m.w} height={m.h} alt={alt(m.src)} loading="lazy" decoding="async" />
+            {(c.text || c.credit) && <figcaption>{c.text}{c.text && c.credit && ' · '}{c.credit}</figcaption>}
+          </figure>
+        ); })}
+      </div>
+    )}
+
+    {drawings.length > 0 && (
+      <section class="sp-dwg">
+        <h2 class="mute sp-up">Drawings</h2>
+        <div class="sp-dwg-list">
+          {drawings.map((src) => { const c = caption(src); const { w, h } = dims(src); return (
+            <figure class="sp-fig sp-up">
+              <img src={`${base}${src}`} srcset={srcset(base, src)} sizes="(min-width: 761px) 75vw, 100vw" width={w} height={h} alt={alt(src)} loading="lazy" decoding="async" />
+              {(c.text || c.credit) && <figcaption>{c.text}{c.text && c.credit && ' · '}{c.credit}</figcaption>}
+            </figure>
+          ); })}
+        </div>
+      </section>
+    )}
+
+    <nav class="sp-nav">
+      <a href={`${root}/${prev.id}/`}><span class="mute">Previous</span>{prev.data.title}</a>
+      <a href={`${root}/`} class="mute sp-all">All work</a>
+      <a href={`${root}/${next.id}/`} class="nx"><span class="mute">Next</span>{next.data.title}</a>
+    </nav>
+  </article>
+
+  {total > 0 && (
+    <div class="sp-lb" id="sp-lb" hidden role="dialog" aria-modal="true" aria-label={d.title}>
+      <button type="button" class="sp-lb-x" aria-label="Close">Close</button>
+      <figure><img alt="" /><figcaption></figcaption></figure>
+      <div class="sp-lb-bar">
+        <button type="button" class="sp-lb-p" aria-label="Previous">←</button>
+        <span class="sp-lb-c"></span>
+        <button type="button" class="sp-lb-n" aria-label="Next">→</button>
+      </div>
+    </div>
+  )}
 </Sade>
+
+<style is:global>
+  .sp { padding: 40px 0 0; }
+  .sp-head { padding: 0 var(--g) 32px; }
+  .sp-head h1 { font: inherit; margin: 0; }
+  .sp-head p { margin: 0; }
+
+  /* figures: the image at its own proportions, the caption in grey under it */
+  .sp-fig { margin: 0; }
+  .sp-fig img { width: 100%; cursor: zoom-in; }
+  .sp-fig figcaption { margin-top: 10px; color: var(--mute); max-width: 44em; transition: transform .5s ease; }
+  .sp-fig:hover figcaption { transform: translateX(6px); }
+  .sp-lead { padding: 0 var(--g); }
+  .sp-lead img { max-height: 92vh; object-fit: contain; object-position: left top; }
+
+  /* text left, facts right */
+  .sp-body { display: grid; grid-template-columns: 1fr 1fr; gap: 40px var(--g); padding: 100px var(--g) 140px; align-items: start; }
+  .sp-text { max-width: 36em; }
+  .sp-text p { margin: 0 0 1em; }
+  .sp-text p:last-child { margin-bottom: 0; }
+  .sp-facts { margin: 0; }
+  .sp-facts div { display: grid; grid-template-columns: 9em 1fr; gap: 2px var(--g); margin-bottom: 2px; }
+  .sp-facts dt { color: var(--mute); }
+  .sp-facts dd { margin: 0; }
+
+  /* photographs: landscape full width, upright half width, left and right in turn */
+  .sp-ims { display: grid; gap: 100px; padding: 0 var(--g); }
+  .sp-ims .sp-fig img { max-height: 92vh; object-fit: contain; object-position: left top; }
+  .sp-ims .half { width: calc(50% - var(--g) / 2); }
+  .sp-ims .half.r { margin-left: auto; }
+
+  /* drawings: a block of their own, the label left, the sheets right */
+  .sp-dwg { display: grid; grid-template-columns: 1fr 3fr; gap: 40px var(--g); padding: 160px var(--g) 0; align-items: start; }
+  .sp-dwg h2 { font: inherit; margin: 0; position: sticky; top: 64px; }
+  .sp-dwg-list { display: grid; gap: 80px; }
+  .sp-dwg-list .sp-fig img { max-height: 92vh; object-fit: contain; object-position: left top; }
+
+  /* previous, all, next */
+  .sp-nav { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--g); padding: 160px var(--g) 0; align-items: end; }
+  .sp-nav a span { display: block; }
+  .sp-nav a.nx { text-align: right; }
+  .sp-nav a:hover { color: var(--mute); }
+  .sp-nav a.sp-all:hover { color: var(--ink); }
+
+  /* motion: a soft rise on scroll; the lead photograph is there at once */
+  .sp-up { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .sp-up.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .sp-up { opacity: 1; transform: none; transition: none; }
+    .sp-fig figcaption { transition: none; }
+    .sp-fig:hover figcaption { transform: none; }
+  }
+
+  /* the lightbox: dark ground, the image whole, caption and counter under it */
+  .sp-lb { position: fixed; inset: 0; z-index: 20; background: #111; color: #fff; display: grid; grid-template-rows: 1fr auto; padding: var(--g); touch-action: pan-y; user-select: none; }
+  .sp-lb[hidden] { display: none; }
+  .sp-lb figure { margin: 0; min-height: 0; display: grid; grid-template-rows: 1fr auto; gap: 14px; }
+  .sp-lb figure img { width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: center; }
+  .sp-lb figcaption { color: #8a8a8a; text-align: center; max-width: 44em; margin: 0 auto; }
+  .sp-lb figcaption:empty { display: none; }
+  .sp-lb button { font: inherit; color: #8a8a8a; background: none; border: 0; padding: 0; cursor: pointer; }
+  .sp-lb button:hover { color: #fff; }
+  .sp-lb button:focus { outline: none; }
+  .sp-lb button:focus-visible { color: #fff; }
+  .sp-lb-x { position: absolute; top: var(--g); right: var(--g); z-index: 1; }
+  .sp-lb-bar { display: flex; justify-content: center; gap: 32px; padding-top: 24px; color: #8a8a8a; font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 760px) {
+    .sp { padding-top: 24px; }
+    .sp-body { grid-template-columns: 1fr; padding: 56px var(--g) 80px; }
+    .sp-ims { gap: 40px; }
+    .sp-ims .half { width: 100%; margin-left: 0; }
+    .sp-dwg { grid-template-columns: 1fr; padding-top: 80px; gap: 24px; }
+    .sp-dwg h2 { position: static; }
+    .sp-dwg-list { gap: 40px; }
+    .sp-facts div { grid-template-columns: 1fr; gap: 0; margin-bottom: 14px; }
+    .sp-nav { grid-template-columns: 1fr; gap: 24px; padding-top: 80px; }
+    .sp-nav a.nx { text-align: left; }
+    .sp-nav .sp-all { order: 3; }
+    .sp-lb-x { top: 14px; right: var(--g); }
+  }
+</style>
+
+<script is:inline>
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* rise on scroll */
+  const ups = [...document.querySelectorAll('.sp-up')];
+  if (still || !('IntersectionObserver' in window)) ups.forEach((el) => el.classList.add('in'));
+  else {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+    ups.forEach((el) => io.observe(el));
+    /* what is already on screen rises at once, even before the observer wakes */
+    const seen = () => ups.forEach((el) => { if (!el.classList.contains('in') && el.getBoundingClientRect().top < innerHeight * 0.9) el.classList.add('in'); });
+    requestAnimationFrame(seen); addEventListener('load', seen, { once: true });
+  }
+
+  /* lightbox */
+  const box = document.getElementById('sp-lb');
+  if (!box) return;
+  const imgs = [...document.querySelectorAll('.sp-fig img')];
+  const big = box.querySelector('img'), cap = box.querySelector('figcaption'), count = box.querySelector('.sp-lb-c');
+  const pad = (n) => String(n).padStart(2, '0');
+  let i = 0, last = null;
+  const show = (n, dir) => {
+    i = (n + imgs.length) % imgs.length;
+    const src = imgs[i];
+    big.src = src.getAttribute('src'); big.alt = src.alt;
+    const fc = src.closest('figure')?.querySelector('figcaption');
+    cap.textContent = fc ? fc.textContent.trim() : '';
+    count.textContent = `${pad(i + 1)} / ${pad(imgs.length)}`;
+    if (dir && !still) big.animate([{ transform: `translateX(${dir * 2}rem)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 400, easing: 'ease' });
+  };
+  const open = (n) => {
+    last = document.activeElement; show(n, 0); box.hidden = false; document.documentElement.style.overflow = 'hidden';
+    if (!still) box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease' });
+    box.querySelector('.sp-lb-x').focus();
+  };
+  const close = () => { box.hidden = true; document.documentElement.style.overflow = ''; last?.focus?.(); };
+  imgs.forEach((im, n) => {
+    im.tabIndex = 0; im.setAttribute('role', 'button');
+    im.addEventListener('click', () => open(n));
+    im.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(n); } });
+  });
+  box.querySelector('.sp-lb-x').addEventListener('click', close);
+  box.querySelector('.sp-lb-p').addEventListener('click', () => show(i - 1, -1));
+  box.querySelector('.sp-lb-n').addEventListener('click', () => show(i + 1, 1));
+  document.addEventListener('keydown', (e) => {
+    if (box.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight') show(i + 1, 1);
+    if (e.key === 'ArrowLeft') show(i - 1, -1);
+  });
+  let x0 = null;
+  box.addEventListener('pointerdown', (e) => { if (e.target.tagName !== 'BUTTON') x0 = e.clientX; });
+  box.addEventListener('pointerup', (e) => {
+    if (x0 === null) return; const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) dx < 0 ? show(i + 1, 1) : show(i - 1, -1);
+    else if (e.target === box || e.target === big) close();
+  });
+})();
+</script>
