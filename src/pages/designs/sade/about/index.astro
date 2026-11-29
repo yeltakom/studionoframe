@@ -1,17 +1,130 @@
 ---
+/* About, in the sade language: a large statement, then sections that rise
+   in as you scroll — what we do (the five kinds of work with their
+   projects), institutions and artists, the studio and team, contact. */
 import Sade from '../_Sade.astro';
+import { getCatalogue, CATEGORIES } from '../../../../lib/categories';
+import { srcset } from '../../../../lib/img';
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const all = await getCatalogue('en');
+const byCat = CATEGORIES.map((c) => ({ c, works: all.filter((p) => p.cat.key === c.key).sort((a, b) => b.year - a.year) })).filter((g) => g.works.length);
+const institutions = ['Haus der Kulturen der Welt', 'Istanbul Foundation for Culture and Arts (İKSV)', 'Istanbul Modern', 'Museum Ludwig', 'MAXXI Rome', 'Pera Museum', 'SALT', 'La Biennale di Venezia', 'Istanbul Biennial', 'Istanbul Design Biennial', 'Timișoara Biennial'];
+const artists = ['Abbas Zahedi', 'Ahmet Öğüt', 'Amy Lien & Enzo Camacho', 'Ayşe Erkmen', 'Füsun Onur', 'Gülsün Karamustafa', 'Leman Darıcıoğlu', 'Monira Al Qadiri', 'Raul Walch', 'Tomás Saraceno'];
+const former = ['Ece Aktuğ', 'Gökalp Alaca', 'Ali Haydar Ararut', 'Elif Çak', 'Selin Doğaner', 'Bengü Erdem', 'Pelin Gezer', 'Nisa Gökgöz', 'İdil Gökgöz', 'Deniz İnal', 'Serap Kaçmaz', 'Utku Kan', 'Melisa Karataş', 'Yesol Kim', 'Emek Şayan', 'Elif Tan'];
+const strip = all.filter((p) => p.data.cover).slice(0, 10);
 ---
 <Sade title="About" here="about">
-  <div class="s-about">
-    <div>
-      <p>Studio No Frame designs exhibition architecture for exhibitions of contemporary art, architecture and research. The studio is based in Berlin and works with curators, artists, institutions, project spaces and universities.</p>
-      <p>The work covers exhibition architecture, production, artist collaborations, spatial research and curation. Each project starts from the curatorial concept and the existing building: the route through the rooms, how works are seen and read, and what can be reused or taken apart afterwards.</p>
+  <section class="ab-top rv">
+    <p class="ab-big">Studio No Frame designs exhibition architecture for exhibitions of contemporary art, architecture and research.</p>
+    <p class="ab-sub">Based in Berlin. Working with curators, artists, institutions, project spaces and universities.</p>
+  </section>
+
+  <section class="ab-sec rv">
+    <h2>Approach</h2>
+    <div class="ab-two">
+      <p>Each project starts from the curatorial concept and the existing building: the route through the rooms, how works are seen and read, and what can be reused or taken apart afterwards.</p>
+      <p>The work covers exhibition architecture, production, artist collaborations, spatial research and curation. Drawings, models and site work are done in the studio; the team changes with each exhibition.</p>
     </div>
-    <div>
-      <p class="mute">Institutions and artists</p>
-      <p>Haus der Kulturen der Welt, Istanbul Foundation for Culture and Arts (İKSV), Istanbul Modern, Museum Ludwig, MAXXI Rome, Pera Museum, SALT, La Biennale di Venezia, the Istanbul Biennial, the Istanbul Design Biennial and the Timișoara Biennial. Artists we have worked with include Abbas Zahedi, Ahmet Öğüt, Amy Lien &amp; Enzo Camacho, Ayşe Erkmen, Füsun Onur, Gülsün Karamustafa, Leman Darıcıoğlu, Monira Al Qadiri, Raul Walch and Tomás Saraceno.</p>
-      <p class="mute">Studio</p>
-      <p>Led by Yelta Köm (b. 1986, Istanbul), architect and artist.</p>
+  </section>
+
+  <div class="ab-strip rv" aria-hidden="true">
+    <div class="ab-strip-track">
+      {[...strip, ...strip].map((p) => (
+        <img src={`${base}${p.data.cover}`} srcset={srcset(base, p.data.cover)} sizes="30vw" alt="" loading="lazy" decoding="async" />
+      ))}
     </div>
   </div>
+
+  <section class="ab-sec rv">
+    <h2>What we do</h2>
+    <div class="ab-cats">
+      {byCat.map(({ c, works }) => (
+        <div class="ab-cat">
+          <h3>{c.title} <span class="mute">{works.length}</span></h3>
+          <p class="mute">{c.line}</p>
+          <ul>{works.map((p) => <li><a href={`${base}/designs/sade/${p.id}/`}>{p.data.title}<span class="mute"> {p.year}</span></a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="ab-sec rv">
+    <h2>Institutions</h2>
+    <ul class="ab-cloud">{institutions.map((n) => <li>{n}</li>)}</ul>
+    <h2>Artists we have worked with</h2>
+    <ul class="ab-cloud">{artists.map((n) => <li>{n}</li>)}</ul>
+  </section>
+
+  <section class="ab-sec rv">
+    <h2>Studio</h2>
+    <div class="ab-two">
+      <div>
+        <p>The studio is led by <strong>Yelta Köm</strong> (b. 1986, Istanbul), architect and artist. He studied architecture at Yıldız Technical University in Istanbul and at the Städelschule in Frankfurt am Main. Biography and artistic work: <a href="https://yeltakom.info">yeltakom.info</a>.</p>
+      </div>
+      <div>
+        <p class="mute">Current team</p>
+        <p>Kubilay Ercelep</p>
+        <p class="mute">Former team and collaborators</p>
+        <p>{former.join(', ')}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-sec ab-contact rv">
+    <h2>Working with us</h2>
+    <div class="ab-two">
+      <p>To see the full portfolio or to discuss a project, write to <a href="mailto:contact@noframe.studio">contact@noframe.studio</a>. Internships: see the <a href={`${base}/internships`}>internships page</a>.</p>
+      <p>Studio No Frame<br />Berlin<br /><a href="https://www.instagram.com/studio.no.frame/">Instagram</a></p>
+    </div>
+  </section>
 </Sade>
+<style>
+  .rv { opacity: 0; transform: translateY(32px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+
+  .ab-top { padding: 80px var(--g) 140px; }
+  .ab-big { max-width: 22em; margin: 0; font-size: clamp(28px, 4vw, 56px); line-height: 1.08; letter-spacing: -0.02em; }
+  .ab-sub { max-width: 40em; margin: 32px 0 0; color: var(--mute); font-size: clamp(16px, 1.5vw, 20px); }
+
+  .ab-sec { display: grid; grid-template-columns: 1fr 3fr; gap: var(--g); padding: 0 var(--g) 140px; }
+  .ab-sec h2 { grid-column: 1; margin: 0; font: inherit; color: var(--mute); }
+  .ab-sec > :not(h2) { grid-column: 2; }
+  .ab-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--g); }
+  .ab-two p { max-width: 34em; margin: 0 0 1em; }
+  .ab-sec a { text-decoration: underline; text-underline-offset: .15em; text-decoration-color: #bbb; }
+  .ab-sec a:hover { text-decoration-color: var(--ink); }
+
+  .ab-cats { display: grid; grid-template-columns: 1fr 1fr; gap: 56px var(--g); }
+  .ab-cat h3 { margin: 0 0 6px; font: inherit; }
+  .ab-cat > p { max-width: 30em; margin: 0 0 14px; }
+  .ab-cat ul { list-style: none; margin: 0; padding: 0; }
+  .ab-cat li a { display: inline-block; text-decoration: none; padding: 2px 0; transition: transform .4s ease; }
+  .ab-cat li a:hover { transform: translateX(6px); }
+
+  .ab-cloud { list-style: none; margin: 0 0 56px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 0; font-size: clamp(20px, 2.4vw, 30px); line-height: 1.2; letter-spacing: -0.01em; }
+  .ab-cloud li::after { content: ','; margin-right: .4em; color: var(--mute); }
+  .ab-cloud li:last-child::after { content: '.'; }
+  .ab-sec h2 + .ab-cloud + h2 { margin-top: 0; }
+
+  .ab-strip { overflow: hidden; padding: 0 0 140px; }
+  .ab-strip-track { display: flex; gap: var(--g); width: max-content; animation: ab-run 90s linear infinite; }
+  .ab-strip img { height: 34vh; width: auto; }
+  .ab-strip:hover .ab-strip-track { animation-play-state: paused; }
+  @keyframes ab-run { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .ab-strip-track { animation: none; } }
+
+  @media (max-width: 760px) {
+    .ab-top { padding: 40px var(--g) 80px; }
+    .ab-sec { grid-template-columns: 1fr; padding-bottom: 80px; }
+    .ab-sec > :not(h2) { grid-column: 1; }
+    .ab-sec h2 { margin-bottom: 16px; }
+    .ab-two, .ab-cats { grid-template-columns: 1fr; }
+    .ab-strip img { height: 26vh; }
+    .ab-strip { padding-bottom: 80px; }
+  }
+</style>
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+</script>
