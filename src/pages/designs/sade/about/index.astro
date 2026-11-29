@@ -15,15 +15,15 @@ const strip = all.filter((p) => p.data.cover).slice(0, 10);
 ---
 <Sade title="About" here="about">
   <section class="ab-top rv">
-    <p class="ab-big">Studio No Frame designs exhibition architecture for exhibitions of contemporary art, architecture and research.</p>
-    <p class="ab-sub">Based in Berlin. Working with curators, artists, institutions, project spaces and universities.</p>
+    <p class="ab-big">Studio No Frame designs exhibition architecture in Berlin. We work with curators, artists and institutions on exhibitions of contemporary art, architecture and research, from the first spatial concept to installation.</p>
+    <p class="ab-sub">Exhibition architecture, production, artist collaborations, spatial research and curation, for museums, biennials and artists.</p>
   </section>
 
   <section class="ab-sec rv">
-    <h2>Approach</h2>
+    <h2>Profile</h2>
     <div class="ab-two">
-      <p>Each project starts from the curatorial concept and the existing building: the route through the rooms, how works are seen and read, and what can be reused or taken apart afterwards.</p>
-      <p>The work covers exhibition architecture, production, artist collaborations, spatial research and curation. Drawings, models and site work are done in the studio; the team changes with each exhibition.</p>
+      <p>Studio No Frame designs exhibition architecture for exhibitions of contemporary art, architecture and research. The studio is based in Berlin and works with curators, artists, institutions, project spaces and universities.</p>
+      <p>The work covers exhibition architecture, production, artist collaborations, spatial research and curation. Each project starts from the curatorial concept and the existing building: the route through the rooms, how works are seen and read, and what can be reused or taken apart afterwards.</p>
     </div>
   </section>
 
@@ -36,7 +36,7 @@ const strip = all.filter((p) => p.data.cover).slice(0, 10);
   </div>
 
   <section class="ab-sec rv">
-    <h2>What we do</h2>
+    <h2>Practice</h2>
     <div class="ab-cats">
       {byCat.map(({ c, works }) => (
         <div class="ab-cat">
@@ -60,6 +60,7 @@ const strip = all.filter((p) => p.data.cover).slice(0, 10);
     <div class="ab-two">
       <div>
         <p>The studio is led by <strong>Yelta Köm</strong> (b. 1986, Istanbul), architect and artist. He studied architecture at Yıldız Technical University in Istanbul and at the Städelschule in Frankfurt am Main. Biography and artistic work: <a href="https://yeltakom.info">yeltakom.info</a>.</p>
+        <p>The team changes with each exhibition: designers, researchers and production managers are brought together for the work at hand.</p>
       </div>
       <div>
         <p class="mute">Current team</p>
@@ -70,11 +71,22 @@ const strip = all.filter((p) => p.data.cover).slice(0, 10);
     </div>
   </section>
 
-  <section class="ab-sec ab-contact rv">
-    <h2>Working with us</h2>
+  <section class="ab-sec rv">
+    <h2>Contact</h2>
     <div class="ab-two">
-      <p>To see the full portfolio or to discuss a project, write to <a href="mailto:contact@noframe.studio">contact@noframe.studio</a>. Internships: see the <a href={`${base}/internships`}>internships page</a>.</p>
-      <p>Studio No Frame<br />Berlin<br /><a href="https://www.instagram.com/studio.no.frame/">Instagram</a></p>
+      <p>Studio No Frame, Berlin. For exhibition architecture, production and curation, write with the exhibition, the venue and the dates. We reply with the full portfolio.</p>
+      <p><a href="mailto:contact@noframe.studio">contact@noframe.studio</a><br /><a href="https://www.instagram.com/studio.no.frame/">Instagram</a></p>
+    </div>
+  </section>
+
+  <section class="ab-sec rv">
+    <h2>Internships</h2>
+    <div class="ab-two">
+      <div>
+        <p>Paid internships, structured around real projects. We offer remote, well-structured internships for students in design, architecture, art, cultural studies and related fields. We especially welcome students who need to complete a mandatory or curricular internship as part of their studies.</p>
+        <p><strong>We do not offer unpaid internships.</strong> We believe in fair compensation and a supportive, structured experience where your work is valued.</p>
+      </div>
+      <p>To apply, send your portfolio and CV to <a href="mailto:contact@noframe.studio">contact@noframe.studio</a>, and tell us the dates you are available and whether the internship is required by your school.</p>
     </div>
   </section>
 </Sade>
