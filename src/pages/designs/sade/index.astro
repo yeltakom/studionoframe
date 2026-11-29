@@ -15,16 +15,20 @@ const rhythm = ['full', 'full', 'r', 'full', 'l', 'full', 'full', 'c'];
     {list.map((p, i) => (
       <a href={`${base}/designs/sade/${p.id}/`} class={rhythm[i % rhythm.length]}>
         <img src={`${base}${p.data.cover}`} srcset={srcset(base, p.data.cover)} sizes="(min-width: 760px) 100vw, 100vw" alt={p.data.title} loading={i ? 'lazy' : undefined} decoding="async" />
-        <p>{p.data.title} <span class="mute">{p.data.venue}, {p.data.year}</span></p>
+        <p>{p.data.title}<br /><span class="mute">{p.data.role}</span><br /><span class="mute">{p.data.venue}, {p.data.year}</span></p>
       </a>
     ))}
   </div>
 </Sade>
 <style>
-  .ev-line { max-width: 30em; margin: 0; padding: 80px var(--g) 140px; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.2; letter-spacing: -0.01em; }
+  .ev-line { max-width: 30em; margin: 0; opacity: 0; transform: translateY(16px); animation: ev-in 1s .1s cubic-bezier(.2,.7,.2,1) forwards; padding: 80px var(--g) 140px; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.2; letter-spacing: -0.01em; }
   .ev-ab { display: grid; gap: 140px; padding: 0 var(--g); }
-  .ev-ab a { display: block; }
-  .ev-ab img { width: 100%; max-height: 92vh; object-fit: contain; object-position: left top; transition: opacity .3s; }
+  .ev-ab a { display: block; opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .ev-ab a.in { opacity: 1; transform: none; }
+  .ev-ab a p { transition: transform .5s ease; }
+  .ev-ab a:hover p { transform: translateX(6px); }
+  @media (prefers-reduced-motion: reduce) { .ev-ab a { opacity: 1; transform: none; transition: none; } }
+  .ev-ab img { width: 100%; max-height: 92vh; object-fit: contain; object-position: left top; transition: opacity .6s; }
   .ev-ab a:hover img { opacity: .9; }
   .ev-ab p { margin: 12px 0 0; }
   .ev-ab .r { width: 58%; margin-left: auto; }
@@ -32,4 +36,9 @@ const rhythm = ['full', 'full', 'r', 'full', 'l', 'full', 'full', 'c'];
   .ev-ab .c { width: 42%; margin: 0 auto; }
   .ev-ab .r img, .ev-ab .l img, .ev-ab .c img { object-position: left top; }
   @media (max-width: 760px) { .ev-line { padding: 40px var(--g) 60px; } .ev-ab { gap: 56px; } .ev-ab a { width: 100% !important; margin: 0 !important; } }
+  @keyframes ev-in { to { opacity: 1; transform: none; } }
 </style>
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.ev-ab a').forEach((a) => io.observe(a));
+</script>
