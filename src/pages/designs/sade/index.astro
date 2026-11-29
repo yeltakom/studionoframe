@@ -1,19 +1,35 @@
 ---
+/* Home: between A and B. One column with a lot of air; most photographs
+   run the full width, every third or fourth one narrower and set to one
+   side, so the page breathes without becoming a grid. */
 import Sade from './_Sade.astro';
-import { getCatalogue } from '../../../lib/categories';
+import { works, sentence } from './_works';
 import { srcset } from '../../../lib/img';
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
-const works = (await getCatalogue('en'))
-  .filter((p) => p.data.cover)
-  .sort((a, b) => b.year - a.year || a.data.order - b.data.order);
+const list = await works();
+const rhythm = ['full', 'full', 'r', 'full', 'l', 'full', 'full', 'c'];
 ---
 <Sade here="work">
-  <div class="s-grid">
-    {works.map((p) => (
-      <a href={`${base}/designs/sade/${p.id}/`}>
-        <img src={`${base}${p.data.cover}`} srcset={srcset(base, p.data.cover)} sizes="(min-width: 760px) 50vw, 100vw" alt={p.data.title} loading="lazy" decoding="async" />
-        <p>{p.data.title}<br /><span class="mute">{p.data.venue}, {p.data.year}</span></p>
+  <p class="ev-line">{sentence}</p>
+  <div class="ev-ab">
+    {list.map((p, i) => (
+      <a href={`${base}/designs/sade/${p.id}/`} class={rhythm[i % rhythm.length]}>
+        <img src={`${base}${p.data.cover}`} srcset={srcset(base, p.data.cover)} sizes="(min-width: 760px) 100vw, 100vw" alt={p.data.title} loading={i ? 'lazy' : undefined} decoding="async" />
+        <p>{p.data.title} <span class="mute">{p.data.venue}, {p.data.year}</span></p>
       </a>
     ))}
   </div>
 </Sade>
+<style>
+  .ev-line { max-width: 30em; margin: 0; padding: 80px var(--g) 140px; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.2; letter-spacing: -0.01em; }
+  .ev-ab { display: grid; gap: 140px; padding: 0 var(--g); }
+  .ev-ab a { display: block; }
+  .ev-ab img { width: 100%; max-height: 92vh; object-fit: contain; object-position: left top; transition: opacity .3s; }
+  .ev-ab a:hover img { opacity: .9; }
+  .ev-ab p { margin: 12px 0 0; }
+  .ev-ab .r { width: 58%; margin-left: auto; }
+  .ev-ab .l { width: 58%; }
+  .ev-ab .c { width: 42%; margin: 0 auto; }
+  .ev-ab .r img, .ev-ab .l img, .ev-ab .c img { object-position: left top; }
+  @media (max-width: 760px) { .ev-line { padding: 40px var(--g) 60px; } .ev-ab { gap: 56px; } .ev-ab a { width: 100% !important; margin: 0 !important; } }
+</style>
