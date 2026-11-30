@@ -1,0 +1,23 @@
+---
+/* A category page in the "Sade" language: the category's title and line,
+   then its projects as the home's photograph list. */
+import { UI, type Lang } from '../../i18n';
+import { getCatalogue, catTitle, catLine, type Category } from '../../lib/categories';
+import SadeList from './SadeList.astro';
+interface Props { lang: Lang; x: Category }
+const { lang, x } = Astro.props;
+const works = (await getCatalogue(lang)).filter((w) => w.cat.key === x.key && w.data.cover).sort((a, b) => b.year - a.year || a.data.order - b.data.order);
+---
+<header class="ev-head sv">
+  <p class="mute">{UI[lang].nav.services}</p>
+  <h1>{catTitle(x, lang)}</h1>
+  <p class="ev-line">{catLine(x, lang)}</p>
+</header>
+<SadeList lang={lang} works={works} />
+<style>
+  .ev-head { padding: 80px var(--g) 140px; }
+  .ev-head p { margin: 0; }
+  .ev-head h1 { margin: 0 0 24px; font: inherit; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.2; letter-spacing: -0.01em; }
+  .ev-line { max-width: 30em; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.2; letter-spacing: -0.01em; color: var(--mute); }
+  @media (max-width: 760px) { .ev-head { padding: 40px var(--g) 60px; } }
+</style>

@@ -37,6 +37,14 @@ export const UI = {
     contact: { label: 'Contact' },
     internships: { label: 'Internships' },
     footer: { internships: 'Internships', imprint: 'Impressum', privacy: 'Datenschutz' },
+    /** The Sade shell (src/layouts/Sade.astro): header, menu, reach-out panel, footer. */
+    shell: {
+      work: 'Work', index: 'Index', about: 'About', menu: 'Menu', close: 'Close', reachOut: 'Reach out',
+      practice: 'Practice', contact: 'Contact', instagram: 'Instagram',
+      internshipsLine: 'Looking for an internship?', internshipsLink: 'Read the internships page.',
+      contactCopy: 'Studio No Frame, Berlin. For exhibition architecture, production and curation, write with the exhibition, the venue and the dates. We reply with the full portfolio.',
+      lang: 'DE',
+    },
     siteTitle: 'Exhibition Architecture and Design, Berlin | Studio No Frame',
     description:
       'Exhibition architecture and design studio in Berlin, led by Yelta Köm. Projects with HKW, Pera Museum, Museum Ludwig and the Venice Biennale.',
@@ -72,6 +80,13 @@ export const UI = {
     contact: { label: 'Kontakt' },
     internships: { label: 'Praktika' },
     footer: { internships: 'Praktika', imprint: 'Impressum', privacy: 'Datenschutz' },
+    shell: {
+      work: 'Projekte', index: 'Index', about: 'Profil', menu: 'Menü', close: 'Schließen', reachOut: 'Kontakt',
+      practice: 'Praxis', contact: 'Kontakt', instagram: 'Instagram',
+      internshipsLine: 'Sie suchen ein Praktikum?', internshipsLink: 'Lesen Sie zuerst die Praktikumsseite.',
+      contactCopy: 'Studio No Frame, Berlin. Für Ausstellungsarchitektur, Produktion und Kuration schreiben Sie uns mit Ausstellung, Ort und Zeitraum. Wir antworten mit dem vollständigen Portfolio.',
+      lang: 'EN',
+    },
     siteTitle: 'Ausstellungsarchitektur Berlin | Studio No Frame',
     description:
       'Büro für Ausstellungsarchitektur in Berlin unter der Leitung von Yelta Köm. Projekte mit HKW, Pera Museum, Museum Ludwig und der Biennale Venedig.',

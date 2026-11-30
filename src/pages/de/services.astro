@@ -1,17 +1,10 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Chrome from '../../components/Chrome.astro';
-import SiteFoot from '../../components/SiteFoot.astro';
-import ServicesList from '../../components/ServicesList.astro';
-import { getCatalogue } from '../../lib/categories';
+import Sade from '../../layouts/Sade.astro';
+import SadePractice from '../../components/sade/SadePractice.astro';
 import { UI } from '../../i18n';
-
 const lang = 'de' as const;
-const works = await getCatalogue(lang);
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 ---
-<Base lang={lang} title={UI[lang].services.title} description="Ausstellungsarchitektur, Produktion, Zusammenarbeit mit Künstler:innen, räumliche Forschung und Kuration für Museen und Biennalen. Studio No Frame, Berlin.">
-  <Chrome lang={lang} here="services" />
-  <div class="below"></div>
-  <ServicesList works={works} lang={lang} />
-  <SiteFoot lang={lang} />
-</Base>
+<Sade lang={lang} title={UI[lang].services.title} description="Ausstellungsarchitektur, Produktion, Zusammenarbeit mit Künstler:innen, räumliche Forschung und Kuration für Museen und Biennalen. Studio No Frame, Berlin." here="about" alt={`${base}/services/`}>
+  <SadePractice lang={lang} detail />
+</Sade>

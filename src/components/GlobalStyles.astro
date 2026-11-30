@@ -1,0 +1,11 @@
+---
+/* The site-wide stylesheets of the older pages (global.css + themes.css),
+   rendered by Base.astro only when it is not `bare`. They are imported with
+   `?url` and linked as plain stylesheets: a normal CSS import would be hoisted
+   by Astro into every page that passes through Base, bare or not. The Sade
+   layout brings its own sade.css instead. */
+import globalHref from '../styles/global.css?url';
+import themesHref from '../styles/themes.css?url';
+---
+<link rel="stylesheet" href={globalHref} />
+<link rel="stylesheet" href={themesHref} />

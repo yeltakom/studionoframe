@@ -1,0 +1,53 @@
+---
+/* The site's layout (from the "Sade" trial, src/pages/designs/sade/): a calm
+   page in the manner of the architecture sites on minimal.gallery. One size of
+   type, regular weight, grey for secondary facts, large photographs at their
+   own proportions, nothing else. Wraps Base (`bare`: SEO, meta, og, canonical,
+   schema, GA stay there; no global.css) and adds header, footer, panels.
+
+   Usage:  <Sade lang="en"|"de" title? description? image? schema? here? alt?>
+   `here` marks the current nav item; `alt` is the same page's URL in the other
+   language (default: the other language's home). */
+import Base from './Base.astro';
+import SadePanels from '../components/SadePanels.astro';
+import { UI, type Lang } from '../i18n';
+import { SITE } from '../site';
+import '../styles/sade.css';
+
+interface Props {
+  lang?: Lang;
+  title?: string;
+  description?: string;
+  image?: string;
+  schema?: any;
+  here?: 'work' | 'index' | 'about';
+  alt?: string;
+}
+const { lang = 'en', title, description, image, schema, here, alt } = Astro.props;
+const t = UI[lang].shell;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const home = lang === 'de' ? `${base}/de` : base;
+const other = lang === 'de' ? 'en' : 'de';
+const altHref = alt ?? (other === 'de' ? `${base}/de/` : `${base}/`);
+---
+<Base lang={lang} title={title} description={description} image={image} schema={schema} bare>
+  <script is:inline>document.documentElement.classList.add('s-js');</script>
+  <header class="s-head">
+    <a class="s-name" href={`${home}/`}>{SITE.name}</a>
+    <nav>
+      <a href={`${home}/`} class:list={[here === 'work' && 'on']}>{t.work}</a>
+      <a href={`${home}/projects/`} class:list={[here === 'index' && 'on']}>{t.index}</a>
+      <a href={`${home}/about/`} class:list={[here === 'about' && 'on']}>{t.about}</a>
+      <button type="button" data-menu>{t.menu}</button>
+      <a class="s-lang" href={altHref} hreflang={other} lang={other} aria-label={UI[other].label}>{t.lang}</a>
+    </nav>
+  </header>
+  <main><slot /></main>
+  <footer class="s-foot">
+    <span>{SITE.name}, {SITE.city}</span>
+    <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    <a href={SITE.instagram}>{t.instagram}</a>
+    <button type="button" data-reach>{t.reachOut}</button>
+  </footer>
+  <SadePanels lang={lang} />
+</Base>

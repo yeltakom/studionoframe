@@ -1,0 +1,136 @@
+---
+/* The two sliding panels of the Sade shell: the full-screen Menu and the
+   narrower Reach out. Markup only; styles live in src/styles/sade.css,
+   behaviour in the script below (panels, Escape, page transitions).
+   Both start off-screen to the right (translateX) and slide in over .6s;
+   the lines of the menu follow one after another. */
+import { CATEGORIES, catTitle } from '../lib/categories';
+import { UI, type Lang } from '../i18n';
+import { SITE } from '../site';
+
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const t = UI[lang].shell;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const home = lang === 'de' ? `${base}/de` : base;
+---
+<div class="s-dim" data-close hidden></div>
+
+<section class="s-menu" id="s-menu" data-base={base} aria-hidden="true" aria-label={t.menu}>
+  <button type="button" class="s-x" data-close>{t.close}</button>
+  <div class="s-menu-in">
+    <nav class="s-menu-main">
+      <a href={`${home}/`} style="--i:0">{t.work}</a>
+      <a href={`${home}/projects/`} style="--i:1">{t.index}</a>
+      <a href={`${home}/about/`} style="--i:2">{t.about}</a>
+      <button type="button" data-reach style="--i:3">{t.contact}</button>
+    </nav>
+    <div class="s-menu-side">
+      <div class="s-menu-cats">
+        <p class="mute" style="--i:4">{t.practice}</p>
+        {CATEGORIES.map((c, i) => <a href={`${home}/projects/#${c.key}`} style={`--i:${5 + i}`}>{catTitle(c, lang)}</a>)}
+      </div>
+      <div class="s-menu-contact mute">
+        <a href={`mailto:${SITE.email}`} style={`--i:${6 + CATEGORIES.length}`}>{SITE.email}</a>
+        <a href={SITE.instagram} style={`--i:${7 + CATEGORIES.length}`}>{t.instagram}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s-reach" id="s-reach" aria-hidden="true" aria-label={t.reachOut}>
+  <button type="button" class="s-x" data-close>{t.close}</button>
+  <div class="s-reach-in">
+    <p>{t.contactCopy}</p>
+    <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a><br /><a href={SITE.instagram}>{t.instagram}</a></p>
+    <p class="mute">{t.internshipsLine} <a href={`${home}/internships/`}>{t.internshipsLink}</a></p>
+  </div>
+</section>
+
+<aside class="s-wip" id="wip" role="status" hidden>
+  <p>{UI[lang].home.note}</p>
+  <button type="button" aria-label={t.close}>×</button>
+</aside>
+
+<script is:inline>
+(() => {
+  /* "still being built": once per visit it slides in, and it stays closed from page to page */
+  const box = document.getElementById('wip');
+  let seen = false;
+  try { seen = sessionStorage.getItem('wip') === '1'; sessionStorage.setItem('wip', '1'); } catch (e) {}
+  if (seen) return;
+  box.hidden = false;
+  box.querySelector('button').addEventListener('click', () => {
+    box.classList.add('out');
+    setTimeout(() => { box.hidden = true; }, 450);
+  });
+})();
+</script>
+
+<script>
+  const html = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const menu = document.getElementById('s-menu')!;
+  const reach = document.getElementById('s-reach')!;
+  const dim = document.querySelector<HTMLElement>('.s-dim')!;
+  let openEl: HTMLElement | null = null;
+  let lastFocus: HTMLElement | null = null;
+
+  function show(panel: HTMLElement) {
+    if (openEl && openEl !== panel) hide(openEl, true);
+    openEl = panel;
+    lastFocus = document.activeElement as HTMLElement;
+    dim.hidden = false;
+    requestAnimationFrame(() => { dim.classList.add('on'); panel.classList.add('open'); });
+    panel.setAttribute('aria-hidden', 'false');
+    html.classList.add('s-locked');
+    panel.querySelector<HTMLElement>('.s-x')?.focus({ preventScroll: true });
+  }
+  function hide(panel: HTMLElement, keepDim = false) {
+    panel.classList.remove('open');
+    panel.setAttribute('aria-hidden', 'true');
+    if (panel === openEl) openEl = null;
+    if (!keepDim) {
+      dim.classList.remove('on');
+      html.classList.remove('s-locked');
+      const done = () => { if (!openEl) dim.hidden = true; };
+      reduce ? done() : setTimeout(done, 600);
+      lastFocus?.focus({ preventScroll: true });
+    }
+  }
+  const closeAll = () => { if (openEl) hide(openEl); };
+
+  (window as any).sadeMenu = () => show(menu);
+  (window as any).sadeReachOut = () => show(reach);
+
+  document.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-menu],[data-reach],[data-close]');
+    if (!t) return;
+    e.preventDefault();
+    if (t.hasAttribute('data-close')) closeAll();
+    else if (t.hasAttribute('data-menu')) show(menu);
+    else show(reach);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+
+  /* page transitions: fade main out before leaving for another page of the
+     site (any same-origin link under `${base}/`, except /admin). */
+  const base = (menu.dataset.base ?? '') + '/';
+  const admin = base + 'admin';
+  html.classList.add('s-ready');
+  addEventListener('pageshow', (e) => { if (e.persisted) { html.classList.remove('s-leave'); html.classList.add('s-ready'); closeAll(); } });
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as HTMLElement).closest('a');
+    if (!a || a.target || a.hasAttribute('download') || !a.href) return;
+    const u = new URL(a.href);
+    if (u.origin !== location.origin || !u.pathname.startsWith(base)) return;
+    if (u.pathname === admin || u.pathname.startsWith(admin + '/')) return;
+    if (u.pathname === location.pathname && u.hash) { closeAll(); return; }
+    e.preventDefault();
+    if (reduce) { location.href = a.href; return; }
+    closeAll();
+    html.classList.add('s-leave');
+    setTimeout(() => { location.href = a.href; }, 380);
+  });
+</script>

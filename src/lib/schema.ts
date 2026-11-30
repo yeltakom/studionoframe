@@ -60,7 +60,7 @@ export function projectSchema(lang: Lang, site: string, base: string, id: string
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: UI[lang].nav.work, item: homeUrl(lang, site, base) },
+        { '@type': 'ListItem', position: 1, name: UI[lang].shell.work, item: homeUrl(lang, site, base) },
         { '@type': 'ListItem', position: 2, name: data.title, item: url },
       ],
     },

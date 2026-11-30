@@ -1,46 +1,40 @@
 ---
-import Base from '../layouts/Base.astro';
-import Chrome from '../components/Chrome.astro';
-import SiteFoot from '../components/SiteFoot.astro';
+import Sade from '../layouts/Sade.astro';
+import SadeText from '../components/sade/SadeText.astro';
 import { SITE } from '../site';
+const lang = 'en' as const;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 ---
+<Sade lang={lang} title="Impressum" description="Angaben gemäß § 5 TMG." alt={`${base}/de/`}>
+  <SadeText label="Impressum">
+    <h2>Angaben gemäß § 5 TMG</h2>
+    <p>
+      Studio No Frame<br />
+      Yelta Köm<br />
+      [Straße und Hausnummer]<br />
+      [PLZ] Berlin<br />
+      Deutschland
+    </p>
 
-<Base title="Impressum" description="Angaben gemäß § 5 TMG.">
-  <Chrome />
-  <section class="page">
-    <h1>Impressum</h1>
+    <h2>Kontakt</h2>
+    <p>E-Mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
 
-    <div class="body">
-      <h2>Angaben gemäß § 5 TMG</h2>
-      <p>
-        Studio No Frame<br />
-        Yelta Köm<br />
-        [Straße und Hausnummer]<br />
-        [PLZ] Berlin<br />
-        Deutschland
-      </p>
+    <h2>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
+    <p>Yelta Köm, Anschrift wie oben.</p>
 
-      <h2>Kontakt</h2>
-      <p>E-Mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    <h2>Haftung für Inhalte</h2>
+    <p>
+      Die Inhalte dieser Seiten wurden mit größter Sorgfalt erstellt. Für die
+      Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir
+      jedoch keine Gewähr übernehmen.
+    </p>
 
-      <h2>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
-      <p>Yelta Köm, Anschrift wie oben.</p>
-
-      <h2>Haftung für Inhalte</h2>
-      <p>
-        Die Inhalte dieser Seiten wurden mit größter Sorgfalt erstellt. Für die
-        Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir
-        jedoch keine Gewähr übernehmen.
-      </p>
-
-      <h2>Urheberrecht</h2>
-      <p>
-        Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen
-        Seiten unterliegen dem deutschen Urheberrecht. Fotografien sind, soweit
-        angegeben, mit Bildnachweis versehen; alle Rechte verbleiben bei den
-        jeweiligen Urheber:innen.
-      </p>
-    </div>
-  </section>
-  <SiteFoot />
-</Base>
+    <h2>Urheberrecht</h2>
+    <p>
+      Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen
+      Seiten unterliegen dem deutschen Urheberrecht. Fotografien sind, soweit
+      angegeben, mit Bildnachweis versehen; alle Rechte verbleiben bei den
+      jeweiligen Urheber:innen.
+    </p>
+  </SadeText>
+</Sade>

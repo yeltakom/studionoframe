@@ -1,0 +1,71 @@
+---
+/* The practice section: the grey label on the left, the kinds of work on
+   the right, each with its line and its projects (newest first). Used by
+   About and, with `detail`, as the Practice page itself, where each project
+   also names its place and year and the category title leads to its page. */
+import { UI, type Lang } from '../../i18n';
+import { CATEGORIES, getCatalogue, catTitle, catLine } from '../../lib/categories';
+interface Props { lang: Lang; detail?: boolean; label?: string }
+const { lang, detail = false, label = UI[lang].nav.services } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const home = lang === 'de' ? `${base}/de` : base;
+const all = await getCatalogue(lang);
+const byCat = CATEGORIES.map((c) => ({ c, works: all.filter((p) => p.cat.key === c.key).sort((a, b) => b.year - a.year || a.data.order - b.data.order) })).filter((g) => g.works.length);
+---
+{detail && (
+  <section class="ab-top rv">
+    <h1 class="ab-big">{UI[lang].services.title}</h1>
+    <p class="ab-sub">{UI[lang].services.line}</p>
+  </section>
+)}
+<section class="ab-sec rv" id="practice">
+  <h2>{label}</h2>
+  <div class="ab-cats">
+    {byCat.map(({ c, works }) => (
+      <div class="ab-cat" id={detail ? c.key : undefined}>
+        <h3>{detail ? <a href={`${home}/category/${c.key}/`}>{catTitle(c, lang)}</a> : catTitle(c, lang)} <span class="mute">{works.length}</span></h3>
+        <p class="mute">{catLine(c, lang)}</p>
+        <ul>{works.map((p) => <li><a href={`${home}/projects/${p.id}/`}>{p.data.title}<span class="mute"> {detail ? `${p.data.venue}, ` : ''}{p.year}</span></a></li>)}</ul>
+      </div>
+    ))}
+  </div>
+</section>
+<style>
+  html.s-js .rv:not(.in) { opacity: 0; transform: translateY(32px); }
+  .rv { transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  @media (prefers-reduced-motion: reduce) { html.s-js .rv:not(.in) { opacity: 1; transform: none; } .rv { transition: none; } }
+
+  .ab-top { padding: 80px var(--g) 140px; }
+  .ab-big { max-width: 22em; margin: 0; font: inherit; font-size: clamp(28px, 4vw, 56px); line-height: 1.08; letter-spacing: -0.02em; }
+  .ab-sub { max-width: 40em; margin: 32px 0 0; color: var(--mute); font-size: clamp(16px, 1.5vw, 20px); }
+
+  .ab-sec { display: grid; grid-template-columns: 1fr 3fr; gap: var(--g); padding: 0 var(--g) 140px; }
+  .ab-sec h2 { grid-column: 1; margin: 0; font: inherit; color: var(--mute); }
+  .ab-sec > :not(h2) { grid-column: 2; }
+
+  .ab-cats { display: grid; grid-template-columns: 1fr 1fr; gap: 56px var(--g); }
+  .ab-cat h3 { margin: 0 0 6px; font: inherit; }
+  .ab-cat h3 a:hover { color: var(--mute); }
+  .ab-cat > p { max-width: 30em; margin: 0 0 14px; }
+  .ab-cat ul { list-style: none; margin: 0; padding: 0; }
+  .ab-cat li a { display: inline-block; text-decoration: none; padding: 2px 0; transition: transform .4s ease; }
+  .ab-cat li a:hover { transform: translateX(6px); }
+
+  @media (max-width: 760px) {
+    .ab-top { padding: 40px var(--g) 80px; }
+    .ab-sec { grid-template-columns: 1fr; padding-bottom: 80px; }
+    .ab-sec > :not(h2) { grid-column: 1; }
+    .ab-sec h2 { margin-bottom: 16px; }
+    .ab-cats { grid-template-columns: 1fr; }
+  }
+</style>
+<script>
+  /* reveal on entering the viewport; a manual check covers browsers that
+     delay IntersectionObserver until the first scroll */
+  const els = [...document.querySelectorAll('.rv')];
+  const show = (el: Element) => el.classList.add('in');
+  const check = () => { const h = innerHeight; els.forEach((el) => { if (el.classList.contains('in')) return; const r = el.getBoundingClientRect(); if (r.top < h * 0.92 && r.bottom > 0) show(el); }); };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach((el) => io.observe(el));
+  check(); requestAnimationFrame(check); addEventListener('load', check); addEventListener('scroll', check, { passive: true }); addEventListener('resize', check);
+</script>

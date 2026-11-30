@@ -1,37 +1,17 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import Chrome from '../../../components/Chrome.astro';
-import SiteFoot from '../../../components/SiteFoot.astro';
-import ProjectGrid from '../../../components/ProjectGrid.astro';
+import Sade from '../../../layouts/Sade.astro';
+import SadeCategory from '../../../components/sade/SadeCategory.astro';
 import { getCatalogue, CATEGORIES, catTitle, catLine } from '../../../lib/categories';
-import { UI } from '../../../i18n';
 
 export async function getStaticPaths() {
   return CATEGORIES.map((x) => ({ params: { category: x.key }, props: { x } }));
 }
 const lang = 'de' as const;
-const t = UI[lang];
 const { x } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
-const home = `${base}/de`;
 const works = (await getCatalogue(lang)).filter((w) => w.cat.key === x.key);
 ---
 
-<Base lang={lang} title={catTitle(x, lang)} description={catLine(x, lang)} image={`${base}${works.find((w) => w.data.cover)?.data.cover ?? '/images/og/default.jpg'}`}>
-  <Chrome lang={lang} here="index" />
-  <div class="below"></div>
-
-  <header class="head">
-    <h1>{catTitle(x, lang)}</h1>
-    <p>{catLine(x, lang)}</p>
-  </header>
-
-  <div class="cat-grid"><ProjectGrid works={[...works].sort((a, b) => b.year - a.year)} lang={lang} /></div>
-
-  <p class="others">
-    <span class="label">{t.categories}</span>
-    {CATEGORIES.filter((o) => o.key !== x.key).map((o) => <a href={`${home}/category/${o.key}`}>{catTitle(o, lang)}</a>)}
-  </p>
-
-  <SiteFoot lang={lang} />
-</Base>
+<Sade lang={lang} title={catTitle(x, lang)} description={catLine(x, lang)} image={`${base}${works.find((w) => w.data.cover)?.data.cover ?? '/images/og/default.jpg'}`} here="index" alt={`${base}/category/${x.key}/`}>
+  <SadeCategory lang={lang} x={x} />
+</Sade>

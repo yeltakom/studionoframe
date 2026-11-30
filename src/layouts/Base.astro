@@ -1,11 +1,12 @@
 ---
 import { SITE } from '../site';
 import { UI, type Lang } from '../i18n';
-import '../styles/global.css';
-import '../styles/themes.css';
+import GlobalStyles from '../components/GlobalStyles.astro';
 
-interface Props { title?: string; description?: string; image?: string; lang?: Lang; schema?: any }
-const { title, description, image, lang = 'en', schema } = Astro.props;
+/* `bare`: no global.css / themes.css and no theme script; the layout that
+   wraps Base (e.g. Sade.astro) brings its own CSS. Default false. */
+interface Props { title?: string; description?: string; image?: string; lang?: Lang; schema?: any; bare?: boolean }
+const { title, description, image, lang = 'en', schema, bare = false } = Astro.props;
 const t = UI[lang];
 const pageTitle = title ? `${title} | ${SITE.name}` : t.siteTitle;
 const pageDescription = description ?? t.description;
@@ -33,7 +34,8 @@ const ga = SITE.GA_MEASUREMENT_ID;
     <meta property="og:image" content={share} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={share} />
-    <script is:inline>
+    {!bare && <GlobalStyles />}
+    {!bare && <script is:inline>
       /* the graphic-language trials: ?theme=spektrum|infrarot|raster sticks until ?theme=off */
       (() => { try {
         const FONTS = 'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Doto:wght@600;800&family=Instrument+Sans:wght@400;500;600&family=Unbounded:wght@500;700&family=Work+Sans:wght@400;500;600&display=swap';
@@ -51,7 +53,7 @@ const ga = SITE.GA_MEASUREMENT_ID;
           });
         }
       } catch (e) {} })();
-    </script>
+    </script>}
     <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
     <link rel="apple-touch-icon" href={`${base}/favicon.png`} />
     <link rel="sitemap" href={`${base}/sitemap.xml`} />

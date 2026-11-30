@@ -1,0 +1,137 @@
+---
+/* Index: the list by year on the left, the photograph of the row under the
+   cursor on the right. Year and place are written once; the rows hang under
+   them. A quiet "Practice" line at the top lets a category be picked out:
+   its rows stay ink, the others go grey. Each category is reachable as
+   #<key>. */
+import { UI, type Lang } from '../../i18n';
+import { CATEGORIES, getCatalogue, catTitle } from '../../lib/categories';
+import { srcset } from '../../lib/img';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const home = lang === 'de' ? `${base}/de` : base;
+const works = (await getCatalogue(lang)).sort((a, b) =>
+  b.year - a.year || a.data.venue.localeCompare(b.data.venue) || a.data.order - b.data.order);
+const rows = works.map((w, i) => {
+  const prev = works[i - 1];
+  const newYear = !prev || prev.year !== w.year;
+  const newPlace = newYear || prev.data.venue !== w.data.venue;
+  return { w, newYear, newPlace };
+});
+const cats = CATEGORIES.filter((c) => works.some((w) => w.cat.key === c.key));
+const covers = works.filter((w) => w.data.cover);
+---
+<div class="sx">
+  <div class="sx-l">
+    <h1 class="sx-sr">{t.index.label}</h1>
+    <p class="sx-cats mute">
+      <span>{t.nav.services}</span>
+      {cats.map((c) => <a href={`#${c.key}`} data-cat={c.key}>{catTitle(c, lang)}</a>)}
+      <a href="#" data-cat="">{t.home.all}</a>
+    </p>
+    <div class="sx-list" role="list" aria-label={`${t.columns.year}, ${t.columns.project}, ${t.columns.venue}, ${t.columns.type}`}>
+      {rows.map(({ w, newYear, newPlace }, i) => (
+        <a class:list={['row', { ny: newYear && i > 0 }]} role="listitem" style={`--i:${i}`} href={`${home}/projects/${w.id}/`} data-id={w.id} data-cat={w.cat.key}>
+          <span class="y mute">{newYear ? w.year : ''}</span>
+          <span class="t">{w.data.title}</span>
+          <span class="sub">
+            <span class:list={['p', 'mute', { rep: !newPlace }]}>{w.data.venue}</span>
+            <span class="k mute">{catTitle(w.cat, lang)}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+  <div class="sx-r" aria-hidden="true">
+    {covers.map((w, i) => (
+      <img src={`${base}${w.data.cover}`} srcset={srcset(base, w.data.cover)} sizes="40vw" alt="" class:list={[i === 0 && 'on']} data-id={w.id} loading={i < 3 ? undefined : 'lazy'} decoding="async" />
+    ))}
+  </div>
+</div>
+
+<style>
+  .sx { display: grid; grid-template-columns: 3fr 2fr; gap: var(--g); padding: 40px var(--g) 0; align-items: start; }
+  .sx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* the practice line */
+  .sx-cats { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0 0 40px; }
+  .sx-cats a { transition: color .3s; }
+  .sx-cats a:hover, .sx-cats a.on { color: var(--ink); }
+
+  /* the list */
+  .row { display: grid; grid-template-columns: 4em minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--g); padding: 5px 0; align-items: baseline; }
+  .row.ny { margin-top: 28px; }
+  .sub { display: contents; }
+  .p.rep { visibility: hidden; }
+  .t { text-decoration: underline transparent; text-underline-offset: .15em; transition: text-decoration-color .3s, color .4s; }
+  .row:hover .t, .row:focus-visible .t { text-decoration-color: currentColor; }
+  .t, .p, .k { transition: color .4s; }
+  .row.dim .t { color: var(--mute); }
+  .row.dim .p, .row.dim .k { color: #c4c4c4; }
+
+  /* the rows slide in, one after another */
+  .row { animation: sx-in .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 40ms); }
+  @keyframes sx-in { from { opacity: 0; transform: translateY(12px); } }
+
+  /* the photograph */
+  .sx-r { position: sticky; top: 70px; height: calc(100vh - 90px); }
+  .sx-r img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: left top; opacity: 0; transition: opacity .4s; }
+  .sx-r img.on { opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .row { animation: none; }
+    .t, .p, .k, .sx-cats a, .sx-r img { transition: none; }
+  }
+
+  @media (max-width: 760px) {
+    .sx { grid-template-columns: 1fr; padding-top: 24px; }
+    .sx-r { display: none; }
+    .sx-cats { margin-bottom: 32px; gap: 0 16px; }
+    .row { grid-template-columns: 1fr; gap: 0; padding: 7px 0; }
+    .row.ny { margin-top: 24px; }
+    .y:empty { display: none; }
+    .y { margin-bottom: 8px; }
+    .sub { display: block; }
+    .p.rep { visibility: visible; }
+    .p:not(:empty) + .k { margin-left: 1em; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.sx')!;
+  const rows = [...root.querySelectorAll<HTMLAnchorElement>('.row')];
+  const imgs = [...root.querySelectorAll<HTMLImageElement>('.sx-r img')];
+  const cats = [...root.querySelectorAll<HTMLAnchorElement>('.sx-cats a')];
+  const known = new Set(cats.map((a) => a.dataset.cat).filter(Boolean));
+
+  const show = (id: string | undefined) => {
+    if (!imgs.some((im) => im.dataset.id === id)) return; // no photograph: keep the one shown
+    imgs.forEach((im) => im.classList.toggle('on', im.dataset.id === id));
+  };
+
+  const apply = () => {
+    const key = decodeURIComponent(location.hash.slice(1));
+    const on = known.has(key) ? key : '';
+    cats.forEach((a) => a.classList.toggle('on', !!on && a.dataset.cat === on));
+    rows.forEach((r) => r.classList.toggle('dim', !!on && r.dataset.cat !== on));
+    const first = on ? rows.find((r) => r.dataset.cat === on) : rows[0];
+    show(first?.dataset.id);
+  };
+
+  cats.forEach((a) => a.addEventListener('click', (e) => {
+    const key = a.dataset.cat ?? '';
+    if (!key || a.classList.contains('on')) {
+      e.preventDefault();
+      history.replaceState(null, '', location.pathname + location.search);
+      apply();
+    }
+  }));
+  rows.forEach((r) => {
+    r.addEventListener('mouseenter', () => show(r.dataset.id));
+    r.addEventListener('focus', () => show(r.dataset.id));
+  });
+  window.addEventListener('hashchange', apply);
+  apply();
+</script>

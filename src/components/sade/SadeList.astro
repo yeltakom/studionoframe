@@ -1,0 +1,51 @@
+---
+/* The photograph list of the "Sade" home, also used by the category pages:
+   one column with a lot of air; most photographs run the full width, every
+   third or fourth one narrower and set to one side. Anything with the class
+   `sv` on the page rises in as it enters the viewport (the sentence above the
+   list, the list's own links). */
+import type { Lang } from '../../i18n';
+import type { Entry } from '../../lib/categories';
+import { srcset } from '../../lib/img';
+interface Props { lang: Lang; works: Entry[] }
+const { lang, works } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const home = lang === 'de' ? `${base}/de` : base;
+const rhythm = ['full', 'full', 'r', 'full', 'l', 'full', 'full', 'c'];
+---
+<div class="ev-ab">
+  {works.map((p, i) => (
+    <a href={`${home}/projects/${p.id}/`} class:list={['sv', rhythm[i % rhythm.length]]}>
+      <img src={`${base}${p.data.cover}`} srcset={srcset(base, p.data.cover)} sizes="(min-width: 760px) 100vw, 100vw" alt={p.data.title} loading={i ? 'lazy' : undefined} decoding="async" />
+      <p>{p.data.title}<br /><span class="mute">{p.data.role}</span><br /><span class="mute">{p.data.venue}, {p.data.year}</span></p>
+    </a>
+  ))}
+</div>
+<style is:global>
+  html.s-js .sv:not(.in) { opacity: 0; transform: translateY(40px); }
+  .sv { transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  @media (prefers-reduced-motion: reduce) { html.s-js .sv:not(.in) { opacity: 1; transform: none; } .sv { transition: none; } }
+
+  .ev-ab { display: grid; gap: 140px; padding: 0 var(--g); }
+  .ev-ab a { display: block; }
+  .ev-ab a p { transition: transform .5s ease; }
+  .ev-ab a:hover p { transform: translateX(6px); }
+  .ev-ab img { width: 100%; max-height: 92vh; object-fit: contain; object-position: left top; transition: opacity .6s; }
+  .ev-ab a:hover img { opacity: .9; }
+  .ev-ab p { margin: 12px 0 0; }
+  .ev-ab .r { width: 58%; margin-left: auto; }
+  .ev-ab .l { width: 58%; }
+  .ev-ab .c { width: 42%; margin: 0 auto; }
+  .ev-ab .r img, .ev-ab .l img, .ev-ab .c img { object-position: left top; }
+  @media (max-width: 760px) { .ev-ab { gap: 56px; } .ev-ab a { width: 100% !important; margin: 0 !important; } }
+</style>
+<script>
+  /* reveal on entering the viewport; a manual check covers browsers that
+     delay IntersectionObserver until the first scroll */
+  const els = [...document.querySelectorAll('.sv')];
+  const show = (el: Element) => el.classList.add('in');
+  const check = () => { const h = innerHeight; els.forEach((el) => { if (el.classList.contains('in')) return; const r = el.getBoundingClientRect(); if (r.top < h * 0.92 && r.bottom > 0) show(el); }); };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach((el) => io.observe(el));
+  check(); requestAnimationFrame(check); addEventListener('load', check); addEventListener('scroll', check, { passive: true }); addEventListener('resize', check);
+</script>

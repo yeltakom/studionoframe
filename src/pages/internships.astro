@@ -1,41 +1,35 @@
 ---
-import Base from '../layouts/Base.astro';
-import Chrome from '../components/Chrome.astro';
-import SiteFoot from '../components/SiteFoot.astro';
+import Sade from '../layouts/Sade.astro';
+import SadeText from '../components/sade/SadeText.astro';
 import { SITE } from '../site';
+const lang = 'en' as const;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 ---
-
-<Base title="Internships" description="Paid, structured, remote internships at Studio No Frame in Berlin for students of design, architecture, art and cultural studies. Mandatory and curricular internships welcome.">
-  <Chrome />
-  <section class="page">
-    <h1>Paid internships, structured around real projects.</h1>
-
-    <div class="body">
-      <p>
-        We offer remote, well-structured internships for students in design,
-        architecture, art, cultural studies and related fields. We especially
-        welcome students who need to complete a mandatory or curricular
-        internship as part of their studies.
-      </p>
-      <p>
-        Our practice merges design research and spatial strategies, working at
-        the intersection of architecture, cultural production and artistic
-        experimentation. Projects range from conceptual frameworks and critical
-        spatial practices to the realisation of exhibitions and public art
-        installations, developed closely with artists, designers and
-        researchers.
-      </p>
-      <p>
-        <strong>We do not offer unpaid internships.</strong> We believe in fair
-        compensation and a supportive, structured experience where your work is
-        valued.
-      </p>
-      <p>
-        To apply, send your portfolio and CV to
-        {' '}<a href={`mailto:${SITE.email}`}>{SITE.email}</a>, and tell us the dates
-        you are available and whether the internship is required by your school.
-      </p>
-    </div>
-  </section>
-  <SiteFoot />
-</Base>
+<Sade lang={lang} title="Internships" description="Paid, structured, remote internships at Studio No Frame in Berlin for students of design, architecture, art and cultural studies. Mandatory and curricular internships welcome." alt={`${base}/de/internships/`}>
+  <SadeText label="Internships" lead="Paid internships, structured around real projects.">
+    <p>
+      We offer remote, well-structured internships for students in design,
+      architecture, art, cultural studies and related fields. We especially
+      welcome students who need to complete a mandatory or curricular
+      internship as part of their studies.
+    </p>
+    <p>
+      Our practice merges design research and spatial strategies, working at
+      the intersection of architecture, cultural production and artistic
+      experimentation. Projects range from conceptual frameworks and critical
+      spatial practices to the realisation of exhibitions and public art
+      installations, developed closely with artists, designers and
+      researchers.
+    </p>
+    <p>
+      <strong>We do not offer unpaid internships.</strong> We believe in fair
+      compensation and a supportive, structured experience where your work is
+      valued.
+    </p>
+    <p>
+      To apply, send your portfolio and CV to
+      {' '}<a href={`mailto:${SITE.email}`}>{SITE.email}</a>, and tell us the dates
+      you are available and whether the internship is required by your school.
+    </p>
+  </SadeText>
+</Sade>

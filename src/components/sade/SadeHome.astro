@@ -1,0 +1,30 @@
+---
+/* Home in the "Sade" language: the studio's sentence, then the selected
+   projects as one column of large photographs, newest first. */
+import type { Lang } from '../../i18n';
+import { getCatalogue } from '../../lib/categories';
+import SadeList from './SadeList.astro';
+
+export const SENTENCE = {
+  en: 'Studio No Frame is a practice for spatial strategies and ideas, collaborating with artists, institutions and researchers on exhibitions, buildings and research.',
+  de: 'Studio No Frame ist eine Praxis für räumliche Strategien und Ideen, in Zusammenarbeit mit Künstler:innen, Institutionen und Forschenden an Ausstellungen, Gebäuden und Forschung.',
+} as const;
+
+/** The home list: every project with a cover photograph that is not kept off
+ *  the home (`selected: false`), newest first. */
+export async function homeWorks(lang: Lang) {
+  return (await getCatalogue(lang))
+    .filter((p) => p.data.cover && p.data.selected !== false)
+    .sort((a, b) => b.year - a.year || a.data.order - b.data.order);
+}
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const list = await homeWorks(lang);
+---
+<p class="ev-line sv">{SENTENCE[lang]}</p>
+<SadeList lang={lang} works={list} />
+<style>
+  .ev-line { max-width: 30em; margin: 0; padding: 80px var(--g) 140px; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.2; letter-spacing: -0.01em; }
+  @media (max-width: 760px) { .ev-line { padding: 40px var(--g) 60px; } }
+</style>

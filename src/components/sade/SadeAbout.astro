@@ -1,0 +1,176 @@
+---
+/* About, in the sade language: a large statement, then sections that rise
+   in as you scroll — profile, a strip of photographs, the practice (the
+   kinds of work with their projects), institutions and artists, the studio
+   and team, contact, internships. All paragraphs come from TEXT below. */
+import { UI, type Lang } from '../../i18n';
+import { getCatalogue } from '../../lib/categories';
+import { srcset } from '../../lib/img';
+import { SITE } from '../../site';
+import { SENTENCE } from './SadeHome.astro';
+import SadePractice from './SadePractice.astro';
+
+export const TEXT = {
+  en: {
+    city: 'Berlin.',
+    profile: 'Profile',
+    profile1: 'Studio No Frame designs exhibition architecture for exhibitions of contemporary art, architecture and research. The studio is based in Berlin and works with curators, artists, institutions, project spaces and universities.',
+    profile2: 'The work covers exhibition architecture, production, artist collaborations, spatial research and curation. Each project starts from the curatorial concept and the existing building: the route through the rooms, how works are seen and read, and what can be reused or taken apart afterwards.',
+    institutions: 'Institutions',
+    artists: 'Artists we have worked with',
+    studio: 'Studio',
+    led1: 'The studio is led by ',
+    led2: ' (b. 1986, Istanbul), architect and artist. Yelta Köm studied architecture at Yıldız Technical University in Istanbul and at the Städelschule in Frankfurt am Main. Biography and artistic work: ',
+    team: 'The team changes with each exhibition: designers, researchers and production managers are brought together for the work at hand.',
+    current: 'Current team',
+    former: 'Former team and collaborators',
+    contact: 'Contact',
+    contact1: 'Studio No Frame, Berlin. For exhibition architecture, production and curation, write with the exhibition, the venue and the dates. We reply with the full portfolio.',
+    internships: 'Internships',
+    intern1: 'Paid internships, structured around real projects. We offer remote, well-structured internships for students in design, architecture, art, cultural studies and related fields. We especially welcome students who need to complete a mandatory or curricular internship as part of their studies.',
+    intern2a: 'We do not offer unpaid internships.',
+    intern2b: ' We believe in fair compensation and a supportive, structured experience where your work is valued.',
+    intern3a: 'To apply, send your portfolio and CV to ',
+    intern3b: ', and tell us the dates you are available and whether the internship is required by your school.',
+  },
+  de: {
+    city: 'Berlin.',
+    profile: 'Profil',
+    profile1: 'Studio No Frame entwirft Ausstellungsarchitektur für Ausstellungen zu zeitgenössischer Kunst, Architektur und Forschung. Das Büro hat seinen Sitz in Berlin und arbeitet mit Kurator:innen, Künstler:innen, Institutionen, Projekträumen und Hochschulen.',
+    profile2: 'Die Arbeit umfasst Ausstellungsarchitektur, Produktion, Zusammenarbeit mit Künstler:innen, räumliche Forschung und Kuration. Jedes Projekt beginnt beim kuratorischen Konzept und beim vorhandenen Gebäude: dem Weg durch die Räume, der Frage, wie Werke gesehen und gelesen werden, und was danach wiederverwendet oder abgebaut werden kann.',
+    institutions: 'Institutionen',
+    artists: 'Künstler:innen, mit denen wir gearbeitet haben',
+    studio: 'Studio',
+    led1: 'Geleitet wird das Büro von ',
+    led2: ' (geb. 1986, Istanbul), Architekt und Künstler. Yelta Köm studierte Architektur an der Yıldız Technical University in Istanbul und an der Städelschule in Frankfurt am Main. Biografie und künstlerische Arbeit: ',
+    team: 'Das Team wechselt mit jeder Ausstellung: Gestalter:innen, Forscher:innen und Produktionsleiter:innen kommen für die jeweilige Arbeit zusammen.',
+    current: 'Aktuelles Team',
+    former: 'Frühere Teams und Kooperationen',
+    contact: 'Kontakt',
+    contact1: 'Studio No Frame, Berlin. Für Ausstellungsarchitektur, Produktion und Kuration schreiben Sie uns mit Ausstellung, Ort und Zeitraum. Wir antworten mit dem vollständigen Portfolio.',
+    internships: 'Praktika',
+    intern1: 'Bezahlte Praktika, aufgebaut um echte Projekte. Wir bieten strukturierte Remote-Praktika für Studierende der Gestaltung, Architektur, Kunst, Kulturwissenschaften und verwandter Fächer. Besonders willkommen sind Studierende, die ein Pflicht- oder Studienpraktikum absolvieren müssen.',
+    intern2a: 'Unbezahlte Praktika bieten wir nicht an.',
+    intern2b: ' Wir glauben an faire Vergütung und an eine begleitete, klar strukturierte Zeit, in der Ihre Arbeit zählt.',
+    intern3a: 'Schicken Sie Portfolio und Lebenslauf an ',
+    intern3b: ' und nennen Sie Ihren möglichen Zeitraum sowie ob das Praktikum von Ihrer Hochschule vorgeschrieben ist.',
+  },
+} as const;
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = TEXT[lang];
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const all = await getCatalogue(lang);
+const institutions = lang === 'de'
+  ? ['Haus der Kulturen der Welt', 'Istanbul Foundation for Culture and Arts (İKSV)', 'Istanbul Modern', 'Museum Ludwig', 'MAXXI Rom', 'Pera Museum', 'SALT', 'La Biennale di Venezia', 'Istanbul Biennale', 'Istanbul Design Biennale', 'Biennale Timișoara']
+  : ['Haus der Kulturen der Welt', 'Istanbul Foundation for Culture and Arts (İKSV)', 'Istanbul Modern', 'Museum Ludwig', 'MAXXI Rome', 'Pera Museum', 'SALT', 'La Biennale di Venezia', 'Istanbul Biennial', 'Istanbul Design Biennial', 'Timișoara Biennial'];
+const artists = ['Abbas Zahedi', 'Ahmet Öğüt', 'Amy Lien & Enzo Camacho', 'Ayşe Erkmen', 'Füsun Onur', 'Gülsün Karamustafa', 'Leman Darıcıoğlu', 'Monira Al Qadiri', 'Raul Walch', 'Tomás Saraceno'];
+const former = ['Ece Aktuğ', 'Gökalp Alaca', 'Ali Haydar Ararut', 'Elif Çak', 'Selin Doğaner', 'Bengü Erdem', 'Pelin Gezer', 'Nisa Gökgöz', 'İdil Gökgöz', 'Deniz İnal', 'Serap Kaçmaz', 'Utku Kan', 'Melisa Karataş', 'Yesol Kim', 'Emek Şayan', 'Elif Tan'];
+const strip = all.filter((p) => p.data.cover).slice(0, 10);
+---
+<section class="ab-top rv">
+  <h1 class="ab-big">{SENTENCE[lang]}</h1>
+  <p class="ab-sub" style="margin-top:12px">{T.city}</p>
+  <p class="ab-sub">{UI[lang].services.line}</p>
+</section>
+
+<section class="ab-sec rv">
+  <h2>{T.profile}</h2>
+  <div class="ab-two">
+    <p>{T.profile1}</p>
+    <p>{T.profile2}</p>
+  </div>
+</section>
+
+<div class="ab-strip rv" aria-hidden="true">
+  <div class="ab-strip-track">
+    {[...strip, ...strip].map((p) => (
+      <img src={`${base}${p.data.cover}`} srcset={srcset(base, p.data.cover)} sizes="30vw" alt="" loading="lazy" decoding="async" />
+    ))}
+  </div>
+</div>
+
+<SadePractice lang={lang} />
+
+<section class="ab-sec rv">
+  <h2>{T.institutions}</h2>
+  <ul class="ab-cloud">{institutions.map((n) => <li>{n}</li>)}</ul>
+  <h2>{T.artists}</h2>
+  <ul class="ab-cloud">{artists.map((n) => <li>{n}</li>)}</ul>
+</section>
+
+<section class="ab-sec rv">
+  <h2>{T.studio}</h2>
+  <div class="ab-two">
+    <div>
+      <p>{T.led1}<strong>Yelta Köm</strong>{T.led2}<a href="https://yeltakom.info">yeltakom.info</a>.</p>
+      <p>{T.team}</p>
+    </div>
+    <div>
+      <p class="mute">{T.current}</p>
+      <p>Kubilay Ercelep</p>
+      <p class="mute">{T.former}</p>
+      <p>{former.join(', ')}</p>
+    </div>
+  </div>
+</section>
+
+<section class="ab-sec rv" id="contact">
+  <h2>{T.contact}</h2>
+  <div class="ab-two">
+    <p>{T.contact1}</p>
+    <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a><br /><a href={SITE.instagram}>Instagram</a></p>
+  </div>
+</section>
+
+<section class="ab-sec rv" id="internships">
+  <h2>{T.internships}</h2>
+  <div class="ab-two">
+    <div>
+      <p>{T.intern1}</p>
+      <p><strong>{T.intern2a}</strong>{T.intern2b}</p>
+    </div>
+    <p>{T.intern3a}<a href={`mailto:${SITE.email}`}>{SITE.email}</a>{T.intern3b}</p>
+  </div>
+</section>
+
+<style>
+  html.s-js .rv:not(.in) { opacity: 0; transform: translateY(32px); }
+  .rv { transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  @media (prefers-reduced-motion: reduce) { html.s-js .rv:not(.in) { opacity: 1; transform: none; } .rv { transition: none; } }
+
+  .ab-top { padding: 80px var(--g) 140px; }
+  .ab-big { max-width: 22em; margin: 0; font: inherit; font-size: clamp(28px, 4vw, 56px); line-height: 1.08; letter-spacing: -0.02em; }
+  .ab-sub { max-width: 40em; margin: 32px 0 0; color: var(--mute); font-size: clamp(16px, 1.5vw, 20px); }
+
+  .ab-sec { display: grid; grid-template-columns: 1fr 3fr; gap: var(--g); padding: 0 var(--g) 140px; }
+  .ab-sec h2 { grid-column: 1; margin: 0; font: inherit; color: var(--mute); }
+  .ab-sec > :not(h2) { grid-column: 2; }
+  .ab-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--g); }
+  .ab-two p { max-width: 34em; margin: 0 0 1em; }
+  .ab-sec a { text-decoration: underline; text-underline-offset: .15em; text-decoration-color: #bbb; }
+  .ab-sec a:hover { text-decoration-color: var(--ink); }
+
+  .ab-cloud { list-style: none; margin: 0 0 56px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 0; font-size: clamp(20px, 2.4vw, 30px); line-height: 1.2; letter-spacing: -0.01em; }
+  .ab-cloud li::after { content: ','; margin-right: .4em; color: var(--mute); }
+  .ab-cloud li:last-child::after { content: '.'; }
+  .ab-sec h2 + .ab-cloud + h2 { margin-top: 0; }
+
+  .ab-strip { overflow: hidden; padding: 0 0 140px; }
+  .ab-strip-track { display: flex; gap: var(--g); width: max-content; animation: ab-run 90s linear infinite; }
+  .ab-strip img { height: 34vh; width: auto; }
+  .ab-strip:hover .ab-strip-track { animation-play-state: paused; }
+  @keyframes ab-run { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .ab-strip-track { animation: none; } }
+
+  @media (max-width: 760px) {
+    .ab-top { padding: 40px var(--g) 80px; }
+    .ab-sec { grid-template-columns: 1fr; padding-bottom: 80px; }
+    .ab-sec > :not(h2) { grid-column: 1; }
+    .ab-sec h2 { margin-bottom: 16px; }
+    .ab-two { grid-template-columns: 1fr; }
+    .ab-strip img { height: 26vh; }
+    .ab-strip { padding-bottom: 80px; }
+  }
+</style>
