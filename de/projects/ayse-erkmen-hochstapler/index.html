@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ayşe Erkmen: Hochstapler, MARIE 10, Berlin 2022 | Studio No Frame</title><meta name="description" content="Zeichnungen für Hochstapler von Ayşe Erkmen bei MARIE 10, Berlin: eine Rolle Luftpolsterfolie, aufrecht zwischen Boden und Decke gestellt und mit rotem Klebeband im Raum gehalten."><link rel="canonical" href="https://noframe.studio/de/projects/ayse-erkmen-hochstapler/"><meta property="og:type" content="website"><meta property="og:site_name" content="Studio No Frame"><meta property="og:locale" content="de_DE"><meta property="og:title" content="Ayşe Erkmen: Hochstapler, MARIE 10, Berlin 2022 | Studio No Frame"><meta property="og:description" content="Zeichnungen für Hochstapler von Ayşe Erkmen bei MARIE 10, Berlin: eine Rolle Luftpolsterfolie, aufrecht zwischen Boden und Decke gestellt und mit rotem Klebeband im Raum gehalten."><meta property="og:url" content="https://noframe.studio/de/projects/ayse-erkmen-hochstapler/"><meta property="og:image" content="https://noframe.studio/images/og/default.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://noframe.studio/images/og/default.jpg"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png"><link rel="sitemap" href="/sitemap.xml"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"CreativeWork","name":"Ayşe Erkmen: Hochstapler","headline":"Ayşe Erkmen: Hochstapler","description":"Zeichnungen für Hochstapler von Ayşe Erkmen bei MARIE 10, Berlin: eine Rolle Luftpolsterfolie, aufrecht zwischen Boden und Decke gestellt und mit rotem Klebeband im Raum gehalten.","url":"https://noframe.studio/de/projects/ayse-erkmen-hochstapler","image":[],"dateCreated":"2022","locationCreated":{"@type":"Place","name":"MARIE 10, Berlin"},"creator":{"@type":"Organization","name":"Studio No Frame","url":"https://noframe.studio/de/"},"creditText":"Zeichnungen — Studio No Frame","inLanguage":"de"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Projekte","item":"https://noframe.studio/de/"},{"@type":"ListItem","position":2,"name":"Ayşe Erkmen: Hochstapler","item":"https://noframe.studio/de/projects/ayse-erkmen-hochstapler"}]}]</script><link rel="stylesheet" href="/_astro/SadeProject.DYHTpSmV.css"><link rel="stylesheet" href="/_astro/Sade.-EHXsokZ.css"></head><body><script>document.documentElement.classList.add('s-js');</script><header class="s-head"><a class="s-name" href="/de/">Studio No Frame</a><nav><a href="/de/" class="on">Projekte</a><a href="/de/projects/">Index</a><a href="/de/about/">Profil</a><button type="button" data-menu>Menü</button><a class="s-lang" href="/projects/ayse-erkmen-hochstapler/" hreflang="en" lang="en" aria-label="English">EN</a></nav></header><main><article class="sp"><header class="sp-head"><h1>Ayşe Erkmen: Hochstapler</h1><p class="mute num">MARIE 10, Berlin, 2022</p></header><section class="sp-body"><div class="sp-text"><p>Zeichnungen für <em>Hochstapler</em> von Ayşe Erkmen bei MARIE 10, Berlin: eine Rolle Luftpolsterfolie, aufrecht zwischen Boden und Decke gestellt und mit rotem Klebeband im Raum gehalten. Die Rolle ist mit dem Band verschlossen und im Raum verspannt, sodass das einzelne senkrechte Element wie eine Säule im Raum steht, obwohl es nur Verpackungsmaterial ist. So markiert die Arbeit den Übergang vom leeren Raum zum Ausstellungsraum, ganz im Sinne von Erkmens Aufmerksamkeit für die gegebenen Bedingungen eines Ortes. Das Studio fertigte die Zeichnungen für die Arbeit an.</p><p><a href="https://www.ayseerkmen.com/works/hochstapler">Die Arbeit auf der Website der Künstlerin →</a></p></div><dl class="sp-facts"><div><dt>Ort</dt><dd>MARIE 10, Berlin</dd></div><div><dt>Laufzeit</dt><dd>24. Juni – 6. August 2022</dd></div><div><dt>Rolle</dt><dd>Zeichnungen</dd></div><div><dt>Künstler:innen</dt><dd>Ayşe Erkmen</dd></div></dl></section><nav class="sp-nav"><a href="/de/projects/ayse-erkmen-golden-horn/"><span class="mute">Zurück</span>Ayşe Erkmen: Golden Horn in the Golden Horn</a><a href="/de/projects/" class="mute sp-all">Alle Projekte</a><a href="/de/projects/leman-daricioglu-leaking-time/" class="nx"><span class="mute">Weiter</span>Leman Sevda Darıcıoğlu: Leaking time</a></nav></article><script>
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* rise on scroll */
+  const ups = [...document.querySelectorAll('.sp-up')];
+  if (still || !('IntersectionObserver' in window)) ups.forEach((el) => el.classList.add('in'));
+  else {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+    ups.forEach((el) => io.observe(el));
+    /* what is already on screen rises at once, even before the observer wakes */
+    const seen = () => ups.forEach((el) => { if (!el.classList.contains('in') && el.getBoundingClientRect().top < innerHeight * 0.9) el.classList.add('in'); });
+    requestAnimationFrame(seen); addEventListener('load', seen, { once: true });
+  }
+
+  /* lightbox */
+  const box = document.getElementById('sp-lb');
+  if (!box) return;
+  const imgs = [...document.querySelectorAll('.sp-fig img')];
+  const big = box.querySelector('img'), cap = box.querySelector('figcaption'), count = box.querySelector('.sp-lb-c');
+  const pad = (n) => String(n).padStart(2, '0');
+  let i = 0, last = null;
+  const show = (n, dir) => {
+    i = (n + imgs.length) % imgs.length;
+    const src = imgs[i];
+    big.src = src.getAttribute('src'); big.alt = src.alt;
+    const fc = src.closest('figure')?.querySelector('figcaption');
+    cap.textContent = fc ? fc.textContent.trim() : '';
+    count.textContent = `${pad(i + 1)} / ${pad(imgs.length)}`;
+    if (dir && !still) big.animate([{ transform: `translateX(${dir * 2}rem)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 400, easing: 'ease' });
+  };
+  const open = (n) => {
+    last = document.activeElement; show(n, 0); box.hidden = false; document.documentElement.style.overflow = 'hidden';
+    if (!still) box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease' });
+    box.querySelector('.sp-lb-x').focus();
+  };
+  const close = () => { box.hidden = true; document.documentElement.style.overflow = ''; last?.focus?.(); };
+  imgs.forEach((im, n) => {
+    im.tabIndex = 0; im.setAttribute('role', 'button');
+    im.addEventListener('click', () => open(n));
+    im.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(n); } });
+  });
+  box.querySelector('.sp-lb-x').addEventListener('click', close);
+  box.querySelector('.sp-lb-p').addEventListener('click', () => show(i - 1, -1));
+  box.querySelector('.sp-lb-n').addEventListener('click', () => show(i + 1, 1));
+  document.addEventListener('keydown', (e) => {
+    if (box.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight') show(i + 1, 1);
+    if (e.key === 'ArrowLeft') show(i - 1, -1);
+  });
+  let x0 = null;
+  box.addEventListener('pointerdown', (e) => { if (e.target.tagName !== 'BUTTON') x0 = e.clientX; });
+  box.addEventListener('pointerup', (e) => {
+    if (x0 === null) return; const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) dx < 0 ? show(i + 1, 1) : show(i - 1, -1);
+    else if (e.target === box || e.target === big) close();
+  });
+})();
+</script></main><footer class="s-foot"><span>Studio No Frame, Berlin</span><a href="mailto:contact@noframe.studio">contact@noframe.studio</a><a href="https://www.instagram.com/studio.no.frame/">Instagram</a><button type="button" data-reach>Kontakt</button></footer><div class="s-dim" data-close hidden></div><section class="s-menu" id="s-menu" data-base aria-hidden="true" aria-label="Menü"><button type="button" class="s-x" data-close>Schließen</button><div class="s-menu-in"><nav class="s-menu-main"><a href="/de/" style="--i:0">Projekte</a><a href="/de/projects/" style="--i:1">Index</a><a href="/de/about/" style="--i:2">Profil</a><button type="button" data-reach style="--i:3">Kontakt</button></nav><div class="s-menu-side"><div class="s-menu-cats"><p class="mute" style="--i:4">Praxis</p><a href="/de/projects/#exhibition-design" style="--i:5">Ausstellungsarchitektur</a><a href="/de/projects/#artist-collaborations" style="--i:6">Künstlerische Zusammenarbeit</a><a href="/de/projects/#research" style="--i:7">Räumliche Forschung</a><a href="/de/projects/#curation" style="--i:8">Kuratierung</a><a href="/de/projects/#web" style="--i:9">Web &amp; Visualisierung</a></div><div class="s-menu-contact mute"><a href="mailto:contact@noframe.studio" style="--i:11">contact@noframe.studio</a><a href="https://www.instagram.com/studio.no.frame/" style="--i:12">Instagram</a><a class="s-menu-lang" href="/projects/ayse-erkmen-hochstapler/" hreflang="en" lang="en" aria-label="English" style="--i:13">English</a></div></div></div></section><section class="s-reach" id="s-reach" aria-hidden="true" aria-label="Kontakt"><button type="button" class="s-x" data-close>Schließen</button><div class="s-reach-in"><p>Studio No Frame, Berlin. Für Ausstellungsarchitektur, Produktion und Kuration schreiben Sie uns mit Ausstellung, Ort und Zeitraum. Wir antworten mit dem vollständigen Portfolio.</p><p><a href="mailto:contact@noframe.studio">contact@noframe.studio</a><br><a href="https://www.instagram.com/studio.no.frame/">Instagram</a></p><p class="mute">Sie suchen ein Praktikum? <a href="/de/internships/">Lesen Sie zuerst die Praktikumsseite.</a></p></div></section><aside class="s-wip" id="wip" role="status" hidden><p>Diese Website befindet sich noch im Aufbau, Texte und Bilder können daher unvollständig sein. Wir bitten um Nachsicht.</p><button type="button" aria-label="Schließen">×</button></aside><script>
+(() => {
+  /* "still being built": once per visit it slides in, and it stays closed from page to page */
+  const box = document.getElementById('wip');
+  let seen = false;
+  try { seen = sessionStorage.getItem('wip') === '1'; sessionStorage.setItem('wip', '1'); } catch (e) {}
+  if (seen) return;
+  box.hidden = false;
+  box.querySelector('button').addEventListener('click', () => {
+    box.classList.add('out');
+    setTimeout(() => { box.hidden = true; }, 450);
+  });
+})();
+</script><script type="module">var e=document.documentElement,t=matchMedia(`(prefers-reduced-motion: reduce)`).matches,n=document.getElementById(`s-menu`),r=document.getElementById(`s-reach`),i=document.querySelector(`.s-dim`),a=null,o=null;function s(t){a&&a!==t&&c(a,!0),a=t,o=document.activeElement,i.hidden=!1,requestAnimationFrame(()=>{i.classList.add(`on`),t.classList.add(`open`)}),t.setAttribute(`aria-hidden`,`false`),e.classList.add(`s-locked`),t.querySelector(`.s-x`)?.focus({preventScroll:!0})}function c(n,r=!1){if(n.classList.remove(`open`),n.setAttribute(`aria-hidden`,`true`),n===a&&(a=null),!r){i.classList.remove(`on`),e.classList.remove(`s-locked`);let n=()=>{a||(i.hidden=!0)};t?n():setTimeout(n,600),o?.focus({preventScroll:!0})}}var l=()=>{a&&c(a)};window.sadeMenu=()=>s(n),window.sadeReachOut=()=>s(r),document.addEventListener(`click`,e=>{let t=e.target.closest(`[data-menu],[data-reach],[data-close]`);t&&(e.preventDefault(),t.hasAttribute(`data-close`)?l():t.hasAttribute(`data-menu`)?s(n):s(r))}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&l()});var u=(n.dataset.base??``)+`/`,d=u+`admin`;e.classList.add(`s-ready`),addEventListener(`pageshow`,t=>{t.persisted&&(e.classList.remove(`s-leave`),e.classList.add(`s-ready`),l())}),document.addEventListener(`click`,n=>{if(n.defaultPrevented||n.button!==0||n.metaKey||n.ctrlKey||n.shiftKey||n.altKey)return;let r=n.target.closest(`a`);if(!r||r.target||r.hasAttribute(`download`)||!r.href)return;let i=new URL(r.href);i.origin===location.origin&&i.pathname.startsWith(u)&&(i.pathname===d||i.pathname.startsWith(d+`/`)||(i.pathname===location.pathname&&i.hash?l():(n.preventDefault(),t?location.href=r.href:(l(),e.classList.add(`s-leave`),setTimeout(()=>{location.href=r.href},380)))))});</script></body></html>
