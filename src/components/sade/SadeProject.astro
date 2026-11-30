@@ -34,7 +34,7 @@ const caption = (src: string) => {
 };
 const alt = (src: string) => caption(src).text || `${d.title}, ${d.venue}`;
 
-/* the cover leads; drawings (…-dwg-NN) leave the photographs and gather at the end */
+/* the cover leads; drawings (…-dwg-NN) are set among the photograph rows, spread evenly */
 const all = [...new Set(d.images as string[])];
 const isDwg = (src: string) => /-dwg-/.test(src);
 const lead: string | undefined = d.cover || all.find((s) => !isDwg(s));
@@ -97,6 +97,15 @@ const textAfter = new Map<number, string>();
 const introAll = rows.length ? intro : paras.join('');
 later.forEach((ph, k) => textAfter.set(Math.min(rows.length - 1, (k + 1) * every - 1), (textAfter.get(Math.min(rows.length - 1, (k + 1) * every - 1)) ?? '') + ph));
 const total = (lead ? 1 : 0) + photos.length + drawings.length;
+/* drawing k goes after photo row round((k+1)·n/(d+1)) − 1, so they fall
+   evenly through the page, alternating left and right */
+const dwgAfter = new Map<number, string[]>();
+drawings.forEach((src, k) => {
+  const at = rows.length ? Math.max(0, Math.round(((k + 1) * rows.length) / (drawings.length + 1)) - 1) : -1;
+  dwgAfter.set(at, [...(dwgAfter.get(at) ?? []), src]);
+});
+const dwgFig = (src: string, i: number) => { const { w, h } = dims(src); return { src, w, h, r: w / h, side: i % 2 ? 'r' : 'l' }; };
+let dwgN = 0;
 ---
 <article class="sp">
   <header class="sp-head">
@@ -134,11 +143,17 @@ const total = (lead ? 1 : 0) + photos.length + drawings.length;
           ); })}
         </div>
         {textAfter.has(ri) && <div class:list={['sp-inter', 'sp-up', ri % 2 ? 'r' : 'l']} set:html={textAfter.get(ri)} />}
+        {(dwgAfter.get(ri) ?? []).map((src) => { const f = dwgFig(src, dwgN++); const c = caption(src); return (
+          <figure class:list={['sp-fig', 'sp-dw', 'sp-up', f.side, f.h > f.w && 'tall']} style={`--r:${f.r.toFixed(4)}`}>
+            <div class="sp-im"><img src={`${base}${src}`} srcset={srcset(base, src)} sizes="(min-width: 761px) 66vw, 100vw" width={f.w} height={f.h} alt={alt(src)} loading="lazy" decoding="async" /></div>
+            {(c.text || c.credit) && <figcaption>{c.text}{c.text && c.credit && ' · '}{c.credit}</figcaption>}
+          </figure>
+        ); })}
       </>))}
     </div>
   )}
 
-  {drawings.length > 0 && (
+  {dwgAfter.has(-1) && (
     <section class="sp-dwg">
       <h2 class="mute sp-up">{L.drawings}</h2>
       <div class="sp-dwg-list">
@@ -220,6 +235,10 @@ const total = (lead ? 1 : 0) + photos.length + drawings.length;
   .sp-dwg { display: grid; grid-template-columns: 1fr 3fr; gap: 40px var(--g); padding: 160px var(--g) 0; align-items: start; }
   .sp-dwg h2 { font: inherit; margin: 0; position: sticky; top: 64px; }
   .sp-dwg-list { display: grid; gap: 80px; }
+  /* drawings among the photographs: two thirds of the width, left or right in turn */
+  .sp-dw { width: calc(66.66% - var(--g) / 2); }
+  .sp-dw.r { margin-left: auto; }
+  .sp-dw.tall { width: min(calc(66.66% - var(--g) / 2), calc(92vh * var(--r))); }
   /* a drawing taller than wide is held to the screen height, its frame as
      wide as the sheet itself */
   .sp-dwg-list .tall .sp-im { width: min(100%, calc(92vh * var(--r))); }
@@ -270,6 +289,7 @@ const total = (lead ? 1 : 0) + photos.length + drawings.length;
     .sp-dwg { grid-template-columns: 1fr; padding-top: 80px; gap: 24px; }
     .sp-dwg h2 { position: static; }
     .sp-dwg-list { gap: 40px; }
+    .sp-dw, .sp-dw.tall { width: 100%; margin-left: 0; }
     .sp-facts div { grid-template-columns: 1fr; gap: 0; margin-bottom: 14px; }
     .sp-nav { grid-template-columns: 1fr; gap: 24px; padding-top: 80px; }
     .sp-nav a.nx { text-align: left; }
