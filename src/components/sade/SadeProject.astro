@@ -75,6 +75,27 @@ const facts: [string, string | undefined][] = [
   [t.facts.team, d.team], [t.facts.photo, d.photo],
 ];
 const shown = facts.filter(([, v]) => v);
+/* the text: the opening paragraph sits under the title with the facts, so it is
+   read first; later paragraphs are set between the photograph rows */
+const html = Astro.slots.has('default') ? await Astro.slots.render('default') : '';
+let paras = html.split(/(?=<p[\s>])/).map((x) => x.trim()).filter(Boolean);
+/* a single long paragraph is cut at sentence ends into three parts, so the
+   text can run beside the photographs instead of standing in one block */
+if (paras.length === 1) {
+  const inner = paras[0].replace(/^<p[^>]*>/, '').replace(/<\/p>\s*$/, '');
+  const sents = inner.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜÅÇĞİŞ«“"(])/);
+  const words = inner.replace(/<[^>]+>/g, '').split(/\s+/).length;
+  if (sents.length >= 4 && words > 80) {
+    const k = Math.ceil(sents.length / 3);
+    paras = [sents.slice(0, k), sents.slice(k, 2 * k), sents.slice(2 * k)].filter((g) => g.length).map((g) => `<p>${g.join(' ')}</p>`);
+  }
+}
+const intro = paras.slice(0, 1).join('');
+const later = paras.slice(1);
+const every = later.length ? Math.max(1, Math.floor(rows.length / (later.length + 1))) : 0;
+const textAfter = new Map<number, string>();
+const introAll = rows.length ? intro : paras.join('');
+later.forEach((ph, k) => textAfter.set(Math.min(rows.length - 1, (k + 1) * every - 1), (textAfter.get(Math.min(rows.length - 1, (k + 1) * every - 1)) ?? '') + ph));
 const total = (lead ? 1 : 0) + photos.length + drawings.length;
 ---
 <article class="sp">
@@ -82,6 +103,13 @@ const total = (lead ? 1 : 0) + photos.length + drawings.length;
     <h1>{d.title}</h1>
     <p class="mute num">{d.venue}, {d.year}</p>
   </header>
+
+  <section class="sp-body">
+    <div class="sp-text" set:html={introAll} />
+    <dl class="sp-facts">
+      {shown.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+    </dl>
+  </section>
 
   {leadRow.length > 0 && (
     <div class:list={['sp-row', 'sp-lead', 'in', rowClass(leadRow)]}>
@@ -94,16 +122,9 @@ const total = (lead ? 1 : 0) + photos.length + drawings.length;
     </div>
   )}
 
-  <section class="sp-body sp-up">
-    <div class="sp-text"><slot /></div>
-    <dl class="sp-facts">
-      {shown.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
-    </dl>
-  </section>
-
   {rows.length > 0 && (
     <div class="sp-ims">
-      {rows.map((row) => (
+      {rows.map((row, ri) => (<>
         <div class:list={['sp-row', 'sp-up', rowClass(row)]}>
           {row.map((m) => { const c = caption(m.src); return (
             <figure class="sp-fig" style={`--r:${m.r.toFixed(4)}`}>
@@ -112,7 +133,8 @@ const total = (lead ? 1 : 0) + photos.length + drawings.length;
             </figure>
           ); })}
         </div>
-      ))}
+        {textAfter.has(ri) && <div class:list={['sp-inter', 'sp-up', ri % 2 ? 'r' : 'l']} set:html={textAfter.get(ri)} />}
+      </>))}
     </div>
   )}
 
@@ -169,7 +191,11 @@ const total = (lead ? 1 : 0) + photos.length + drawings.length;
   .sp-lead { padding: 0 var(--g); }
 
   /* text left, facts right */
-  .sp-body { display: grid; grid-template-columns: 1fr 1fr; gap: 40px var(--g); padding: 100px var(--g) 140px; align-items: start; }
+  .sp-body { display: grid; grid-template-columns: 1fr 1fr; gap: 40px var(--g); padding: 48px var(--g) 80px; align-items: start; }
+  .sp-text { font-size: var(--s1, 1.2rem); line-height: 1.35; letter-spacing: -0.005em; }
+  .sp-inter { max-width: 40em; font-size: var(--s1, 1.2rem); line-height: 1.4; letter-spacing: -0.005em; }
+  .sp-inter p { margin: 0 0 1em; } .sp-inter p:last-child { margin: 0; }
+  .sp-inter.l { margin-left: 0; } .sp-inter.r { margin-left: calc(33.33% + var(--g) / 2); }
   .sp-text { max-width: 68ch; }
   .sp-text p { margin: 0 0 1em; }
   .sp-text p:last-child { margin-bottom: 0; }
@@ -233,7 +259,8 @@ const total = (lead ? 1 : 0) + photos.length + drawings.length;
 
   @media (max-width: 760px) {
     .sp { padding-top: 24px; }
-    .sp-body { grid-template-columns: 1fr; padding: 56px var(--g) 80px; }
+    .sp-body { grid-template-columns: 1fr; padding: 32px var(--g) 56px; }
+    .sp-inter.r { margin-left: 0; }
     .sp-head { padding-bottom: 28px; }
     .sp-ims { gap: 40px; }
     .sp-row { flex-direction: column; gap: 40px; }

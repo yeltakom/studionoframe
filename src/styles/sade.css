@@ -134,3 +134,9 @@ html.s-locked { overflow: hidden; }
   .s-ims { gap: 40px; }
   .s-ims figure.half { width: 100%; }
 }
+
+/* fail-safe: whatever waits to be revealed on scroll is shown after 2.5s even
+   if the observer never fires (some browsers, blocked scripts) */
+@keyframes s-show { to { opacity: 1; transform: none; } }
+html.s-js:not(.s-ready) main { animation: s-show .5s 1.5s forwards; }
+html.s-js .sp-up:not(.in), html.s-js .sv:not(.in), html.s-js .rv:not(.in), html.s-js .ev-line:not(.in), html.s-js .ev-ab a:not(.in) { animation: s-show .8s 2.5s forwards; }
