@@ -7,13 +7,13 @@ order: 10
 category: "artist-collaborations"
 home: false
 current: false
-dates: ""
+dates: "17 September – 20 November 2022"
 curator: "Ute Meta Bauer, Amar Kanwar, David Teh"
 artists: "Zeynep Sıla Akıncı, Ruken Aydoğdu, Özge Çelikaslan, Leyla Keskin, Yelta Köm, Mezra Öner, Merve Gül Özokcu, Yıldız Tahtacı, Pelin Tan, Agit Ozdemir, Ekoloji Derneği, GaiaEkoloji, Nishat Awan, Zahra Hussain, Lena Saraj, Ishita Sharma, Asim Rafiqui, Atelier Cartographique, İlke Şanlıer Yüksel"
 graphic: "Emre Çıkınoğlu (biennial identity)"
 client: ""
 team: ""
-photo: ""
+photo: "Sahir Uğur Eren"
 summary: "Organized by Arazi Assembly and Topological Atlas at the 17th Istanbul Biennial, the exhibition explored the displacement of communities in the Tigris basin: forced displacements, dispossessed female farmers, undocumented migrants, and urban/rural resistance practices."
 cover: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-01.jpg"
 images:
@@ -27,7 +27,37 @@ images:
   - "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-08.jpg"
   - "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-09.jpg"
   - "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-10.jpg"
-captions: []
+captions:
+  - image: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-01.jpg"
+    text: "Wall label of the installation, in Turkish and English"
+    credit: ""
+  - image: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-02.jpg"
+    text: "Fabric print with a map of keywords from the collective research"
+    credit: ""
+  - image: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-03.jpg"
+    text: "View across the room: wall tables with screens, the central table and the carpet at the far end"
+    credit: ""
+  - image: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-04.jpg"
+    text: "Wall tables with screens and tablets, the central table and the suspended carpet"
+    credit: ""
+  - image: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-05.jpg"
+    text: "Exhibition text and a wall table with screens for the video works and online archives"
+    credit: ""
+  - image: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-06.jpg"
+    text: "The suspended carpet by the window, with a wall table and tablet"
+    credit: ""
+  - image: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-07.jpg"
+    text: "Topological Atlas with women of Bajaur, Khyber-Pakhtunkhwa, Partial Weaves (2022), hand-knotted carpet"
+    credit: ""
+  - image: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-08.jpg"
+    text: "Central table with seed samples and printed matter; the fabric print between the windows"
+    credit: ""
+  - image: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-09.jpg"
+    text: "Zahra Hussain, Yumna Sadiq, Syed Kamran Ali Rizvi, Thin Sections (2022), crushed stone sandwiched in glass"
+    credit: ""
+  - image: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-10.jpg"
+    text: "Topological Atlas with women of Bajaur, Khyber-Pakhtunkhwa, Partial Weaves (2022), hand-knotted carpet"
+    credit: ""
 ---
 
-Organized by Arazi Assembly and Topological Atlas at the 17th Istanbul Biennial, the exhibition explored the displacement of communities in the Tigris basin: forced displacements, dispossessed female farmers, undocumented migrants, and urban/rural resistance practices.
+Organized by Arazi Assembly and Topological Atlas at the 17th Istanbul Biennial, the exhibition explored the displacement of communities in the Tigris basin: forced displacements, dispossessed female farmers, undocumented migrants, and urban/rural resistance practices. Yelta Köm took part in both collectives as an artist and designed the spatial layout and production of the mixed-media installation at Müze Gazhane. Long tables along the walls carry screens and tablets with video works and online archives; a central table holds seed samples, glass sections of crushed stone and printed matter; a fabric print with a map of keywords from the collective research hangs between the windows. <em>Partial Weaves</em>, a hand-knotted carpet made by Topological Atlas with women of Bajaur, Khyber-Pakhtunkhwa, is suspended in the room. The project was produced with the support of Pelin Tan, CAD+SR and SAHA; Topological Atlas is funded by the European Research Council under the European Union’s Horizon 2020 programme.

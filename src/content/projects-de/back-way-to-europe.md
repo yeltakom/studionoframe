@@ -30,6 +30,6 @@ captions:
     text: "Podcast"
 ---
 
-Webdesign und Entwicklung für eine gemeinsame Podcast- und öffentliche Forschungsplattform, entstanden mit gambischen Advokat:innen und Aktivist:innen, herausgegeben von Allegra Lab und gefördert von der Deutschen Forschungsgemeinschaft (DFG) und dem Outreach-Programm der Universität Bayreuth.
+Webdesign und Entwicklung für <em>Back Way to Europe</em>, eine gemeinsame Podcast- und öffentliche Forschungsplattform, entstanden mit gambischen Advokat:innen und Aktivist:innen, herausgegeben von Allegra Lab und gefördert von der Deutschen Forschungsgemeinschaft (DFG) und dem Outreach-Programm der Universität Bayreuth. Die Plattform zeigt die eigenen Analysen gambischer Advokat:innen zum Grenzregime: Visabeschränkungen, Haft, Asyl, Rückkehr, Ungleichheit und koloniale Geschichte. Die Website gliedert sich in Bereiche: den Podcast mit vollständigen Transkripten jeder Folge; Collaborative Research, über die gemeinsame Arbeitsweise; Institutional Mapping, mit Karten der Grenzpolitik; sowie Publications and Public Engagement, mit frei zugänglichen Karten und Publikationen. Das Studio entwickelte Konzept und Visualisierungen und gestaltete und baute die Website auf Squarespace.
 
 <a href="https://www.backwaytoeurope.com/">Zur Website →</a>

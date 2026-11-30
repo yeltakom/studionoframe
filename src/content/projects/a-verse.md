@@ -7,10 +7,10 @@ order: 2
 category: "exhibition-design"
 home: false
 current: false
-dates: ""
+dates: "16 September 2025 – 8 February 2026"
 curator: "Elif Kamışlı"
 artists: "Åsa Jungnelius"
-client: ""
+client: "Pera Museum, Istanbul"
 team: "Pelin Gezer"
 photo: ""
 summary: "Exhibition architecture and spatial concept for the first solo exhibition of Swedish artist Åsa Jungnelius in Turkey, curated by Elif Kamışlı."
@@ -26,7 +26,37 @@ images:
   - "/images/projects/a-verse/a-verse-08.jpg"
   - "/images/projects/a-verse/a-verse-09.jpg"
   - "/images/projects/a-verse/a-verse-10.jpg"
-captions: []
+captions:
+  - image: "/images/projects/a-verse/a-verse-01.jpg"
+    text: "Scaffold with hanging glass along the wall of Peo Olsson’s obsidian field photographs; a dark sculpture on the floor beyond"
+    credit: ""
+  - image: "/images/projects/a-verse/a-verse-02.jpg"
+    text: "White sculpture on a marble block carved with vertical lines"
+    credit: ""
+  - image: "/images/projects/a-verse/a-verse-03.jpg"
+    text: "The passage between scaffold and photographs, with hanging glass"
+    credit: ""
+  - image: "/images/projects/a-verse/a-verse-04.jpg"
+    text: "The scaffold as a pitched frame over vitrines, with sculptures standing inside"
+    credit: ""
+  - image: "/images/projects/a-verse/a-verse-05.jpg"
+    text: "Open floor with a low shelf frame, a green glass sculpture on a stone plinth and a hanging pink glass sculpture"
+    credit: ""
+  - image: "/images/projects/a-verse/a-verse-06.jpg"
+    text: "Wall with the exhibition text, the low shelf frame and a green glass sculpture"
+    credit: ""
+  - image: "/images/projects/a-verse/a-verse-07.jpg"
+    text: "Inside the scaffold: hanging pink glass, vitrines and a green glass sculpture on a carved stone base"
+    credit: ""
+  - image: "/images/projects/a-verse/a-verse-08.jpg"
+    text: "The scaffold from outside, with display tables and a plinth inside"
+    credit: ""
+  - image: "/images/projects/a-verse/a-verse-09.jpg"
+    text: "Hanging pink glass sculpture at the edge of the scaffold, view across the gallery"
+    credit: ""
+  - image: "/images/projects/a-verse/a-verse-10.jpg"
+    text: "View across the open floor, a single hanging work in the foreground"
+    credit: ""
 ---
 
-Exhibition architecture and spatial concept for the first solo exhibition of Swedish artist Åsa Jungnelius in Turkey, curated by Elif Kamışlı. The exhibition brings together Jungnelius's glass and marble sculptures (including four new works produced with glassworkers in Denizli) alongside historical glass objects, handwoven cords, and Peo Olsson's photographs of obsidian fields in Eastern Anatolia. The spatial concept is conceived as a landscape oscillating between stillness and density, in which a scaffold structure built into the gallery acts as both display armature and conceptual framework.
+Exhibition architecture and spatial concept for <em>A Verse, Written with Earth, Fire, Water, and Air</em>, the first solo exhibition of Swedish artist Åsa Jungnelius in Turkey, curated by Elif Kamışlı at Pera Museum. The exhibition brings together Jungnelius's glass and marble sculptures (including four new works produced with glassworkers in Denizli) alongside historical glass objects, archaeological finds, found materials, handwoven cords, and Peo Olsson's photographs of the obsidian fields of Bitlis, Van and Kars. The spatial concept is conceived as a landscape oscillating between stillness and density. A scaffold structure built into the gallery acts as both display armature and conceptual framework: it holds the historical objects and cords on shelves and in vitrines, carries hanging glass and runs along the wall of photographs, while the sculptures stand on the open floor around it. The studio also managed the installation, coordinating with the artist, the curator and the Pera Museum team.

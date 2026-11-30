@@ -7,13 +7,13 @@ order: 12
 category: "artist-collaborations"
 home: false
 current: false
-dates: ""
+dates: "17. September – 20. November 2022"
 curator: "Ute Meta Bauer, Amar Kanwar, David Teh"
 artists: "Ahmet Öğüt, Yelta Köm, Pelin Tan, Amal Jibril, Suha Nabhan"
 graphic: "Emre Çıkınoğlu (Biennale-Identität)"
 client: ""
 team: ""
-photo: ""
+photo: "Sahir Uğur Eren"
 summary: "Koordination, Aufbau und Produktionsdesign für The Silent University Orientation Program, initiiert von Ahmet Öğüt auf der 17. Istanbul Biennale."
 cover: "/images/projects/silent-university-istanbul/silent-university-istanbul-01.jpg"
 images:
@@ -27,7 +27,37 @@ images:
   - "/images/projects/silent-university-istanbul/silent-university-istanbul-08.jpg"
   - "/images/projects/silent-university-istanbul/silent-university-istanbul-09.jpg"
   - "/images/projects/silent-university-istanbul/silent-university-istanbul-10.jpg"
-captions: []
+captions:
+  - image: "/images/projects/silent-university-istanbul/silent-university-istanbul-01.jpg"
+    text: "Eingang im Müze Gazhane: Banner der Biennale, dahinter der gelbe Raum mit Bildschirmen"
+    credit: "Photo: Sahir Uğur Eren"
+  - image: "/images/projects/silent-university-istanbul/silent-university-istanbul-02.jpg"
+    text: "Gelbe Wand mit dem Satz „Everybody has the right to educate“ in mehreren Sprachen"
+    credit: "Photo: Sahir Uğur Eren"
+  - image: "/images/projects/silent-university-istanbul/silent-university-istanbul-03.jpg"
+    text: "Aufgezeichnete Vorlesungen auf Bildschirmen um einen runden gelben Sitz"
+    credit: "Photo: Sahir Uğur Eren"
+  - image: "/images/projects/silent-university-istanbul/silent-university-istanbul-04.jpg"
+    text: "Bildschirme auf schwarzen Ständern, darüber das Emblem der Silent University"
+    credit: "Photo: Sahir Uğur Eren"
+  - image: "/images/projects/silent-university-istanbul/silent-university-istanbul-05.jpg"
+    text: "Weiße offene Regale mit Ordnern und Büchern vor der gelben Wand"
+    credit: "Photo: Sahir Uğur Eren"
+  - image: "/images/projects/silent-university-istanbul/silent-university-istanbul-06.jpg"
+    text: "Regale mit schwarzen und gelben Ordnern, darunter ausgelegte Bücher"
+    credit: "Photo: Sahir Uğur Eren"
+  - image: "/images/projects/silent-university-istanbul/silent-university-istanbul-07.jpg"
+    text: "Bücher über Bildung auf einem weißen Regalbrett"
+    credit: "Photo: Sahir Uğur Eren"
+  - image: "/images/projects/silent-university-istanbul/silent-university-istanbul-08.jpg"
+    text: "Ivan Illich, Okulsuz Toplum, auf dem Regal"
+    credit: "Photo: Sahir Uğur Eren"
+  - image: "/images/projects/silent-university-istanbul/silent-university-istanbul-09.jpg"
+    text: "Bücher über Bildung auf dem Regal"
+    credit: "Photo: Sahir Uğur Eren"
+  - image: "/images/projects/silent-university-istanbul/silent-university-istanbul-10.jpg"
+    text: "Publikationen der Silent University auf dem Regal"
+    credit: "Photo: Sahir Uğur Eren"
 ---
 
-Koordination, Aufbau und Produktionsdesign für <em>The Silent University Orientation Program</em>, initiiert von Ahmet Öğüt auf der 17. Istanbul Biennale. Das Programm verband Online-Vorlesungen mit Veranstaltungen vor Ort und verhandelte das Recht auf Bildung für Geflüchtete und Vertriebene.
+Koordination, Aufbau und Produktionsdesign für <em>The Silent University Orientation Program</em>, initiiert von Ahmet Öğüt und gemeinsam mit dem Kunstverein in Hamburg für die 17. Istanbul Biennale organisiert, mit Unterstützung von SAHA. Das Programm verband Online-Vorlesungen mit Veranstaltungen vor Ort und verhandelte das Recht auf Bildung für Geflüchtete und Vertriebene, mit Vortragenden und Beitragenden wie Fahima Alnablsi, Bridget Fonkeu, Mine Boztaş, Irem Somer, Salah Zatar und Odugbesan Abimbola. Im Müze Gazhane trägt ein gelber Raum den Satz „Everybody has the right to educate“ auf Türkisch, Englisch, Arabisch und Kurdisch. Bildschirme auf schwarzen Ständern zeigen die aufgezeichneten Vorlesungen rund um einen runden gelben Sitz, weiße offene Regale tragen Ordner und Bücher über Bildung. Yelta Köm arbeitete als Programmkoordinator, mit Pelin Tan als Beraterin sowie Amal Jibril und Suha Nabhan im Team. Die Aufgabe umfasste die räumliche Disposition, den Aufbau und die Videoarbeiten sowie Logistik und Abstimmung mit lokalen und internationalen Partner:innen.

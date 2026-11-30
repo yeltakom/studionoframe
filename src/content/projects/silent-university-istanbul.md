@@ -7,13 +7,13 @@ order: 12
 category: "artist-collaborations"
 home: false
 current: false
-dates: ""
+dates: "17 September – 20 November 2022"
 curator: "Ute Meta Bauer, Amar Kanwar, David Teh"
 artists: "Ahmet Öğüt, Yelta Köm, Pelin Tan, Amal Jibril, Suha Nabhan"
 graphic: "Emre Çıkınoğlu (biennial identity)"
 client: ""
 team: ""
-photo: ""
+photo: "Sahir Uğur Eren"
 summary: "Coordination, installation and production design for The Silent University Orientation Program, initiated by Ahmet Öğüt at the 17th Istanbul Biennial."
 cover: "/images/projects/silent-university-istanbul/silent-university-istanbul-01.jpg"
 images:
@@ -27,7 +27,37 @@ images:
   - "/images/projects/silent-university-istanbul/silent-university-istanbul-08.jpg"
   - "/images/projects/silent-university-istanbul/silent-university-istanbul-09.jpg"
   - "/images/projects/silent-university-istanbul/silent-university-istanbul-10.jpg"
-captions: []
+captions:
+  - image: "/images/projects/silent-university-istanbul/silent-university-istanbul-01.jpg"
+    text: "Entrance at Müze Gazhane: biennial banners, the yellow room with screens behind"
+    credit: "Photo: Sahir Uğur Eren"
+  - image: "/images/projects/silent-university-istanbul/silent-university-istanbul-02.jpg"
+    text: "Yellow wall with the sentence “Everybody has the right to educate” in several languages"
+    credit: "Photo: Sahir Uğur Eren"
+  - image: "/images/projects/silent-university-istanbul/silent-university-istanbul-03.jpg"
+    text: "Recorded lectures on screens around a round yellow seat"
+    credit: "Photo: Sahir Uğur Eren"
+  - image: "/images/projects/silent-university-istanbul/silent-university-istanbul-04.jpg"
+    text: "Screens on black stands, the Silent University emblem above"
+    credit: "Photo: Sahir Uğur Eren"
+  - image: "/images/projects/silent-university-istanbul/silent-university-istanbul-05.jpg"
+    text: "White open shelves with folders and books against the yellow wall"
+    credit: "Photo: Sahir Uğur Eren"
+  - image: "/images/projects/silent-university-istanbul/silent-university-istanbul-06.jpg"
+    text: "Shelves with black and yellow folders, books laid out below"
+    credit: "Photo: Sahir Uğur Eren"
+  - image: "/images/projects/silent-university-istanbul/silent-university-istanbul-07.jpg"
+    text: "Books on education laid out on a white shelf"
+    credit: "Photo: Sahir Uğur Eren"
+  - image: "/images/projects/silent-university-istanbul/silent-university-istanbul-08.jpg"
+    text: "Ivan Illich, Okulsuz Toplum, on the shelf"
+    credit: "Photo: Sahir Uğur Eren"
+  - image: "/images/projects/silent-university-istanbul/silent-university-istanbul-09.jpg"
+    text: "Books on education on the shelf"
+    credit: "Photo: Sahir Uğur Eren"
+  - image: "/images/projects/silent-university-istanbul/silent-university-istanbul-10.jpg"
+    text: "Silent University publications on the shelf"
+    credit: "Photo: Sahir Uğur Eren"
 ---
 
-Coordination, installation and production design for <em>The Silent University Orientation Program</em>, initiated by Ahmet Öğüt at the 17th Istanbul Biennial. The program brought together online lectures and on-site events addressing the right to education for displaced people and forced migrants.
+Coordination, installation and production design for <em>The Silent University Orientation Program</em>, initiated by Ahmet Öğüt and organised with Kunstverein in Hamburg for the 17th Istanbul Biennial, with the support of SAHA. The program brought together online lectures and on-site events addressing the right to education for displaced people and forced migrants, with lecturers and contributors including Fahima Alnablsi, Bridget Fonkeu, Mine Boztaş, Irem Somer, Salah Zatar and Odugbesan Abimbola. At Müze Gazhane, a yellow room carries the sentence “Everybody has the right to educate” in Turkish, English, Arabic and Kurdish. Screens on black stands show the recorded lectures around a round yellow seat, and white open shelves hold folders and books on education. Yelta Köm worked as program coordinator, with Pelin Tan as consultant and Amal Jibril and Suha Nabhan in the team. The role covered the spatial layout, the installation and the video works, as well as logistics and coordination with local and international partners.

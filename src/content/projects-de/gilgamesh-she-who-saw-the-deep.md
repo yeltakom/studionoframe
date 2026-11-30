@@ -7,7 +7,7 @@ order: 21
 category: "artist-collaborations"
 home: false
 current: false
-dates: ""
+dates: "15 October 2022 (premiere)"
 curator: ""
 artists: "Anton Vidokle, Pelin Tan"
 client: ""
@@ -30,4 +30,4 @@ captions:
     credit: "Courtesy of the artists"
 ---
 
-Line Production für den Film von Anton Vidokle und Pelin Tan, gedreht am Tigris bei Mardin, Hasankeyf und Dara, mit einem rein weiblichen Ensemble des Amed Theaters in Diyarbakır.
+Line Production für den Film von Anton Vidokle und Pelin Tan, gedreht am Tigris bei Mardin, Hasankeyf und Dara, mit einem rein weiblichen Ensemble des Amed Theaters in Diyarbakır. Der Film (47 Minuten, auf Kurdisch und Türkisch) folgt dem Gilgamesch-Epos: Nach dem Tod seines Freundes Enkidu macht sich Gilgamesch, König von Uruk, auf die Suche nach der Unsterblichkeit und begegnet der Göttin Ischtar, den Skorpionmenschen und Utnapischtim, der die große Flut in einem selbst gebauten Boot überlebte. Yelta Köm war Produktionsleiter. Studio No Frame übernahm das Szenenbild, mit Yelta Köm und Elif Çak sowie Eznur Toprak, Kubilay Ercelep, Serap Kaçmaz und Zelal Gezici als Assistenz. Die Kamera führte Ayman Nahle, die Musik stammt von Alva Noto. Der Film hatte am 15. Oktober 2022 Premiere beim New York Kurdish Film Festival und beim Kurdischen Filmfestival Berlin.

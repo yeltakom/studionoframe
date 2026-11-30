@@ -27,16 +27,36 @@ images:
   - "/images/projects/tirailleurs/tirailleurs-09.jpg"
   - "/images/projects/tirailleurs/tirailleurs-10.jpg"
 captions:
-  - { image: "/images/projects/tirailleurs/tirailleurs-01.jpg", text: "Binta Diaw, 1.12.44-1 – Édition 1/3 (2021)", credit: "" }
-  - { image: "/images/projects/tirailleurs/tirailleurs-02.jpg", text: "Pélagie Gbaguidi, The Architecture of Courage (2026)", credit: "" }
-  - { image: "/images/projects/tirailleurs/tirailleurs-03.jpg", text: "Pélagie Gbaguidi, The Architecture of Courage (2026)", credit: "" }
-  - { image: "/images/projects/tirailleurs/tirailleurs-04.jpg", text: "Across the green floor to the bead curtain and the freestanding frame with video", credit: "" }
-  - { image: "/images/projects/tirailleurs/tirailleurs-05.jpg", text: "Portrait on a terracotta plinth where the floor zones meet under the stair", credit: "" }
-  - { image: "/images/projects/tirailleurs/tirailleurs-06.jpg", text: "Tiffany Chung, Tirailleurs, Worker-Soldiers, ‘Comfort Women’: Sea Voyages, Global Movements, Disremembered Histories of WWII (2026)", credit: "" }
-  - { image: "/images/projects/tirailleurs/tirailleurs-07.jpg", text: "Daniel Lind-Ramos, Re-inventario de la desmemoria (2026)", credit: "" }
-  - { image: "/images/projects/tirailleurs/tirailleurs-08.jpg", text: "Daniel Lind-Ramos, Re-inventario de la desmemoria (2026)", credit: "" }
-  - { image: "/images/projects/tirailleurs/tirailleurs-09.jpg", text: "Slavs and Tatars, Reverse Dschihad (Urdu) (2015)", credit: "" }
-  - { image: "/images/projects/tirailleurs/tirailleurs-10.jpg", text: "Tiffany Chung, Tirailleurs, Worker-Soldiers, ‘Comfort Women’: Sea Voyages, Global Movements, Disremembered Histories of WWII (2026)", credit: "" }
+  - image: "/images/projects/tirailleurs/tirailleurs-01.jpg"
+    text: "Binta Diaw, 1.12.44-1 – Édition 1/3 (2021)"
+    credit: "Photo: Hanna Wiedemann / HKW"
+  - image: "/images/projects/tirailleurs/tirailleurs-02.jpg"
+    text: "Pélagie Gbaguidi, The Architecture of Courage (2026)"
+    credit: "Photo: Hanna Wiedemann / HKW"
+  - image: "/images/projects/tirailleurs/tirailleurs-03.jpg"
+    text: "Pélagie Gbaguidi, The Architecture of Courage (2026)"
+    credit: "Photo: Hanna Wiedemann / HKW"
+  - image: "/images/projects/tirailleurs/tirailleurs-04.jpg"
+    text: "Über den grünen Boden zum Perlenvorhang und zum freistehenden Rahmen mit Video"
+    credit: "Photo: Hanna Wiedemann / HKW"
+  - image: "/images/projects/tirailleurs/tirailleurs-05.jpg"
+    text: "Porträt auf einem terrakottafarbenen Sockel, wo die Bodenzonen unter der Treppe zusammentreffen"
+    credit: "Photo: Hanna Wiedemann / HKW"
+  - image: "/images/projects/tirailleurs/tirailleurs-06.jpg"
+    text: "Tiffany Chung, Tirailleurs, Worker-Soldiers, ‘Comfort Women’: Sea Voyages, Global Movements, Disremembered Histories of WWII (2026)"
+    credit: "Photo: Hanna Wiedemann / HKW"
+  - image: "/images/projects/tirailleurs/tirailleurs-07.jpg"
+    text: "Daniel Lind-Ramos, Re-inventario de la desmemoria (2026)"
+    credit: "Photo: Hanna Wiedemann / HKW"
+  - image: "/images/projects/tirailleurs/tirailleurs-08.jpg"
+    text: "Daniel Lind-Ramos, Re-inventario de la desmemoria (2026)"
+    credit: "Photo: Hanna Wiedemann / HKW"
+  - image: "/images/projects/tirailleurs/tirailleurs-09.jpg"
+    text: "Slavs and Tatars, Reverse Dschihad (Urdu) (2015)"
+    credit: "Photo: Hanna Wiedemann / HKW"
+  - image: "/images/projects/tirailleurs/tirailleurs-10.jpg"
+    text: "Tiffany Chung, Tirailleurs, Worker-Soldiers, ‘Comfort Women’: Sea Voyages, Global Movements, Disremembered Histories of WWII (2026)"
+    credit: "Photo: Hanna Wiedemann / HKW"
 ---
 
-Ausstellungsarchitektur für <em>Tirailleurs: Trials and Tribulations</em> im Haus der Kulturen der Welt (HKW), Berlin, kuratiert von Paz Guevara und Bonaventure Soh Bejeng Ndikung. Die Ausstellung rückt die verdrängten Geschichten der Tirailleurs in den Blick, mit Arbeiten zeitgenössischer Künstler:innen sowie archivarischen und thematischen Kapiteln. Die räumliche Sprache, in enger Zusammenarbeit mit dem kuratorischen Team entwickelt, öffnet die Ausstellung als gemeinsamen Ort des Feierns und des Zuhörens.
+Ausstellungsarchitektur für <em>Tirailleurs: Trials and Tribulations. From Cannon Fodder to Avant-Garde: The Forgotten Soldiers Who Freed Europe</em> im Haus der Kulturen der Welt (HKW), Berlin, kuratiert von Paz Guevara und Bonaventure Soh Bejeng Ndikung. Die Ausstellung rückt die verdrängten Geschichten der Tirailleurs in den Blick, der in den Kolonien rekrutierten Soldaten, und ihren Anteil an der Befreiung Europas vom Nationalsozialismus und an den dekolonialen Befreiungsbewegungen. Sie versammelt Arbeiten von mehr als dreißig Künstler:innen, darunter vierzehn neue Auftragsarbeiten, mit Archivmaterial, Recherchen von fünf Kunsträumen und Kollektiven sowie einem Filmprogramm. Die räumliche Sprache, in enger Zusammenarbeit mit dem kuratorischen Team entwickelt, öffnet die Ausstellung als gemeinsamen Ort des Feierns und des Zuhörens. Ein bemalter Boden trägt den Farbplan durch die Hallen, von einem Feld gefurchter Erde entlang der Glasfront bis zu blauen, orangen und grünen Zonen. Ausstellungstische, Perlenvorhänge, Sockel und freistehende Rahmen fassen die Arbeiten innerhalb dieser Zonen.

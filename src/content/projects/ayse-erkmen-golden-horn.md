@@ -8,7 +8,7 @@ category: "artist-collaborations"
 home: false
 current: false
 dates: ""
-curator: ""
+curator: "Ute Meta Bauer, Amar Kanwar, David Teh"
 artists: "Ayşe Erkmen"
 client: "İKSV"
 team: ""
@@ -18,6 +18,6 @@ images: []
 captions: []
 ---
 
-Drawings for Ayşe Erkmen’s Golden Horn in the Golden Horn, a stainless steel sculpture (420 × 14 × 800 cm) in Akşemsettin Park on the Golden Horn, commissioned by İKSV for the 17th Istanbul Biennial and left in place as a permanent work.
+Drawings for Ayşe Erkmen’s <em>Golden Horn in the Golden Horn</em>, a stainless steel sculpture (420 × 14 × 800 cm) in Akşemsettin Park on the Golden Horn, commissioned by İKSV for the 17th Istanbul Biennial and left in place as a permanent work. The sculpture stands in the park between Balat Hospital and the ferry dock, at a distance from the shore, where it can be seen from passing ships and from the shipyard. From the water it reads as a floating island that glimmers like gold and reflects the Golden Horn in the setting sun. The work asks viewers to think about water, geography, production and the memory of urban spaces in everyday life. The studio prepared the two- and three-dimensional drawings of the sculpture for the biennial. The work was supported by Koç Holding, sponsor of the Istanbul Biennial from 2007 to 2036.
 
 <a href="https://www.ayseerkmen.com/works/golden-horn-in-golden-horn">See the work on the artist’s website →</a>

@@ -11,7 +11,7 @@ dates: "21. Juni – 4. Oktober 2026"
 curator: "Michael Kurtz, Henry Meyric Hughes (Creative Mediators)"
 graphic: "NODE (Biennale-Identität)"
 artists: "Abbas Zahedi"
-client: ""
+client: "Abbas Zahedi"
 team: ""
 photo: "Manifesta 16 Ruhr / Ivan Erofeev"
 summary: "Konzeptionelles Design für die Produktion von Abbas Zahedis Klanginstallation für die Manifesta 16 Ruhr, bestehend aus gefundenen Orgelpfeifen aus ganz Europa, freistehend im Kirchenschiff der Kulturkirche Liebfrauen in Duisburg."
@@ -63,4 +63,4 @@ captions:
     credit: "Photo © Manifesta 16 Ruhr / Ivan Erofeev"
 ---
 
-Konzeptionelles Design für die Produktion von Abbas Zahedis Klanginstallation für die Manifesta 16 Ruhr, bestehend aus gefundenen Orgelpfeifen aus ganz Europa, freistehend im Kirchenschiff der Kulturkirche Liebfrauen in Duisburg.
+Konzeptionelles Design für die Produktion von Abbas Zahedis Klanginstallation <em>Ouranophobia 47051</em> für die Manifesta 16 Ruhr, bestehend aus gefundenen Orgelpfeifen aus ganz Europa, freistehend im Kirchenschiff der Kulturkirche Liebfrauen in Duisburg, einer Kirche der Nachkriegsmoderne, erbaut zwischen 1958 und 1971. Im Auftrag des Künstlers entwickelte das Studio die Installation als verteiltes, automatisiertes Orgelsystem: Gruppen von Pfeifen in einer kreisförmigen, an einen Steinkreis erinnernden Anordnung, gehalten von minimalen Metallstrukturen, damit die Pfeifen selbst sichtbar bleiben. Nichts durfte an Wänden, Stützen oder anderen Teilen der Kirche befestigt werden, und jedes Bauteil musste von Hand hineingetragen werden. Der Entwurf schlug deshalb modulare, freistehende Typen vor: hohe Ständer für große Metallpfeifen, gefäßartige Schalen für kleine Pfeifen, schrankartige Kästen für Holzpfeifen und selbsttragende Bündel aus aneinandergelehnten Pfeifen. Luftbetriebene und über Transducer angeregte Pfeifen stehen nebeneinander und erzeugen einen langsamen, geschichteten Klang statt Orgelmusik im üblichen Sinn.

@@ -10,10 +10,10 @@ current: false
 dates: "26. Mai – 25. November 2018"
 curator: "Kerem Piker; assoziierte Kurator:innen Cansu Cürgen, Yelta Köm, Nizam Onur Sönmez, Yağız Söylev, Erdem Tüzün"
 graphic: "ONAGÖRE (Okay Karadayılar, Ali Taptık)"
-client: ""
+client: "İKSV"
 team: ""
 photo: ""
-summary: "Als Antwort auf das Thema Freespace der Biennale Architettura 2018 verwandelte Vardiya / The Shift den Pavillon der Türkei in einen Ort für Begegnung, gemeinsames Arbeiten und kulturellen Austausch: 122 Architekturstudierende aus aller Welt arbeiteten dort in wechselnden Schichten."
+summary: "Als Antwort auf das Thema Freespace der Biennale Architettura 2018 machte Vardiya / The Shift den Pavillon der Türkei zu einem Arbeitsort für 122 Architekturstudierende in wöchentlichen Schichten."
 cover: "/images/projects/vardiya/vardiya-01.jpg"
 images:
   - "/images/projects/vardiya/vardiya-01.jpg"
@@ -24,7 +24,31 @@ images:
   - "/images/projects/vardiya/vardiya-06.jpg"
   - "/images/projects/vardiya/vardiya-07.jpg"
   - "/images/projects/vardiya/vardiya-08.jpg"
-captions: []
+captions:
+  - image: "/images/projects/vardiya/vardiya-01.jpg"
+    text: "Drapierte Stoffschirme an den Dachbindern, mit projizierten Gesichtern"
+    credit: ""
+  - image: "/images/projects/vardiya/vardiya-02.jpg"
+    text: "Projektionen auf den Stoffschirmen, darunter Kuben auf dem Boden"
+    credit: ""
+  - image: "/images/projects/vardiya/vardiya-03.jpg"
+    text: "Dunkle Kuben auf dem Holzboden, Licht der Projektionen"
+    credit: ""
+  - image: "/images/projects/vardiya/vardiya-04.jpg"
+    text: "Axonometrie des Pavillons mit den hängenden Schirmen und Arbeitsbereichen"
+    credit: ""
+  - image: "/images/projects/vardiya/vardiya-05.jpg"
+    text: "Axonometrie des Pavillons, Ausschnitt"
+    credit: ""
+  - image: "/images/projects/vardiya/vardiya-06.jpg"
+    text: "Axonometrie des Pavillons, Ausschnitt"
+    credit: ""
+  - image: "/images/projects/vardiya/vardiya-07.jpg"
+    text: "Besucher:innen unter den Stoffschirmen, Richtung Bogenfenster"
+    credit: ""
+  - image: "/images/projects/vardiya/vardiya-08.jpg"
+    text: "Studierende bei der Arbeit an einem langen Tisch unter den Schirmen"
+    credit: ""
 ---
 
-Als Antwort auf das Thema Freespace der Biennale Architettura 2018 verwandelte <em>Vardiya / The Shift</em> den Pavillon der Türkei in einen Ort für Begegnung, gemeinsames Arbeiten und kulturellen Austausch: 122 Architekturstudierende aus aller Welt arbeiteten dort in wechselnden Schichten. Kuratorisches Team: Kerem Piker, Erdem Tüzün, Cansu Cürgen, Yelta Köm, Nizam Onur Sönmez, Yağız Söylev; beauftragt von IKSV.
+Als Antwort auf das Thema Freespace der Biennale Architettura 2018 war <em>Vardiya / The Shift</em> ein Programm öffentlicher Veranstaltungen, das den Pavillon der Türkei in den Sale d'Armi des Arsenale in einen Ort für Begegnung, gemeinsames Arbeiten und kulturellen Austausch über Grenzen hinweg verwandelte. Auf einen offenen Aufruf kamen 452 Antworten; 122 Architekturstudierende aus 16 Ländern kamen in wöchentlichen Schichten in den Pavillon und erarbeiteten die sich verändernden Inhalte der Ausstellung. Über sechs Monate nahmen sie an dreizehn einwöchigen Workshops teil, an rund fünfzig online aus dem Pavillon übertragenen Gesprächsrunden und an Vorträgen von Gästen wie Emre Arolat, Eva Franch Gilabert, Juhani Pallasmaa, Jan Boelen und Refik Anadol. Videoinstallationen wurden auf drapierte Stoffschirme über dem Raum für Vorträge und Treffen projiziert. Aus dem Projekt gingen vier Bücher hervor: <em>Idea</em>, <em>Open Call</em>, <em>Conversations</em> und <em>Pavilion</em>. Kuratorisches Team: Kerem Piker, Erdem Tüzün, Cansu Cürgen, Yelta Köm, Nizam Onur Sönmez, Yağız Söylev; beauftragt von İKSV.

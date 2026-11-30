@@ -1,23 +1,34 @@
 ---
 /* The photograph list of the "Sade" home, also used by the category pages:
    one column with a lot of air; most photographs run the full width, every
-   third or fourth one narrower and set to one side. Anything with the class
-   `sv` on the page rises in as it enters the viewport (the sentence above the
-   list, the list's own links). */
+   third or fourth one narrower and set to one side. An upright cover never
+   stands alone in a wide white field: it is held to the screen height and
+   its title sits beside it, at its foot. Anything with the class `sv` on the
+   page rises in as it enters the viewport (the sentence above the list, the
+   list's own links); the photographs settle from a slight scale-in as they
+   do, inside a frame that clips only the motion. */
 import type { Lang } from '../../i18n';
 import type { Entry } from '../../lib/categories';
-import { srcset } from '../../lib/img';
+import { srcset, dims } from '../../lib/img';
 interface Props { lang: Lang; works: Entry[] }
 const { lang, works } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const home = lang === 'de' ? `${base}/de` : base;
 const rhythm = ['full', 'full', 'r', 'full', 'l', 'full', 'full', 'c'];
+const items = works.map((p, i) => {
+  const { w, h } = dims(p.data.cover);
+  const r = w / h;
+  const slot = rhythm[i % rhythm.length];
+  const up = r < 1.1;
+  const sizes = up ? '(min-width: 761px) 50vw, 100vw' : slot === 'full' ? '100vw' : slot === 'c' ? '(min-width: 761px) 42vw, 100vw' : '(min-width: 761px) 58vw, 100vw';
+  return { p, i, w, h, r, slot, up, sizes };
+});
 ---
 <div class="ev-ab">
-  {works.map((p, i) => (
-    <a href={`${home}/projects/${p.id}/`} class:list={['sv', rhythm[i % rhythm.length]]}>
-      <img src={`${base}${p.data.cover}`} srcset={srcset(base, p.data.cover)} sizes="(min-width: 760px) 100vw, 100vw" alt={p.data.title} loading={i ? 'lazy' : undefined} decoding="async" />
-      <p>{p.data.title}<br /><span class="mute">{p.data.role}</span><br /><span class="mute">{p.data.venue}, {p.data.year}</span></p>
+  {items.map(({ p, i, w, h, r, slot, up, sizes }) => (
+    <a href={`${home}/projects/${p.id}/`} class:list={['sv', slot, up && 'up']} style={`--r:${r.toFixed(4)}`}>
+      <div class="ev-im"><img src={`${base}${p.data.cover}`} srcset={srcset(base, p.data.cover)} sizes={sizes} width={w} height={h} alt={p.data.title} loading={i ? 'lazy' : undefined} decoding="async" /></div>
+      <p><span class="ev-t">{p.data.title}</span><span class="mute">{p.data.role}</span><br /><span class="mute num">{p.data.venue}, {p.data.year}</span></p>
     </a>
   ))}
 </div>
@@ -30,14 +41,29 @@ const rhythm = ['full', 'full', 'r', 'full', 'l', 'full', 'full', 'c'];
   .ev-ab a { display: block; }
   .ev-ab a p { transition: transform .5s ease; }
   .ev-ab a:hover p { transform: translateX(6px); }
-  .ev-ab img { width: 100%; max-height: 92vh; object-fit: contain; object-position: left top; transition: opacity .6s; }
+  .ev-im { overflow: hidden; }
+  .ev-ab img { width: 100%; transition: opacity .6s, transform 1.1s cubic-bezier(.2,.7,.2,1); }
+  html.s-js .ev-ab .sv:not(.in) img { transform: scale(1.04); }
   .ev-ab a:hover img { opacity: .9; }
-  .ev-ab p { margin: 12px 0 0; }
+  .ev-ab p { margin: 14px 0 0; }
+  .ev-t { display: block; margin-bottom: 4px; font-size: var(--s1); line-height: 1.2; letter-spacing: -0.01em; }
   .ev-ab .r { width: 58%; margin-left: auto; }
   .ev-ab .l { width: 58%; }
   .ev-ab .c { width: 42%; margin: 0 auto; }
-  .ev-ab .r img, .ev-ab .l img, .ev-ab .c img { object-position: left top; }
-  @media (max-width: 760px) { .ev-ab { gap: 56px; } .ev-ab a { width: 100% !important; margin: 0 !important; } }
+  /* an upright cover: the photograph held to the screen height, the title
+     beside it at its foot; on the right-hand turn of the rhythm it swaps */
+  .ev-ab a.up { width: 100%; margin: 0; display: flex; gap: var(--g); align-items: flex-end; }
+  .ev-ab a.up.r { flex-direction: row-reverse; }
+  .ev-ab a.up .ev-im { flex: none; width: min(calc(50% - var(--g) / 2), calc(92vh * var(--r))); }
+  .ev-ab a.up p { flex: 1 1 0; min-width: 0; margin: 0; }
+  @media (prefers-reduced-motion: reduce) { .ev-ab img, html.s-js .ev-ab .sv:not(.in) img { transform: none; transition: opacity .6s; } }
+  @media (max-width: 760px) {
+    .ev-ab { gap: 56px; }
+    .ev-ab a { width: 100% !important; margin: 0 !important; }
+    .ev-ab a.up { display: block; }
+    .ev-ab a.up .ev-im { width: 100%; }
+    .ev-ab a.up p { margin-top: 14px; }
+  }
 </style>
 <script>
   /* reveal on entering the viewport; a manual check covers browsers that

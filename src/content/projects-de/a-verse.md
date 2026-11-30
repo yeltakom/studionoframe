@@ -7,10 +7,10 @@ order: 2
 category: "exhibition-design"
 home: false
 current: false
-dates: ""
+dates: "16 September 2025 – 8 February 2026"
 curator: "Elif Kamışlı"
 artists: "Åsa Jungnelius"
-client: ""
+client: "Pera Museum, Istanbul"
 team: "Pelin Gezer"
 photo: ""
 summary: "Ausstellungsarchitektur und Raumkonzept für die erste Einzelausstellung der schwedischen Künstlerin Åsa Jungnelius in der Türkei, kuratiert von Elif Kamışlı."
@@ -26,7 +26,37 @@ images:
   - "/images/projects/a-verse/a-verse-08.jpg"
   - "/images/projects/a-verse/a-verse-09.jpg"
   - "/images/projects/a-verse/a-verse-10.jpg"
-captions: []
+captions:
+  - image: "/images/projects/a-verse/a-verse-01.jpg"
+    text: "Gerüst mit hängendem Glas entlang der Wand mit Peo Olssons Fotografien der Obsidianfelder; dahinter eine dunkle Skulptur am Boden"
+    credit: ""
+  - image: "/images/projects/a-verse/a-verse-02.jpg"
+    text: "Weiße Skulptur auf einem Marmorblock mit eingeschnittenen senkrechten Linien"
+    credit: ""
+  - image: "/images/projects/a-verse/a-verse-03.jpg"
+    text: "Der Gang zwischen Gerüst und Fotografien, mit hängendem Glas"
+    credit: ""
+  - image: "/images/projects/a-verse/a-verse-04.jpg"
+    text: "Das Gerüst als Rahmen mit Satteldach über den Vitrinen, darin stehende Skulpturen"
+    credit: ""
+  - image: "/images/projects/a-verse/a-verse-05.jpg"
+    text: "Offene Fläche mit niedrigem Regalrahmen, grüner Glasskulptur auf Steinsockel und hängender rosa Glasskulptur"
+    credit: ""
+  - image: "/images/projects/a-verse/a-verse-06.jpg"
+    text: "Wand mit dem Ausstellungstext, niedriger Regalrahmen und grüne Glasskulptur"
+    credit: ""
+  - image: "/images/projects/a-verse/a-verse-07.jpg"
+    text: "Im Gerüst: hängendes rosa Glas, Vitrinen und eine grüne Glasskulptur auf einem behauenen Steinsockel"
+    credit: ""
+  - image: "/images/projects/a-verse/a-verse-08.jpg"
+    text: "Das Gerüst von außen, mit Displaytischen und einem Sockel im Inneren"
+    credit: ""
+  - image: "/images/projects/a-verse/a-verse-09.jpg"
+    text: "Hängende rosa Glasskulptur am Rand des Gerüsts, Blick durch den Saal"
+    credit: ""
+  - image: "/images/projects/a-verse/a-verse-10.jpg"
+    text: "Blick über die offene Fläche, im Vordergrund eine einzelne hängende Arbeit"
+    credit: ""
 ---
 
-Ausstellungsarchitektur und Raumkonzept für die erste Einzelausstellung der schwedischen Künstlerin Åsa Jungnelius in der Türkei, kuratiert von Elif Kamışlı. Die Ausstellung führt Jungnelius’ Glas- und Marmorskulpturen (darunter vier neue Arbeiten, die mit Glasbläser:innen in Denizli entstanden) mit historischen Glasobjekten, handgewebten Schnüren und Peo Olssons Fotografien der Obsidianfelder Ostanatoliens zusammen. Das Raumkonzept ist als Landschaft zwischen Stille und Dichte angelegt: Ein in den Saal eingebautes Gerüst dient zugleich als Display und als gedankliches Gerüst der Ausstellung.
+Ausstellungsarchitektur und Raumkonzept für <em>A Verse, Written with Earth, Fire, Water, and Air</em>, die erste Einzelausstellung der schwedischen Künstlerin Åsa Jungnelius in der Türkei, kuratiert von Elif Kamışlı im Pera Museum. Die Ausstellung führt Jungnelius’ Glas- und Marmorskulpturen (darunter vier neue Arbeiten, die mit Glasbläser:innen in Denizli entstanden) mit historischen Glasobjekten, archäologischen Funden, gefundenen Materialien, handgewebten Schnüren und Peo Olssons Fotografien der Obsidianfelder von Bitlis, Van und Kars zusammen. Das Raumkonzept ist als Landschaft zwischen Stille und Dichte angelegt. Ein in den Saal eingebautes Gerüst dient zugleich als Display und als gedankliches Gerüst der Ausstellung: Es trägt die historischen Objekte und Schnüre auf Borden und in Vitrinen, hält hängendes Glas und läuft an der Wand mit den Fotografien entlang, während die Skulpturen frei im offenen Raum darum stehen. Das Studio leitete auch den Aufbau und stimmte sich mit der Künstlerin, der Kuratorin und dem Team des Pera Museum ab.

@@ -61,8 +61,10 @@ const covers = works.filter((w) => w.data.cover);
   .sx-cats a:hover, .sx-cats a.on { color: var(--ink); }
 
   /* the list */
-  .row { display: grid; grid-template-columns: 4em minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--g); padding: 5px 0; align-items: baseline; }
-  .row.ny { margin-top: 28px; }
+  .row { display: grid; grid-template-columns: 5rem minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--g); padding: 5px 0; align-items: baseline; }
+  .row.ny { margin-top: 36px; }
+  /* the year one step up the scale, figures of one width */
+  .y { font-size: var(--s1); line-height: 1.2; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
   .sub { display: contents; }
   .p.rep { visibility: hidden; }
   .t { text-decoration: underline transparent; text-underline-offset: .15em; transition: text-decoration-color .3s, color .4s; }
@@ -94,7 +96,7 @@ const covers = works.filter((w) => w.data.cover);
     .sx-cats::-webkit-scrollbar { display: none; }
     .sx-cats a, .sx-cats span { padding: 10px 0; }
     .row { grid-template-columns: 1fr; gap: 0; padding: 7px 0; }
-    .row.ny { margin-top: 24px; }
+    .row.ny { margin-top: 28px; }
     .y:empty { display: none; }
     .y { margin-bottom: 8px; }
     .sub { display: block; }

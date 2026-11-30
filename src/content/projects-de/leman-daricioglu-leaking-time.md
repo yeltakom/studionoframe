@@ -7,13 +7,13 @@ order: 23
 category: "artist-collaborations"
 home: false
 current: false
-dates: ""
+dates: "3. März – 18. April 2021"
 curator: "Rana Öztürk"
 artists: "Leman Sevda Darıcıoğlu"
 client: ""
 team: "Elif Çak"
 photo: "Yelta Köm"
-summary: "Videoproduktion für Leaking time (2021) von Leman Sevda Darıcıoğlu, zwei Videoarbeiten von Darıcıoğlu über hegemoniale Zeit und den queeren Körper, gezeigt in Tempo Incognito: On Flows, Rhythm, and Movement, kuratiert von Rana Öztürk im Depo, Istanbul."
+summary: "Videoproduktion für Leaking time (2021) von Leman Sevda Darıcıoğlu, gezeigt in Tempo Incognito: On Flows, Rhythm, and Movement, kuratiert von Rana Öztürk im Depo, Istanbul."
 images:
   - "/images/projects/leman-daricioglu-leaking-time/leman-daricioglu-leaking-time-01.jpg"
   - "/images/projects/leman-daricioglu-leaking-time/leman-daricioglu-leaking-time-02.jpg"
@@ -34,4 +34,4 @@ captions:
     credit: "Photo: Yelta Köm"
 ---
 
-Videoproduktion für Leaking time (2021) von Leman Sevda Darıcıoğlu, zwei Videoarbeiten von Darıcıoğlu über hegemoniale Zeit und den queeren Körper, gezeigt in Tempo Incognito: On Flows, Rhythm, and Movement, kuratiert von Rana Öztürk im Depo, Istanbul.
+Videoproduktion für <em>Leaking time</em> (2021) von Leman Sevda Darıcıoğlu, zwei Videoarbeiten über hegemoniale Zeit und den queeren Körper. Sie wurden in <em>Tempo Incognito: On Flows, Rhythm, and Movement</em> gezeigt, einer Gruppenausstellung, kuratiert von Rana Öztürk im Depo in Tophane, Istanbul, vom 3. März bis 18. April 2021; dort war der Beitrag unter Hank Yan Agassi & Leman Sevda Darıcıoğlu aufgeführt. Die Ausstellung befasste sich mit Zeit in sich wandelnden technologischen, ökonomischen und städtischen Systemen. Sie ging aus <em>Repetition ∞ Cycle</em> hervor, einer Reihe von Gesprächen und Performances, die Rana Öztürk und Sinem Dişli 2017 und 2018 als Her Hâl Collective im SALT Galata organisierten. Darıcıoğlu lebt in Berlin und Istanbul und arbeitet vor allem performativ, oft in langen Live-Performances, außerdem mit Video, Installation und Interventionen im öffentlichen Raum. Die Videos entstanden gemeinsam mit Elif Çak.

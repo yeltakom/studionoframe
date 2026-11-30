@@ -10,10 +10,10 @@ current: false
 dates: "26 May – 25 November 2018"
 curator: "Kerem Piker; associate curators Cansu Cürgen, Yelta Köm, Nizam Onur Sönmez, Yağız Söylev, Erdem Tüzün"
 graphic: "ONAGÖRE (Okay Karadayılar, Ali Taptık)"
-client: ""
+client: "İKSV"
 team: ""
 photo: ""
-summary: "Responding to the Biennale Architettura 2018 theme of Freespace, Vardiya / The Shift transformed the Pavilion of Turkey into a staging ground for creative encounters, collaborative production and cultural exchange, hosting 122 international architecture students across rotating shifts."
+summary: "Responding to the Biennale Architettura 2018 theme Freespace, Vardiya / The Shift turned the Pavilion of Turkey into a place of production for 122 architecture students working in weekly shifts."
 cover: "/images/projects/vardiya/vardiya-01.jpg"
 images:
   - "/images/projects/vardiya/vardiya-01.jpg"
@@ -24,7 +24,31 @@ images:
   - "/images/projects/vardiya/vardiya-06.jpg"
   - "/images/projects/vardiya/vardiya-07.jpg"
   - "/images/projects/vardiya/vardiya-08.jpg"
-captions: []
+captions:
+  - image: "/images/projects/vardiya/vardiya-01.jpg"
+    text: "Draped fabric screens hung from the roof trusses, with projected faces"
+    credit: ""
+  - image: "/images/projects/vardiya/vardiya-02.jpg"
+    text: "Projections on the fabric screens, cubes on the floor below"
+    credit: ""
+  - image: "/images/projects/vardiya/vardiya-03.jpg"
+    text: "Dark cubes on the wooden floor, light from the projections"
+    credit: ""
+  - image: "/images/projects/vardiya/vardiya-04.jpg"
+    text: "Axonometric of the pavilion with the hanging screens and work areas"
+    credit: ""
+  - image: "/images/projects/vardiya/vardiya-05.jpg"
+    text: "Axonometric of the pavilion, detail"
+    credit: ""
+  - image: "/images/projects/vardiya/vardiya-06.jpg"
+    text: "Axonometric of the pavilion, detail"
+    credit: ""
+  - image: "/images/projects/vardiya/vardiya-07.jpg"
+    text: "Visitors walking under the fabric screens towards the arched window"
+    credit: ""
+  - image: "/images/projects/vardiya/vardiya-08.jpg"
+    text: "Students at work at a long table under the screens"
+    credit: ""
 ---
 
-Responding to the Biennale Architettura 2018 theme of Freespace, <em>Vardiya / The Shift</em> transformed the Pavilion of Turkey into a staging ground for creative encounters, collaborative production and cultural exchange, hosting 122 international architecture students across rotating shifts. Curatorial team: Kerem Piker, Erdem Tüzün, Cansu Cürgen, Yelta Köm, Nizam Onur Sönmez, Yağız Söylev; commissioned by IKSV.
+Responding to the Biennale Architettura 2018 theme of Freespace, <em>Vardiya / The Shift</em> was a program of public events that transformed the Pavilion of Turkey, in the Sale d'Armi of the Arsenale, into a staging ground for creative encounters, collaborative production and cultural exchange across borders. An open call drew 452 responses; 122 architecture students from 16 countries came to the pavilion in weekly shifts as active producers of the evolving exhibition content. Over six months they took part in thirteen week-long workshops, about fifty roundtables broadcast online from the pavilion, and keynote lectures by guests including Emre Arolat, Eva Franch Gilabert, Juhani Pallasmaa, Jan Boelen and Refik Anadol. Video installations were projected onto draped fabric screens above the space for lectures and meetings. The project also produced four books: <em>Idea</em>, <em>Open Call</em>, <em>Conversations</em> and <em>Pavilion</em>. Curatorial team: Kerem Piker, Erdem Tüzün, Cansu Cürgen, Yelta Köm, Nizam Onur Sönmez, Yağız Söylev; commissioned by İKSV.

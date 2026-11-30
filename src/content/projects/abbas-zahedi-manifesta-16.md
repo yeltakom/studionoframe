@@ -11,7 +11,7 @@ dates: "21 June – 4 October 2026"
 curator: "Michael Kurtz, Henry Meyric Hughes (Creative Mediators)"
 graphic: "NODE (biennial identity)"
 artists: "Abbas Zahedi"
-client: ""
+client: "Abbas Zahedi"
 team: ""
 photo: "Manifesta 16 Ruhr / Ivan Erofeev"
 summary: "Conceptual design for the production of Abbas Zahedi’s sound installation for Manifesta 16 Ruhr, made of found organ pipes from across Europe and set freestanding in the nave of Kulturkirche Liebfrauen in Duisburg."
@@ -63,4 +63,4 @@ captions:
     credit: "Photo © Manifesta 16 Ruhr / Ivan Erofeev"
 ---
 
-Conceptual design for the production of Abbas Zahedi’s sound installation for Manifesta 16 Ruhr, made of found organ pipes from across Europe and set freestanding in the nave of Kulturkirche Liebfrauen in Duisburg.
+Conceptual design for the production of Abbas Zahedi’s sound installation <em>Ouranophobia 47051</em> for Manifesta 16 Ruhr, made of found organ pipes from across Europe and set freestanding in the nave of Kulturkirche Liebfrauen in Duisburg, a post-war modernist church built between 1958 and 1971. Working for the artist, the studio developed the installation as a distributed, automated organ system: clusters of pipes in a henge-like formation, held by minimal metal structures so that the pipes themselves stay in view. Nothing could be anchored to the walls, columns or any other part of the church, and every component had to be carried in by hand, so the design proposed a set of modular, freestanding types: tall stands for large metal pipes, vessel-like bowls for small pipes, cabinet-like boxes for wooden pipes, and self-supporting bundles of leaning pipes. Air-driven and transducer-activated pipes sit side by side, producing a slow, layered sound rather than organ music in the usual sense.

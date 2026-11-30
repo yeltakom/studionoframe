@@ -7,13 +7,13 @@ order: 10
 category: "artist-collaborations"
 home: false
 current: false
-dates: ""
+dates: "17 September – 20 November 2022"
 curator: "Ute Meta Bauer, Amar Kanwar, David Teh"
 artists: "Zeynep Sıla Akıncı, Ruken Aydoğdu, Özge Çelikaslan, Leyla Keskin, Yelta Köm, Mezra Öner, Merve Gül Özokcu, Yıldız Tahtacı, Pelin Tan, Agit Ozdemir, Ekoloji Derneği, GaiaEkoloji, Nishat Awan, Zahra Hussain, Lena Saraj, Ishita Sharma, Asim Rafiqui, Atelier Cartographique, İlke Şanlıer Yüksel"
 graphic: "Emre Çıkınoğlu (Biennale-Identität)"
 client: ""
 team: ""
-photo: ""
+photo: "Sahir Uğur Eren"
 summary: "Organisiert von Arazi Assembly und Topological Atlas auf der 17. Istanbul Biennale, untersuchte die Ausstellung die Vertreibung von Gemeinschaften im Tigris-Becken: Zwangsumsiedlungen, enteignete Bäuerinnen, Migrant:innen ohne Papiere sowie städtische und ländliche Formen des Widerstands."
 cover: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-01.jpg"
 images:
@@ -27,7 +27,37 @@ images:
   - "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-08.jpg"
   - "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-09.jpg"
   - "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-10.jpg"
-captions: []
+captions:
+  - image: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-01.jpg"
+    text: "Werkschild der Installation, auf Türkisch und Englisch"
+    credit: ""
+  - image: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-02.jpg"
+    text: "Stoffdruck mit einer Karte der Schlüsselbegriffe aus der gemeinsamen Forschung"
+    credit: ""
+  - image: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-03.jpg"
+    text: "Blick durch den Raum: Wandtische mit Bildschirmen, der Mitteltisch und am Ende der Teppich"
+    credit: ""
+  - image: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-04.jpg"
+    text: "Wandtische mit Bildschirmen und Tablets, der Mitteltisch und der hängende Teppich"
+    credit: ""
+  - image: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-05.jpg"
+    text: "Ausstellungstext und Wandtisch mit Bildschirmen für Videoarbeiten und Online-Archive"
+    credit: ""
+  - image: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-06.jpg"
+    text: "Der hängende Teppich am Fenster, mit Wandtisch und Tablet"
+    credit: ""
+  - image: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-07.jpg"
+    text: "Topological Atlas mit Frauen aus Bajaur, Khyber-Pakhtunkhwa, Partial Weaves (2022), handgeknüpfter Teppich"
+    credit: ""
+  - image: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-08.jpg"
+    text: "Mitteltisch mit Saatgutproben und Drucksachen; der Stoffdruck zwischen den Fenstern"
+    credit: ""
+  - image: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-09.jpg"
+    text: "Zahra Hussain, Yumna Sadiq, Syed Kamran Ali Rizvi, Thin Sections (2022), zerstoßenes Gestein zwischen Glas"
+    credit: ""
+  - image: "/images/projects/arazi-x-topological-istanbul/arazi-x-topological-istanbul-10.jpg"
+    text: "Topological Atlas mit Frauen aus Bajaur, Khyber-Pakhtunkhwa, Partial Weaves (2022), handgeknüpfter Teppich"
+    credit: ""
 ---
 
-Organisiert von Arazi Assembly und Topological Atlas auf der 17. Istanbul Biennale, untersuchte die Ausstellung die Vertreibung von Gemeinschaften im Tigris-Becken: Zwangsumsiedlungen, enteignete Bäuerinnen, Migrant:innen ohne Papiere sowie städtische und ländliche Formen des Widerstands.
+Organisiert von Arazi Assembly und Topological Atlas auf der 17. Istanbul Biennale, untersuchte die Ausstellung die Vertreibung von Gemeinschaften im Tigris-Becken: Zwangsumsiedlungen, enteignete Bäuerinnen, Migrant:innen ohne Papiere sowie städtische und ländliche Formen des Widerstands. Yelta Köm war in beiden Kollektiven als Künstler beteiligt und gestaltete Raumlayout und Produktion der Mixed-Media-Installation im Müze Gazhane. Lange Tische an den Wänden tragen Bildschirme und Tablets mit Videoarbeiten und Online-Archiven; ein Tisch in der Mitte hält Saatgutproben, Glasschnitte mit zerstoßenem Gestein und Drucksachen; ein Stoffdruck mit einer Karte der Schlüsselbegriffe aus der gemeinsamen Forschung hängt zwischen den Fenstern. <em>Partial Weaves</em>, ein handgeknüpfter Teppich von Topological Atlas mit Frauen aus Bajaur, Khyber-Pakhtunkhwa, hängt frei im Raum. Das Projekt entstand mit Unterstützung von Pelin Tan, CAD+SR und SAHA; Topological Atlas wird vom Europäischen Forschungsrat im Rahmen des Programms Horizont 2020 der Europäischen Union gefördert.
