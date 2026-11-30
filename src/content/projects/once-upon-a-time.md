@@ -27,6 +27,7 @@ images:
   - "/images/projects/once-upon-a-time/once-upon-a-time-08.jpg"
   - "/images/projects/once-upon-a-time/once-upon-a-time-09.jpg"
   - "/images/projects/once-upon-a-time/once-upon-a-time-10.jpg"
+  - "/images/projects/once-upon-a-time/once-upon-a-time-dwg-01.png"
 captions:
   - image: "/images/projects/once-upon-a-time/once-upon-a-time-01.jpg"
     text: "Brick wall and roof trusses of the hall in the Arsenale"
@@ -58,6 +59,9 @@ captions:
   - image: "/images/projects/once-upon-a-time/once-upon-a-time-10.jpg"
     text: "An arched window at the end of the hall"
     credit: ""
+  - image: "/images/projects/once-upon-a-time/once-upon-a-time-dwg-01.png"
+    text: "Cross section through the hall in the Arsenale"
+    credit: "Studio No Frame"
 ---
 
 Design and setup of the Pavilion of Turkey at the 59th International Art Exhibition, La Biennale di Venezia, for Füsun Onur's mixed media installation <em>Once upon a time…</em>, curated by Bige Örer and commissioned by İKSV. The pavilion is in the Sale d'Armi of the Arsenale. With implied music, Onur's work tells the story of cats and mice who join forces against anthropocentrism. Figures of bent and twisted metal wire dance, make music, travel and fall in love; some hang in space, others, with ping-pong-ball heads and crepe-paper clothes in bright colours, act out scenes like those of a stage play. In the dark hall the scenes stand on low white platforms, each in its own pool of light. The role involved coordinating the spatial layout and managing the setup, with lighting consultancy by Erinç Tepetaş.

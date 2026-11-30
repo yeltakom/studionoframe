@@ -27,6 +27,7 @@ images:
   - "/images/projects/once-upon-a-time/once-upon-a-time-08.jpg"
   - "/images/projects/once-upon-a-time/once-upon-a-time-09.jpg"
   - "/images/projects/once-upon-a-time/once-upon-a-time-10.jpg"
+  - "/images/projects/once-upon-a-time/once-upon-a-time-dwg-01.png"
 captions:
   - image: "/images/projects/once-upon-a-time/once-upon-a-time-01.jpg"
     text: "Ziegelwand und Dachbinder der Halle im Arsenale"
@@ -58,6 +59,9 @@ captions:
   - image: "/images/projects/once-upon-a-time/once-upon-a-time-10.jpg"
     text: "Ein Bogenfenster am Ende der Halle"
     credit: ""
+  - image: "/images/projects/once-upon-a-time/once-upon-a-time-dwg-01.png"
+    text: "Querschnitt durch die Halle im Arsenale"
+    credit: "Studio No Frame"
 ---
 
 Gestaltung und Aufbau des Pavillons der Türkei auf der 59. Internationalen Kunstausstellung, La Biennale di Venezia, für Füsun Onurs Mixed-Media-Installation <em>Once upon a time…</em>, kuratiert von Bige Örer und beauftragt von İKSV. Der Pavillon liegt in den Sale d'Armi des Arsenale. Mit angedeuteter Musik erzählt Onurs Arbeit von Katzen und Mäusen, die sich gegen den Anthropozentrismus verbünden. Figuren aus gebogenem und gedrehtem Draht tanzen, musizieren, reisen und verlieben sich; manche hängen im Raum, andere, mit Köpfen aus Tischtennisbällen und Kleidern aus buntem Krepppapier, spielen Szenen wie in einem Theaterstück. In der dunklen Halle stehen die Szenen auf niedrigen weißen Podesten, jedes in seinem eigenen Lichtfeld. Die Aufgabe umfasste die räumliche Disposition und die Leitung des Aufbaus, mit Lichtberatung durch Erinç Tepetaş.

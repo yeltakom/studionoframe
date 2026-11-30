@@ -26,6 +26,10 @@ images:
   - "/images/projects/tirailleurs/tirailleurs-08.jpg"
   - "/images/projects/tirailleurs/tirailleurs-09.jpg"
   - "/images/projects/tirailleurs/tirailleurs-10.jpg"
+  - "/images/projects/tirailleurs/tirailleurs-dwg-01.png"
+  - "/images/projects/tirailleurs/tirailleurs-dwg-02.png"
+  - "/images/projects/tirailleurs/tirailleurs-dwg-03.png"
+  - "/images/projects/tirailleurs/tirailleurs-dwg-04.png"
 captions:
   - image: "/images/projects/tirailleurs/tirailleurs-01.jpg"
     text: "Binta Diaw, 1.12.44-1 – Édition 1/3 (2021)"
@@ -57,6 +61,18 @@ captions:
   - image: "/images/projects/tirailleurs/tirailleurs-10.jpg"
     text: "Tiffany Chung, Tirailleurs, Worker-Soldiers, ‘Comfort Women’: Sea Voyages, Global Movements, Disremembered Histories of WWII (2026)"
     credit: "Photo: Hanna Wiedemann / HKW"
+  - image: "/images/projects/tirailleurs/tirailleurs-dwg-01.png"
+    text: "Long section through the hall, with key plan"
+    credit: "Studio No Frame"
+  - image: "/images/projects/tirailleurs/tirailleurs-dwg-02.png"
+    text: "Detail: pedestal for Daniel Lind-Ramos, plan and section 1:20, mitres 1:2"
+    credit: "Studio No Frame"
+  - image: "/images/projects/tirailleurs/tirailleurs-dwg-03.png"
+    text: "Detail: pole structure for the textiles by Pélagie Gbaguidi, elevation, head and foot"
+    credit: "Studio No Frame"
+  - image: "/images/projects/tirailleurs/tirailleurs-dwg-04.png"
+    text: "Detail: star-shaped timber frame for video works, plan and elevation of one arm"
+    credit: "Studio No Frame"
 ---
 
 Exhibition architecture for <em>Tirailleurs: Trials and Tribulations. From Cannon Fodder to Avant-Garde: The Forgotten Soldiers Who Freed Europe</em> at Haus der Kulturen der Welt (HKW), Berlin, curated by Paz Guevara and Bonaventure Soh Bejeng Ndikung. The exhibition reframes the marginalized histories of the Tirailleurs, soldiers recruited from the colonies, and their part in the liberation of Europe from National Socialism and in decolonial liberation movements. It brings together works by more than thirty artists, fourteen of them new commissions, with archival material, research by five art spaces and collectives, and a film programme. The spatial language, developed in close collaboration with the curatorial team, opens the exhibition as a common space for celebration and listening. A painted floor carries the colour plan through the halls, from a field of furrowed earth along the glass front to blue, orange and green zones. Exhibition tables, bead curtains, plinths and freestanding frames hold the works within these zones.

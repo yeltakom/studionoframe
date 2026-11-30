@@ -25,6 +25,8 @@ images:
   - "/images/projects/disobedience-archive/disobedience-archive-07.jpg"
   - "/images/projects/disobedience-archive/disobedience-archive-08.jpg"
   - "/images/projects/disobedience-archive/disobedience-archive-09.jpg"
+  - "/images/projects/disobedience-archive/disobedience-archive-dwg-01.png"
+  - "/images/projects/disobedience-archive/disobedience-archive-dwg-02.png"
 captions:
   - image: "/images/projects/disobedience-archive/disobedience-archive-01.jpg"
     text: "Lesetisch und Sichtplätze mit aufgearbeiteten Sesseln und Monitoren vor den Bogenfenstern"
@@ -53,6 +55,12 @@ captions:
   - image: "/images/projects/disobedience-archive/disobedience-archive-09.jpg"
     text: "Sichtplatz mit Stuhl und Monitor auf gelber Bodenfläche, dahinter lange gelbe Tische"
     credit: ""
+  - image: "/images/projects/disobedience-archive/disobedience-archive-dwg-01.png"
+    text: "Grundriss der Module nach der Entwurfsskizze, mit Fotografien"
+    credit: "Studio No Frame"
+  - image: "/images/projects/disobedience-archive/disobedience-archive-dwg-02.png"
+    text: "Detail: Tisch- und Sitzmodul aus wiederverwendeten Möbeln, Explosionsaxonometrie"
+    credit: "Studio No Frame"
 ---
 
 Kuratiert von Marco Scotini und Andris Brinkmanis, mit der räumlichen Einrichtung von Herkes İçin Mimarlık. <em>Disobedience Archive</em> bringt eine umfassende Kartierung sozialer Konflikte und ein Netzwerk zeitgenössischen Aktivismus in die Stadt, kurz nachdem die Gezi-Proteste den Kampf um das Recht auf Stadt neu bestimmt hatten. Das Archiv ist ein wanderndes Videoarchiv, das Form und Inhalt bei jeder Station verändert; frühere Fassungen waren in Riga, am MIT in Cambridge, Massachusetts, im Castello di Rivoli und in Umeå zu sehen. Für SALT Beyoğlu vermeidet die Gestaltung einen direkten Bezug auf den „Park“ und arbeitet stattdessen mit der Spannung zwischen Individualismus und Kollektivität und mit dem doppelten Charakter von Zuhause und Stadtraum. Vorhandene Möbel aus dem Bestand von SALT wurden aus dem Lager geholt, aufgearbeitet und gelb gefasst und dann auf gelben Bodenflächen zu Sichtplätzen mit Sesseln und Monitoren gruppiert, zwischen langen gemeinsamen Tischen.

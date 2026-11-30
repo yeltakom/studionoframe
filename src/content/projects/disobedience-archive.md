@@ -25,6 +25,8 @@ images:
   - "/images/projects/disobedience-archive/disobedience-archive-07.jpg"
   - "/images/projects/disobedience-archive/disobedience-archive-08.jpg"
   - "/images/projects/disobedience-archive/disobedience-archive-09.jpg"
+  - "/images/projects/disobedience-archive/disobedience-archive-dwg-01.png"
+  - "/images/projects/disobedience-archive/disobedience-archive-dwg-02.png"
 captions:
   - image: "/images/projects/disobedience-archive/disobedience-archive-01.jpg"
     text: "Reading table and viewing places with refurbished armchairs and monitors in front of the arched windows"
@@ -53,6 +55,12 @@ captions:
   - image: "/images/projects/disobedience-archive/disobedience-archive-09.jpg"
     text: "Viewing place with chair and monitor on a yellow floor piece, long yellow tables beyond"
     credit: ""
+  - image: "/images/projects/disobedience-archive/disobedience-archive-dwg-01.png"
+    text: "Plan of the modules after the design sketch, with photographs"
+    credit: "Studio No Frame"
+  - image: "/images/projects/disobedience-archive/disobedience-archive-dwg-02.png"
+    text: "Detail: table and seat module from reused furniture, exploded axonometric"
+    credit: "Studio No Frame"
 ---
 
 Curated by Marco Scotini and Andris Brinkmanis, with architectural setting by Herkes İçin Mimarlık. <em>Disobedience Archive</em> brings a comprehensive map of social conflict and a network of contemporary activism to town, shortly after the Gezi Park protests reshaped the struggle for the right to the city. The archive is an itinerant video archive that changes its form and content each time it is shown; earlier versions were shown in Riga, at MIT in Cambridge, Massachusetts, at Castello di Rivoli and in Umeå. For SALT Beyoğlu, the design avoids a direct reference to the “Park” and works instead with the tension between individualism and collectivism, and with the double nature of home and urban space. Existing furniture from SALT’s inventory was taken out of storage, refurbished and given a yellow finish, then grouped on yellow floor pieces into viewing places with armchairs and monitors, set between long shared tables.

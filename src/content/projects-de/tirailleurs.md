@@ -26,6 +26,10 @@ images:
   - "/images/projects/tirailleurs/tirailleurs-08.jpg"
   - "/images/projects/tirailleurs/tirailleurs-09.jpg"
   - "/images/projects/tirailleurs/tirailleurs-10.jpg"
+  - "/images/projects/tirailleurs/tirailleurs-dwg-01.png"
+  - "/images/projects/tirailleurs/tirailleurs-dwg-02.png"
+  - "/images/projects/tirailleurs/tirailleurs-dwg-03.png"
+  - "/images/projects/tirailleurs/tirailleurs-dwg-04.png"
 captions:
   - image: "/images/projects/tirailleurs/tirailleurs-01.jpg"
     text: "Binta Diaw, 1.12.44-1 – Édition 1/3 (2021)"
@@ -57,6 +61,18 @@ captions:
   - image: "/images/projects/tirailleurs/tirailleurs-10.jpg"
     text: "Tiffany Chung, Tirailleurs, Worker-Soldiers, ‘Comfort Women’: Sea Voyages, Global Movements, Disremembered Histories of WWII (2026)"
     credit: "Photo: Hanna Wiedemann / HKW"
+  - image: "/images/projects/tirailleurs/tirailleurs-dwg-01.png"
+    text: "Längsschnitt durch die Halle, mit Übersichtsplan"
+    credit: "Studio No Frame"
+  - image: "/images/projects/tirailleurs/tirailleurs-dwg-02.png"
+    text: "Detail: Sockel für Daniel Lind-Ramos, Grundriss und Schnitt 1:20, Gehrungen 1:2"
+    credit: "Studio No Frame"
+  - image: "/images/projects/tirailleurs/tirailleurs-dwg-03.png"
+    text: "Detail: Stangenkonstruktion für die Textilien von Pélagie Gbaguidi, Ansicht, Kopf und Fuß"
+    credit: "Studio No Frame"
+  - image: "/images/projects/tirailleurs/tirailleurs-dwg-04.png"
+    text: "Detail: sternförmiger Holzrahmen für Videoarbeiten, Grundriss und Ansicht eines Arms"
+    credit: "Studio No Frame"
 ---
 
 Ausstellungsarchitektur für <em>Tirailleurs: Trials and Tribulations. From Cannon Fodder to Avant-Garde: The Forgotten Soldiers Who Freed Europe</em> im Haus der Kulturen der Welt (HKW), Berlin, kuratiert von Paz Guevara und Bonaventure Soh Bejeng Ndikung. Die Ausstellung rückt die verdrängten Geschichten der Tirailleurs in den Blick, der in den Kolonien rekrutierten Soldaten, und ihren Anteil an der Befreiung Europas vom Nationalsozialismus und an den dekolonialen Befreiungsbewegungen. Sie versammelt Arbeiten von mehr als dreißig Künstler:innen, darunter vierzehn neue Auftragsarbeiten, mit Archivmaterial, Recherchen von fünf Kunsträumen und Kollektiven sowie einem Filmprogramm. Die räumliche Sprache, in enger Zusammenarbeit mit dem kuratorischen Team entwickelt, öffnet die Ausstellung als gemeinsamen Ort des Feierns und des Zuhörens. Ein bemalter Boden trägt den Farbplan durch die Hallen, von einem Feld gefurchter Erde entlang der Glasfront bis zu blauen, orangen und grünen Zonen. Ausstellungstische, Perlenvorhänge, Sockel und freistehende Rahmen fassen die Arbeiten innerhalb dieser Zonen.

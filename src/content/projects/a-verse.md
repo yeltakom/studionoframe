@@ -26,6 +26,9 @@ images:
   - "/images/projects/a-verse/a-verse-08.jpg"
   - "/images/projects/a-verse/a-verse-09.jpg"
   - "/images/projects/a-verse/a-verse-10.jpg"
+  - "/images/projects/a-verse/a-verse-dwg-01.png"
+  - "/images/projects/a-verse/a-verse-dwg-02.png"
+  - "/images/projects/a-verse/a-verse-dwg-03.png"
 captions:
   - image: "/images/projects/a-verse/a-verse-01.jpg"
     text: "Scaffold with hanging glass along the wall of Peo Olsson’s obsidian field photographs; a dark sculpture on the floor beyond"
@@ -57,6 +60,15 @@ captions:
   - image: "/images/projects/a-verse/a-verse-10.jpg"
     text: "View across the open floor, a single hanging work in the foreground"
     credit: ""
+  - image: "/images/projects/a-verse/a-verse-dwg-01.png"
+    text: "Exploded axonometric: gallery, scaffold towers, steel decks and roof trusses"
+    credit: "Studio No Frame"
+  - image: "/images/projects/a-verse/a-verse-dwg-02.png"
+    text: "Section across the gallery and elevation of the wall scaffold"
+    credit: "Studio No Frame"
+  - image: "/images/projects/a-verse/a-verse-dwg-03.png"
+    text: "Detail: scaffold U-frame, plan 1:50 and node 1:5"
+    credit: "Studio No Frame"
 ---
 
 Exhibition architecture and spatial concept for <em>A Verse, Written with Earth, Fire, Water, and Air</em>, the first solo exhibition of Swedish artist Åsa Jungnelius in Turkey, curated by Elif Kamışlı at Pera Museum. The exhibition brings together Jungnelius's glass and marble sculptures (including four new works produced with glassworkers in Denizli) alongside historical glass objects, archaeological finds, found materials, handwoven cords, and Peo Olsson's photographs of the obsidian fields of Bitlis, Van and Kars. The spatial concept is conceived as a landscape oscillating between stillness and density. A scaffold structure built into the gallery acts as both display armature and conceptual framework: it holds the historical objects and cords on shelves and in vitrines, carries hanging glass and runs along the wall of photographs, while the sculptures stand on the open floor around it. The studio also managed the installation, coordinating with the artist, the curator and the Pera Museum team.
