@@ -4,7 +4,7 @@ venue: "Mardin, Hasankeyf, Dara"
 year: "2022"
 role: "Line Production"
 order: 21
-category: "production"
+category: "artist-collaborations"
 home: false
 current: false
 dates: ""

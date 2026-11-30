@@ -86,9 +86,13 @@ const covers = works.filter((w) => w.data.cover);
   }
 
   @media (max-width: 760px) {
-    .sx { grid-template-columns: 1fr; padding-top: 24px; }
+    .sx { grid-template-columns: minmax(0, 1fr); padding-top: 24px; }
+    .sx-l { min-width: 0; }
     .sx-r { display: none; }
-    .sx-cats { margin-bottom: 32px; gap: 0 16px; }
+    /* one line that scrolls sideways instead of four wrapped lines over the list */
+    .sx-cats { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; margin: 0 calc(-1 * var(--g)) 32px; padding: 0 var(--g); gap: 0 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .sx-cats::-webkit-scrollbar { display: none; }
+    .sx-cats a, .sx-cats span { padding: 10px 0; }
     .row { grid-template-columns: 1fr; gap: 0; padding: 7px 0; }
     .row.ny { margin-top: 24px; }
     .y:empty { display: none; }

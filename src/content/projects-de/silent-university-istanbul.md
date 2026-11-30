@@ -4,7 +4,7 @@ venue: "Müze Gazhane, Istanbul"
 year: "2022"
 role: "Ausstellungskoordination, Aufbau & Produktionsdesign"
 order: 12
-category: "production"
+category: "artist-collaborations"
 home: false
 current: false
 dates: ""

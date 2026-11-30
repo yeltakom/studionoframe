@@ -4,7 +4,7 @@ venue: "Pavillon der Türkei, Venedig"
 year: "2024"
 role: "Beratung Ausstellungsgestaltung & Aufbauleitung"
 order: 5
-category: "production"
+category: "artist-collaborations"
 home: false
 current: false
 dates: "20. April – 24. November 2024"

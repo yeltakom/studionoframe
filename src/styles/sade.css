@@ -4,7 +4,7 @@
    Class names for pages: .mute, .s-grid, .s-index, .s-pj-top, .s-facts, .s-text,
    .s-ims (figure.half, .half.r), .s-next, .s-about; tokens --ink --mute --paper --g --f. */
 :root {
-  --ink: #111; --mute: #8a8a8a; --paper: #fff; --g: 20px;
+  --ink: #111; --mute: #737373; --paper: #fff; --g: 20px;
   --f: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -22,11 +22,11 @@ html.s-js.s-leave main { opacity: 0; transition-duration: .35s; }
 html.s-locked { overflow: hidden; }
 
 .s-head { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: baseline; padding: var(--g); background: var(--paper); }
-.s-head nav { display: flex; gap: 24px; }
+.s-head nav { display: flex; align-items: baseline; gap: 24px; }
 .s-head nav a, .s-head nav button { color: var(--mute); transition: color .4s; }
 .s-head nav a:hover, .s-head nav a.on, .s-head nav button:hover { color: var(--ink); }
 /* language switch: a small grey link at the far right of the header */
-.s-head nav .s-lang { font-size: 12px; align-self: baseline; margin-left: 8px; }
+.s-head nav .s-lang { margin-left: 8px; }
 
 .s-foot { display: flex; gap: 24px; flex-wrap: wrap; padding: 120px var(--g) var(--g); color: var(--mute); }
 .s-foot a, .s-foot button { color: var(--mute); transition: color .4s; }
@@ -108,7 +108,14 @@ html.s-locked { overflow: hidden; }
 
 @media (max-width: 760px) {
   :root { --g: 16px; }
-  .s-head nav { gap: 16px; }
+  /* phones: the name and Menu only; Work, Index, About and the language live in the menu */
+  .s-head { align-items: center; padding-top: 6px; padding-bottom: 6px; }
+  .s-name { white-space: nowrap; padding: 12px 0; }
+  .s-head nav { gap: 0; }
+  .s-head nav a { display: none; }
+  .s-head nav button { padding: 12px 0 12px 24px; color: var(--ink); }
+  .s-x { top: 18px; padding: 0 0 12px 24px; }
+  .s-foot a, .s-foot button { padding: 10px 0; }
   .s-menu-in { grid-template-columns: 1fr; padding-top: 96px; gap: 56px; }
   .s-menu-side { gap: 40px; }
   .s-reach-in { padding-top: 96px; }

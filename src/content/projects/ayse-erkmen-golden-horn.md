@@ -4,7 +4,7 @@ venue: "Akşemsettin Park, Istanbul"
 year: "2022"
 role: "Drawings"
 order: 25
-category: "production"
+category: "artist-collaborations"
 home: false
 current: false
 dates: ""

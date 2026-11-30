@@ -4,7 +4,7 @@ venue: "Depo, Istanbul"
 year: "2021"
 role: "Video Production"
 order: 23
-category: "production"
+category: "artist-collaborations"
 home: false
 current: false
 dates: ""

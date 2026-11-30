@@ -4,7 +4,7 @@ venue: "Bradford"
 year: "2025"
 role: "Production Drawings"
 order: 24
-category: "production"
+category: "artist-collaborations"
 home: false
 current: false
 dates: ""

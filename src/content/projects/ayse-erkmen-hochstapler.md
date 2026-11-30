@@ -4,7 +4,7 @@ venue: "MARIE 10, Berlin"
 year: "2022"
 role: "Drawings"
 order: 26
-category: "production"
+category: "artist-collaborations"
 home: false
 current: false
 dates: "24 June – 6 August 2022"

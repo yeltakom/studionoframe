@@ -8,8 +8,9 @@ import { CATEGORIES, catTitle } from '../lib/categories';
 import { UI, type Lang } from '../i18n';
 import { SITE } from '../site';
 
-interface Props { lang?: Lang }
-const { lang = 'en' } = Astro.props;
+interface Props { lang?: Lang; altHref?: string }
+const { lang = 'en', altHref } = Astro.props;
+const other = lang === 'de' ? 'en' : 'de';
 const t = UI[lang].shell;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const home = lang === 'de' ? `${base}/de` : base;
@@ -33,6 +34,7 @@ const home = lang === 'de' ? `${base}/de` : base;
       <div class="s-menu-contact mute">
         <a href={`mailto:${SITE.email}`} style={`--i:${6 + CATEGORIES.length}`}>{SITE.email}</a>
         <a href={SITE.instagram} style={`--i:${7 + CATEGORIES.length}`}>{t.instagram}</a>
+        {altHref && <a class="s-menu-lang" href={altHref} hreflang={other} lang={other} aria-label={UI[other].label} style={`--i:${8 + CATEGORIES.length}`}>{other === 'de' ? 'Deutsch' : 'English'}</a>}
       </div>
     </div>
   </div>

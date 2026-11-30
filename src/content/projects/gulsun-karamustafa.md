@@ -4,7 +4,7 @@ venue: "Türkiye Pavilion, Venice"
 year: "2024"
 role: "Exhibition Design Consultant & Installation Supervisor"
 order: 5
-category: "production"
+category: "artist-collaborations"
 home: false
 current: false
 dates: "20 April – 24 November 2024"

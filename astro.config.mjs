@@ -43,6 +43,9 @@ for (const [from, to] of Object.entries(OLD)) {
 }
 // "/Internships" (capital I) only on Linux, where the build runs: on a Mac's
 // case-insensitive disk it would overwrite /internships/.
+// Production was folded into Artist Collaborations (2026-11-30)
+redirects['/category/production'] = '/category/artist-collaborations';
+redirects['/de/category/production'] = '/de/category/artist-collaborations';
 redirects['/gülsün-karamustafa_-info'] = P('gulsun-karamustafa'); // Cargo spelt this one without the dash
 if (process.platform === 'linux') redirects['/Internships'] = '/internships';
 

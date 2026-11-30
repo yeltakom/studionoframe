@@ -19,13 +19,6 @@ export const CATEGORIES = [
     lineDe: 'Arbeit innerhalb einer künstlerischen Praxis: am Raum, an der Produktion und an der Setzung des Werks.',
   },
   {
-    key: 'production',
-    title: 'Production',
-    de: 'Produktion',
-    line: 'Production drawings, production planning and coordination on site, for artists and their teams.',
-    lineDe: 'Produktionszeichnungen, Produktionsplanung und Koordination vor Ort, für Künstler:innen und ihre Teams.',
-  },
-  {
     key: 'research',
     title: 'Spatial Research',
     de: 'Räumliche Forschung',
