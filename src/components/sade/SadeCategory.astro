@@ -8,16 +8,10 @@ interface Props { lang: Lang; x: Category }
 const { lang, x } = Astro.props;
 const works = (await getCatalogue(lang)).filter((w) => w.cat.key === x.key && w.data.cover).sort((a, b) => b.year - a.year || a.data.order - b.data.order);
 ---
-<header class="ev-head sv">
-  <p class="mute">{UI[lang].nav.services}</p>
-  <h1>{catTitle(x, lang)}</h1>
-  <p class="ev-line">{catLine(x, lang)}</p>
-</header>
-<SadeList lang={lang} works={works} />
+<div class="ev-cat">
+  <SadeList lang={lang} works={works} intro={catLine(x, lang)} kicker={UI[lang].nav.services} title={catTitle(x, lang)} />
+</div>
 <style>
-  .ev-head { padding: 80px var(--g) 140px; }
-  .ev-head p { margin: 0; }
-  .ev-head h1 { margin: 0 0 24px; font: inherit; font-size: var(--s2); line-height: 1.2; letter-spacing: -0.01em; }
-  .ev-line { max-width: 30em; font-size: var(--s2); line-height: 1.2; letter-spacing: -0.01em; color: var(--mute); }
-  @media (max-width: 760px) { .ev-head { padding: 40px var(--g) 60px; } }
+  .ev-cat { padding-top: 40px; }
+  @media (max-width: 760px) { .ev-cat { padding-top: 16px; } }
 </style>

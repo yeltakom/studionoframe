@@ -10,8 +10,8 @@
 import type { Lang } from '../../i18n';
 import type { Entry } from '../../lib/categories';
 import { srcset, dims } from '../../lib/img';
-interface Props { lang: Lang; works: Entry[]; intro?: string }
-const { lang, works, intro } = Astro.props;
+interface Props { lang: Lang; works: Entry[]; intro?: string; kicker?: string; title?: string }
+const { lang, works, intro, kicker, title } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const home = lang === 'de' ? `${base}/de` : base;
 const rhythm = ['full', 'full', 'r', 'full', 'l', 'full', 'full', 'c'];
@@ -25,7 +25,13 @@ const items = works.map((p, i) => {
 });
 ---
 <div class:list={['ev-ab', intro && 'has-intro']}>
-  {intro && <p class="ev-line">{intro}</p>}
+  {intro && (
+    <div class="ev-line">
+      {kicker && <p class="mute ev-k">{kicker}</p>}
+      {title && <h1>{title}</h1>}
+      <p class:list={[title && 'mute']}>{intro}</p>
+    </div>
+  )}
   {items.map(({ p, i, w, h, r, slot, up, sizes }) => (
     <a href={`${home}/projects/${p.id}/`} class:list={['sv', slot, up && 'up', intro && i === 0 && 'first']} style={`--r:${r.toFixed(4)}`}>
       <div class="ev-im"><img src={`${base}${p.data.cover}`} srcset={srcset(base, p.data.cover)} sizes={sizes} width={w} height={h} alt={p.data.title} loading={i ? 'lazy' : undefined} decoding="async" /></div>
@@ -44,7 +50,11 @@ const items = works.map((p, i) => {
   .ev-ab.has-intro { grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; }
   .ev-ab.has-intro > * { grid-column: 1 / -1; }
   .ev-ab.has-intro > .ev-line { grid-column: 1; margin: 0; max-width: 22em; font-size: var(--s2); line-height: 1.2; letter-spacing: -0.01em; }
-  .ev-ab.has-intro > a.first { grid-column: 2; width: auto; margin: 0; display: block; }
+  .ev-ab.has-intro > .ev-line p { margin: 0; }
+  .ev-ab.has-intro > .ev-line .ev-k { font-size: 1rem; line-height: 1.4; letter-spacing: 0; margin-bottom: 24px; }
+  .ev-ab.has-intro > .ev-line h1 { margin: 0 0 24px; font: inherit; }
+  /* the first screen is a whole: the next project starts below the fold */
+  .ev-ab.has-intro > a.first { grid-column: 2; width: auto; margin: 0; display: block; min-height: calc(100svh - 240px); }
   .ev-ab.has-intro > a.first .ev-im { width: min(62vw, calc((100svh - 190px) * var(--r))); }
   .ev-ab a { display: block; }
   .ev-ab a p { transition: transform .5s ease; }
@@ -71,11 +81,12 @@ const items = works.map((p, i) => {
     .ev-ab { gap: 56px; }
     .ev-ab.has-intro { grid-template-columns: minmax(0, 1fr); }
     .ev-ab.has-intro > .ev-line, .ev-ab.has-intro > a.first { grid-column: 1; }
-    .ev-ab.has-intro > a.first .ev-im { width: 100%; }
+    .ev-ab.has-intro > a.first { min-height: 0; }
     .ev-ab.has-intro > .ev-line { padding: 24px 0 0; }
     .ev-ab a { width: 100% !important; margin: 0 !important; }
     .ev-ab a.up { display: block; }
-    .ev-ab a.up .ev-im { width: 100%; }
+    /* full width, but never taller than the window (a phone held sideways) */
+    .ev-ab a .ev-im, .ev-ab a.up .ev-im, .ev-ab.has-intro > a.first .ev-im { width: min(100%, calc((100svh - 40px) * var(--r))); }
     .ev-ab a.up p { margin-top: 14px; }
   }
 </style>

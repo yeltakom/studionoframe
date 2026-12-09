@@ -196,12 +196,13 @@ let dwgN = 0;
   .sp { padding: 40px 0 0; }
   /* first screen: the lead photograph whole, at the height of the window,
      with the title, text and facts beside it */
-  .sp-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 40px; padding: 0 var(--g) 100px; align-items: start; }
+  .sp-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 40px; padding: 0 var(--g) 100px; align-items: start; box-sizing: border-box; min-height: calc(100svh - 100px); }
+  .sp-side { min-width: 0; }
   .sp-top .sp-lead { width: min(64vw, calc((100svh - 150px) * var(--lr))); max-width: none; padding: 0; }
   .sp-top.bare { grid-template-columns: minmax(0, 1fr); }
   .sp-top.bare .sp-side { max-width: 60rem; }
   .sp-head { padding: 0 0 32px; }
-  .sp-head h1 { margin: 0; max-width: 24ch; font-weight: 400; font-size: var(--s3); line-height: 1.05; letter-spacing: -0.02em; }
+  .sp-head h1 { margin: 0; max-width: 24ch; overflow-wrap: break-word; hyphens: auto; font-weight: 400; font-size: var(--s3); line-height: 1.05; letter-spacing: -0.02em; }
   .sp-head p { margin: 14px 0 0; }
 
   /* figures: the image at its own proportions, the caption in grey under it */
@@ -217,18 +218,18 @@ let dwgN = 0;
   .sp-fig:hover figcaption { transform: translateX(6px); }
 
   /* text left, facts right */
-  .sp-body { display: grid; grid-template-columns: 1fr; gap: 32px; padding: 0; }
+  .sp-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 0; }
   .sp-text { font-size: var(--s1, 1.2rem); line-height: 1.35; letter-spacing: -0.005em; }
   .sp-inter { max-width: 40em; font-size: var(--s1, 1.2rem); line-height: 1.4; letter-spacing: -0.005em; }
   .sp-inter p { margin: 0 0 1em; } .sp-inter p:last-child { margin: 0; }
   .sp-inter.l { margin-left: 0; } .sp-inter.r { margin-left: calc(33.33% + var(--g) / 2); }
-  .sp-text { max-width: 68ch; }
+  .sp-text { max-width: 68ch; overflow-wrap: break-word; hyphens: auto; }
   .sp-text p { margin: 0 0 1em; }
   .sp-text p:last-child { margin-bottom: 0; }
   .sp-facts { margin: 0; font-variant-numeric: tabular-nums; }
   .sp-facts div { display: grid; grid-template-columns: 9em 1fr; gap: 2px var(--g); margin-bottom: 2px; }
   .sp-facts dt { color: var(--mute); }
-  .sp-facts dd { margin: 0; }
+  .sp-facts dd { margin: 0; min-width: 0; overflow-wrap: break-word; }
 
   /* rows: a landscape photograph across the content width; two or three
      images side by side at one height, each as wide as its proportion asks
@@ -250,12 +251,11 @@ let dwgN = 0;
   .sp-dwg h2 { font: inherit; margin: 0; position: sticky; top: 64px; }
   .sp-dwg-list { display: grid; gap: 80px; }
   /* drawings among the photographs: two thirds of the width, left or right in turn */
-  .sp-dw { width: calc(66.66% - var(--g) / 2); }
+  .sp-dw, .sp-dw.tall { width: min(calc(66.66% - var(--g) / 2), calc((100svh - 150px) * var(--r))); }
   .sp-dw.r { margin-left: auto; }
-  .sp-dw.tall { width: min(calc(66.66% - var(--g) / 2), calc(92vh * var(--r))); }
   /* a drawing taller than wide is held to the screen height, its frame as
      wide as the sheet itself */
-  .sp-dwg-list .tall .sp-im { width: min(100%, calc(92vh * var(--r))); }
+  .sp-dwg-list .sp-im { width: min(100%, calc((100svh - 150px) * var(--r))); }
 
   /* previous, all, next */
   .sp-nav { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--g); padding: 160px var(--g) 0; align-items: end; }
@@ -290,23 +290,33 @@ let dwgN = 0;
   .sp-lb-x { position: absolute; top: var(--g); right: var(--g); z-index: 1; }
   .sp-lb-bar { display: flex; justify-content: center; gap: 32px; padding-top: 24px; color: #8a8a8a; font-variant-numeric: tabular-nums; }
 
-  @media (max-width: 760px) {
-    .sp { padding-top: 24px; }
-    .sp-top { display: flex; flex-direction: column; padding-bottom: 56px; }
+  /* a narrow window (half a screen, a tablet upright): the title first, the
+     lead photograph under it, then text and facts, in one column */
+  @media (max-width: 1100px) {
+    .sp-top { display: flex; flex-direction: column; padding-bottom: 72px; min-height: 0; }
     .sp-side { display: contents; }
     .sp-head { order: -1; }
-    .sp-top .sp-lead { width: 100%; margin-bottom: 28px; }
+    .sp-top .sp-lead { width: min(100%, calc((100svh - 340px) * var(--lr))); margin-bottom: 32px; }
+    .sp-body { max-width: 44rem; }
+    .sp-dw, .sp-dw.tall { width: min(100%, calc((100svh - 120px) * var(--r))); }
+  }
+  @media (max-width: 760px) {
+    .sp { padding-top: 24px; }
+    .sp-top { padding-bottom: 56px; }
+    .sp-top .sp-lead { width: min(100%, calc((100svh - 40px) * var(--lr))); margin-bottom: 28px; }
     .sp-inter.r { margin-left: 0; }
     .sp-head { padding-bottom: 28px; }
     .sp-ims { gap: 40px; }
     .sp-row { flex-direction: column; gap: 40px; max-width: none; }
     .sp-row .sp-fig, .sp-row.one .sp-fig, .sp-row.solo .sp-fig { flex: none; width: 100%; display: block; }
-    .sp-row.solo .sp-im { width: 100%; }
+    /* full width, but never taller than the window (a phone held sideways) */
+    .sp-row .sp-im, .sp-row.solo .sp-im { width: min(100%, calc((100svh - 40px) * var(--r))); }
     .sp-row.solo figcaption { margin-top: 10px; }
     .sp-dwg { grid-template-columns: 1fr; padding-top: 80px; gap: 24px; }
     .sp-dwg h2 { position: static; }
     .sp-dwg-list { gap: 40px; }
-    .sp-dw, .sp-dw.tall { width: 100%; margin-left: 0; }
+    .sp-dw, .sp-dw.tall { width: min(100%, calc((100svh - 40px) * var(--r))); margin-left: 0; }
+    .sp-dwg-list .sp-im { width: min(100%, calc((100svh - 40px) * var(--r))); }
     .sp-facts div { grid-template-columns: 1fr; gap: 0; margin-bottom: 14px; }
     .sp-nav { grid-template-columns: 1fr; gap: 24px; padding-top: 80px; }
     .sp-nav a.nx { text-align: left; }
