@@ -43,27 +43,31 @@ const drawings = all.filter(isDwg);
 type Shot = { src: string; w: number; h: number; r: number; up: boolean; wide: boolean };
 const shot = (src: string): Shot => { const { w, h } = dims(src); const r = w / h; return { src, w, h, r, up: r < 1.1, wide: r > 2.2 }; };
 
-/* rows: uprights in runs of two or three side by side; a lone upright pairs
-   with the landscape photograph after it, else joins a single landscape
-   before it, else (nothing beside it at all) stands at the left with its
-   caption at the foot of the free half */
+/* rows are filled like a justified gallery: photographs join a row until
+   their proportions add up to about 2.3 (or three photographs), so a row is
+   never taller than half its width and fits a laptop screen whole; a
+   panorama stands alone. CSS also caps every row at the screen height. */
+const TARGET = 2.3;
 const layout = (items: Shot[]) => {
   const rows: Shot[][] = [];
-  const q = [...items];
-  while (q.length) {
-    if (!q[0].up) { rows.push(q.splice(0, 1)); continue; }
-    let n = 0; while (n < q.length && q[n].up) n++;
-    if (n >= 2) { rows.push(q.splice(0, n === 4 ? 2 : Math.min(n, 3))); continue; }
-    if (q[1] && !q[1].wide) { rows.push(q.splice(0, 2)); continue; }
+  let cur: Shot[] = [];
+  const sum = (r: Shot[]) => r.reduce((a, b) => a + b.r, 0);
+  for (const m of items) {
+    if (m.wide) { if (cur.length) rows.push(cur); rows.push([m]); cur = []; continue; }
+    cur.push(m);
+    if (sum(cur) >= TARGET || cur.length === 3) { rows.push(cur); cur = []; }
+  }
+  if (cur.length) {
+    /* a short last row joins the one before it if that stays within three */
     const prev = rows[rows.length - 1];
-    if (rows.length > 1 && prev.length === 1 && !prev[0].up && !prev[0].wide) { prev.push(q.shift()!); continue; }
-    rows.push(q.splice(0, 1));
+    if (prev && prev.length + cur.length <= 3 && !prev[0].wide && rows.length > 1) prev.push(...cur); else rows.push(cur);
   }
   return rows;
 };
-const rows = layout([...(lead ? [lead] : []), ...photos].map(shot));
-const leadRow = lead ? rows.shift()! : [];
+const rows = layout(photos.map(shot));
+const leadRow = lead ? [shot(lead)] : [];
 const rowClass = (row: Shot[]) => row.length > 1 ? 'many' : row[0].up ? 'solo' : 'one';
+const rowSum = (row: Shot[]) => row.reduce((a, b) => a + b.r, 0).toFixed(4);
 const sizesOf = (row: Shot[], m: Shot) => {
   if (row.length === 1) return m.up ? '(min-width: 761px) 50vw, 100vw' : '100vw';
   const share = m.r / row.reduce((a, b) => a + b.r, 0);
@@ -121,7 +125,7 @@ let dwgN = 0;
   </section>
 
   {leadRow.length > 0 && (
-    <div class:list={['sp-row', 'sp-lead', 'in', rowClass(leadRow)]}>
+    <div class:list={['sp-row', 'sp-lead', 'in', rowClass(leadRow)]} style={`--sum:${rowSum(leadRow)}`}>
       {leadRow.map((m, n) => { const c = caption(m.src); return (
         <figure class="sp-fig" style={`--r:${m.r.toFixed(4)}`}>
           <div class="sp-im"><img src={`${base}${m.src}`} srcset={srcset(base, m.src)} sizes={sizesOf(leadRow, m)} width={m.w} height={m.h} alt={alt(m.src)} fetchpriority={n === 0 ? 'high' : undefined} decoding="async" /></div>
@@ -134,7 +138,7 @@ let dwgN = 0;
   {rows.length > 0 && (
     <div class="sp-ims">
       {rows.map((row, ri) => (<>
-        <div class:list={['sp-row', 'sp-up', rowClass(row)]}>
+        <div class:list={['sp-row', 'sp-up', rowClass(row)]} style={`--sum:${rowSum(row)}`}>
           {row.map((m) => { const c = caption(m.src); return (
             <figure class="sp-fig" style={`--r:${m.r.toFixed(4)}`}>
               <div class="sp-im"><img src={`${base}${m.src}`} srcset={srcset(base, m.src)} sizes={sizesOf(row, m)} width={m.w} height={m.h} alt={alt(m.src)} loading="lazy" decoding="async" /></div>
@@ -226,9 +230,12 @@ let dwgN = 0;
   .sp-ims { display: grid; gap: 100px; padding: 0 var(--g); }
   .sp-row { display: flex; gap: var(--g); align-items: flex-start; }
   .sp-row .sp-fig { flex: var(--r) 1 0; }
+  /* every row fits the screen whole: its width is capped so that its height
+     (width / sum of proportions) stays within the window below the header */
+  .sp-row { --vh: calc(100svh - 150px); max-width: calc(var(--vh) * var(--sum)); }
   .sp-row.one .sp-fig { flex: 1 1 100%; }
   .sp-row.solo .sp-fig { flex: 1 1 100%; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--g); align-items: end; }
-  .sp-row.solo .sp-im { width: min(100%, calc(92vh * var(--r))); }
+  .sp-row.solo .sp-im { width: min(100%, calc((100svh - 150px) * var(--r))); }
   .sp-row.solo figcaption { margin: 0; }
 
   /* drawings: a block of their own, the label left, the sheets right */
@@ -282,7 +289,7 @@ let dwgN = 0;
     .sp-inter.r { margin-left: 0; }
     .sp-head { padding-bottom: 28px; }
     .sp-ims { gap: 40px; }
-    .sp-row { flex-direction: column; gap: 40px; }
+    .sp-row { flex-direction: column; gap: 40px; max-width: none; }
     .sp-row .sp-fig, .sp-row.one .sp-fig, .sp-row.solo .sp-fig { flex: none; width: 100%; display: block; }
     .sp-row.solo .sp-im { width: 100%; }
     .sp-row.solo figcaption { margin-top: 10px; }

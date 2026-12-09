@@ -54,7 +54,9 @@ const items = works.map((p, i) => {
      beside it at its foot; on the right-hand turn of the rhythm it swaps */
   .ev-ab a.up { width: 100%; margin: 0; display: flex; gap: var(--g); align-items: flex-end; }
   .ev-ab a.up.r { flex-direction: row-reverse; }
-  .ev-ab a.up .ev-im { flex: none; width: min(calc(50% - var(--g) / 2), calc(92vh * var(--r))); }
+  .ev-ab a.up .ev-im { flex: none; width: min(calc(50% - var(--g) / 2), calc((100svh - 150px) * var(--r))); }
+  /* a landscape cover is held to the window height too, so it is seen whole */
+  .ev-ab a:not(.up) .ev-im { width: min(100%, calc((100svh - 200px) * var(--r))); }
   .ev-ab a.up p { flex: 1 1 0; min-width: 0; margin: 0; }
   @media (prefers-reduced-motion: reduce) { .ev-ab img, html.s-js .ev-ab .sv:not(.in) img { transform: none; transition: opacity .6s; } }
   @media (max-width: 760px) {
