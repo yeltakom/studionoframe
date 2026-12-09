@@ -2,7 +2,7 @@
 title: "Gülsün Karamustafa: Hollow and Broken. A State of the World"
 venue: "Türkiye Pavilion, Venice"
 year: "2024"
-role: "Exhibition Design Consultant & Installation Supervisor"
+role: "Installation Executive"
 order: 5
 category: "artist-collaborations"
 home: false
@@ -12,7 +12,7 @@ curator: ""
 graphic: "Esen Karol"
 artists: "Gülsün Karamustafa"
 client: "İKSV"
-team: ""
+team: "In collaboration with Elif Çak"
 photo: "RMphotostudio"
 summary: "Exhibition design and spatial layout contribution for the Türkiye Pavilion at the 60th International Art Exhibition, La Biennale di Venezia, featuring Gülsün Karamustafa's installation."
 cover: "/images/projects/gulsun-karamustafa/gulsun-karamustafa-01.jpg"
