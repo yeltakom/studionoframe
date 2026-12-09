@@ -112,28 +112,30 @@ const dwgFig = (src: string, i: number) => { const { w, h } = dims(src); return 
 let dwgN = 0;
 ---
 <article class="sp">
-  <header class="sp-head">
-    <h1>{d.title}</h1>
-    <p class="mute num">{d.venue}, {d.year}</p>
-  </header>
-
-  <section class="sp-body">
-    <div class="sp-text" set:html={introAll} />
-    <dl class="sp-facts">
-      {shown.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
-    </dl>
-  </section>
-
-  {leadRow.length > 0 && (
-    <div class:list={['sp-row', 'sp-lead', 'in', rowClass(leadRow)]} style={`--sum:${rowSum(leadRow)}`}>
-      {leadRow.map((m, n) => { const c = caption(m.src); return (
-        <figure class="sp-fig" style={`--r:${m.r.toFixed(4)}`}>
-          <div class="sp-im"><img src={`${base}${m.src}`} srcset={srcset(base, m.src)} sizes={sizesOf(leadRow, m)} width={m.w} height={m.h} alt={alt(m.src)} fetchpriority={n === 0 ? 'high' : undefined} decoding="async" /></div>
-          {(c.text || c.credit) && <figcaption>{c.text}{c.text && c.credit && ' · '}{c.credit}</figcaption>}
-        </figure>
-      ); })}
+  <div class:list={['sp-top', leadRow.length === 0 && 'bare']} style={leadRow.length ? `--lr:${leadRow[0].r.toFixed(4)}` : undefined}>
+    {leadRow.length > 0 && (
+      <div class:list={['sp-row', 'sp-lead', 'in', rowClass(leadRow)]} style={`--sum:${rowSum(leadRow)}`}>
+        {leadRow.map((m, n) => { const c = caption(m.src); return (
+          <figure class="sp-fig" style={`--r:${m.r.toFixed(4)}`}>
+            <div class="sp-im"><img src={`${base}${m.src}`} srcset={srcset(base, m.src)} sizes={sizesOf(leadRow, m)} width={m.w} height={m.h} alt={alt(m.src)} fetchpriority={n === 0 ? 'high' : undefined} decoding="async" /></div>
+            {(c.text || c.credit) && <figcaption>{c.text}{c.text && c.credit && ' · '}{c.credit}</figcaption>}
+          </figure>
+        ); })}
+      </div>
+    )}
+    <div class="sp-side">
+      <header class="sp-head">
+        <h1>{d.title}</h1>
+        <p class="mute num">{d.venue}, {d.year}</p>
+      </header>
+      <section class="sp-body">
+        <div class="sp-text" set:html={introAll} />
+        <dl class="sp-facts">
+          {shown.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+        </dl>
+      </section>
     </div>
-  )}
+  </div>
 
   {rows.length > 0 && (
     <div class="sp-ims">
@@ -192,8 +194,14 @@ let dwgN = 0;
 
 <style is:global>
   .sp { padding: 40px 0 0; }
-  .sp-head { padding: 0 var(--g) 40px; }
-  .sp-head h1 { margin: 0; max-width: 24ch; font-weight: 400; font-size: var(--s4); line-height: 1.05; letter-spacing: -0.02em; }
+  /* first screen: the lead photograph whole, at the height of the window,
+     with the title, text and facts beside it */
+  .sp-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 40px; padding: 0 var(--g) 100px; align-items: start; }
+  .sp-top .sp-lead { width: min(64vw, calc((100svh - 150px) * var(--lr))); max-width: none; padding: 0; }
+  .sp-top.bare { grid-template-columns: minmax(0, 1fr); }
+  .sp-top.bare .sp-side { max-width: 60rem; }
+  .sp-head { padding: 0 0 32px; }
+  .sp-head h1 { margin: 0; max-width: 24ch; font-weight: 400; font-size: var(--s3); line-height: 1.05; letter-spacing: -0.02em; }
   .sp-head p { margin: 14px 0 0; }
 
   /* figures: the image at its own proportions, the caption in grey under it */
@@ -207,10 +215,9 @@ let dwgN = 0;
   .sp-up:not(.in) .sp-im img { transform: scale(1.04); }
   .sp-fig figcaption { margin-top: 10px; color: var(--mute); max-width: 44em; transition: transform .5s ease; }
   .sp-fig:hover figcaption { transform: translateX(6px); }
-  .sp-lead { padding: 0 var(--g); }
 
   /* text left, facts right */
-  .sp-body { display: grid; grid-template-columns: 1fr 1fr; gap: 40px var(--g); padding: 48px var(--g) 80px; align-items: start; }
+  .sp-body { display: grid; grid-template-columns: 1fr; gap: 32px; padding: 0; }
   .sp-text { font-size: var(--s1, 1.2rem); line-height: 1.35; letter-spacing: -0.005em; }
   .sp-inter { max-width: 40em; font-size: var(--s1, 1.2rem); line-height: 1.4; letter-spacing: -0.005em; }
   .sp-inter p { margin: 0 0 1em; } .sp-inter p:last-child { margin: 0; }
@@ -285,7 +292,10 @@ let dwgN = 0;
 
   @media (max-width: 760px) {
     .sp { padding-top: 24px; }
-    .sp-body { grid-template-columns: 1fr; padding: 32px var(--g) 56px; }
+    .sp-top { display: flex; flex-direction: column; padding-bottom: 56px; }
+    .sp-side { display: contents; }
+    .sp-head { order: -1; }
+    .sp-top .sp-lead { width: 100%; margin-bottom: 28px; }
     .sp-inter.r { margin-left: 0; }
     .sp-head { padding-bottom: 28px; }
     .sp-ims { gap: 40px; }

@@ -22,9 +22,4 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const list = await homeWorks(lang);
 ---
-<p class="ev-line sv">{SENTENCE[lang]}</p>
-<SadeList lang={lang} works={list} />
-<style>
-  .ev-line { max-width: 30em; margin: 0; padding: 80px var(--g) 140px; font-size: var(--s2); line-height: 1.2; letter-spacing: -0.01em; }
-  @media (max-width: 760px) { .ev-line { padding: 40px var(--g) 60px; } }
-</style>
+<SadeList lang={lang} works={list} intro={SENTENCE[lang]} />
