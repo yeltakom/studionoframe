@@ -13,9 +13,12 @@ export const SENTENCE = {
 /** The home list: every project with a cover photograph that is not kept off
  *  the home (`selected: false`), newest first. */
 export async function homeWorks(lang: Lang) {
+  /* the home opens with these three, in this order; the rest follow by year */
+  const PIN = ['feelings-in-common', 'tirailleurs', 'abbas-zahedi-manifesta-16'];
+  const pin = (id: string) => { const i = PIN.indexOf(id); return i < 0 ? PIN.length : i; };
   return (await getCatalogue(lang))
     .filter((p) => p.data.cover && p.data.selected !== false)
-    .sort((a, b) => b.year - a.year || a.data.order - b.data.order);
+    .sort((a, b) => pin(a.id) - pin(b.id) || b.year - a.year || a.data.order - b.data.order);
 }
 
 interface Props { lang: Lang }

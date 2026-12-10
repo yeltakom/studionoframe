@@ -15,7 +15,7 @@ client: "Pera Museum, Istanbul"
 team: "Serap Kaçmaz, Pelin Gezer"
 photo: ""
 summary: "Exhibition architecture for Feelings in Common: Works from the British Council Collection, curated by Ulya Soley, organized around the show's three chapters: “Preserving Care,” “Familiar Faces,” and “Future Perfect.”"
-cover: "/images/projects/feelings-in-common/feelings-in-common-01.jpg"
+cover: "/images/projects/feelings-in-common/feelings-in-common-02.jpg"
 images:
   - "/images/projects/feelings-in-common/feelings-in-common-01.jpg"
   - "/images/projects/feelings-in-common/feelings-in-common-02.jpg"
