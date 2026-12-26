@@ -87,7 +87,7 @@ let paras = html.split(/(?=<p[\s>])/).map((x) => x.trim()).filter(Boolean);
    text can run beside the photographs instead of standing in one block */
 if (paras.length === 1) {
   const inner = paras[0].replace(/^<p[^>]*>/, '').replace(/<\/p>\s*$/, '');
-  const sents = inner.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜÅÇĞİŞ«“"(])/);
+  const sents = inner.split(/(?<=[.!?])[ \n]+(?=[A-ZÄÖÜÅÇĞİŞ«“"(])/);
   const words = inner.replace(/<[^>]+>/g, '').split(/\s+/).length;
   if (sents.length >= 4 && words > 80) {
     const k = Math.ceil(sents.length / 3);

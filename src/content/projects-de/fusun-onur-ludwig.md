@@ -11,29 +11,27 @@ dates: "16. September 2023 – 28. Januar 2024"
 curator: "Barbara Engelbach, Emre Baykal"
 graphic: "Esen Karol (Katalog)"
 artists: "Füsun Onur"
-client: ""
+client: "Museum Ludwig"
 team: "Nisa Gökgöz, Bengü Erdem, Serap Kaçmaz, Pelin Gezer, Kubilay Ercelep"
 photo: ""
-summary: "Ausstellungslayout und Gestaltungsberatung für die räumliche Anordnung der Installation Once upon a time… innerhalb der Füsun-Onur-Retrospektive im Museum Ludwig, Köln, entwickelt gemeinsam mit dem kuratorischen Team und im Dialog mit der Architektur des Hauses."
-cover: "/images/projects/fusun-onur-ludwig/fusun-onur-ludwig-01.jpg"
+summary: "Ausstellungslayout und Gestaltungsberatung für Füsun Onurs Installation Once upon a time… in ihrer Retrospektive im Museum Ludwig, Köln, mit der Anordnung der Tische, ihren Zeichnungen und einem Lichtkonzept."
+cover: "/images/projects/fusun-onur-ludwig/fusun-onur-ludwig-02.jpg"
 images:
-  - "/images/projects/fusun-onur-ludwig/fusun-onur-ludwig-01.jpg"
   - "/images/projects/fusun-onur-ludwig/fusun-onur-ludwig-02.jpg"
   - "/images/projects/fusun-onur-ludwig/fusun-onur-ludwig-03.jpg"
   - "/images/projects/fusun-onur-ludwig/fusun-onur-ludwig-04.jpg"
 captions:
-  - image: "/images/projects/fusun-onur-ludwig/fusun-onur-ludwig-01.jpg"
-    text: "Niedrige weiße Tische mit Drahtfiguren, über den Saal verteilt"
-    credit: ""
   - image: "/images/projects/fusun-onur-ludwig/fusun-onur-ludwig-02.jpg"
-    text: "Drahtfiguren auf einer Tischplatte, dahinter weitere Tische"
+    text: "Zwei überlappende Tischplatten mit Drahtfiguren und einem kleinen Boot, dahinter weitere Tische"
     credit: ""
   - image: "/images/projects/fusun-onur-ludwig/fusun-onur-ludwig-03.jpg"
-    text: "Eine Besucherin zwischen den Tischen"
+    text: "Eine Besucherin zwischen verschieden großen Tischen, auf dem vordersten kleine Blumen"
     credit: ""
   - image: "/images/projects/fusun-onur-ludwig/fusun-onur-ludwig-04.jpg"
-    text: "Ein einzelner Tisch vor der Saalwand"
+    text: "Ein einzelner kleiner Tisch vor der Saalwand"
     credit: ""
 ---
 
-Ausstellungslayout und Gestaltungsberatung für die räumliche Anordnung der Installation <em>Once upon a time…</em> innerhalb der Füsun-Onur-Retrospektive im Museum Ludwig, Köln, entwickelt gemeinsam mit dem kuratorischen Team und im Dialog mit der Architektur des Hauses. Kuratiert von Barbara Engelbach und Emre Baykal in Kooperation mit Arter, Istanbul, vereinte die Retrospektive 94 Installationen aus sechs Jahrzehnten von Onurs Werk. <em>Once upon a time…</em> war zuerst 2022 im Pavillon der Türkei auf der 59. Biennale von Venedig zu sehen, wo das Studio die Ausstellungsgestaltung verantwortete. Die Installation besteht aus vielen kleinen, von Hand geformten Drahtfiguren. In Köln stehen sie auf niedrigen weißen Tischen mit dünnen Beinen, locker über den Parkettboden eines großen Saals verteilt, sodass die Besucher:innen zwischen den Tischen hindurchgehen und von oben auf die Szenen blicken.
+Das Studio beriet zu Layout und Gestaltung von Füsun Onurs Installation <em>Once upon a time…</em> in ihrer Retrospektive im Museum Ludwig, Köln. Kuratiert von Barbara Engelbach und Emre Baykal in Kooperation mit Arter, Istanbul, vereinte die Retrospektive 94 Installationen aus sechs Jahrzehnten von Onurs Werk. <em>Once upon a time…</em> war zuerst 2022 im Pavillon der Türkei auf der 59. Biennale von Venedig zu sehen, wo das Studio die Ausstellungsgestaltung verantwortete. Die Arbeit erzählt eine Geschichte in Szenen aus kleinen, von Hand geformten Drahtfiguren.
+
+Für Köln entwickelte das Studio gemeinsam mit dem kuratorischen Team das Layout, zeichnete die Ausstellungstische, erarbeitete ein Lichtkonzept und unterstützte den Aufbau vor Ort. Die Szenen folgten dem Ablauf der Erzählung und waren in Gruppen auf weißen Tischen unterschiedlicher Größe und Höhe versammelt. Die Tische standen auf dünnen Beinen über den Parkettboden eines großen Saals verteilt, sodass die Besucher:innen zwischen ihnen hindurchgingen und von oben auf die Figuren blickten. Anstelle der einzeln gesetzten Spots in Venedig sah das Lichtkonzept warmweißes Licht vor, das über den Tischgruppen gebündelt wird.

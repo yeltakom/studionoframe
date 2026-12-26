@@ -49,15 +49,18 @@ const home = lang === 'de' ? `${base}/de` : base;
   </div>
 </section>
 
+{SITE.WIP_NOTE && (
 <aside class="s-wip" id="wip" role="status" hidden>
   <p>{UI[lang].home.note}</p>
   <button type="button" aria-label={t.close}>×</button>
 </aside>
+)}
 
 <script is:inline>
 (() => {
   /* "still being built": once per visit it slides in, and it stays closed from page to page */
   const box = document.getElementById('wip');
+  if (!box) return;
   let seen = false;
   try { seen = sessionStorage.getItem('wip') === '1'; sessionStorage.setItem('wip', '1'); } catch (e) {}
   if (seen) return;

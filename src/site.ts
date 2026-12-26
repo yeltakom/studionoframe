@@ -12,6 +12,8 @@ export const SITE = {
   founder: 'Yelta Köm',
   city: 'Berlin',
   country: 'DE',
+  /** true shows the small "this site is still being built" note once per visit. */
+  WIP_NOTE: false,
   /** Paste the GA4 measurement id here, e.g. 'G-XXXXXXXXXX'. Empty = no tracking. */
   GA_MEASUREMENT_ID: '',
 };

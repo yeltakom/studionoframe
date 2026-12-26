@@ -17,38 +17,30 @@ summary: "Als Antwort auf das Thema Freespace der Biennale Architettura 2018 mac
 cover: "/images/projects/vardiya/vardiya-01.jpg"
 images:
   - "/images/projects/vardiya/vardiya-01.jpg"
-  - "/images/projects/vardiya/vardiya-02.jpg"
-  - "/images/projects/vardiya/vardiya-03.jpg"
-  - "/images/projects/vardiya/vardiya-04.jpg"
-  - "/images/projects/vardiya/vardiya-05.jpg"
-  - "/images/projects/vardiya/vardiya-06.jpg"
   - "/images/projects/vardiya/vardiya-07.jpg"
+  - "/images/projects/vardiya/vardiya-02.jpg"
   - "/images/projects/vardiya/vardiya-08.jpg"
+  - "/images/projects/vardiya/vardiya-04.jpg"
 captions:
+  - image: "/images/projects/vardiya/vardiya-07.jpg"
+    text: "Besucher:innen unter den Stoffbahnen, auf dem Weg zum Bogenfenster"
+    credit: ""
   - image: "/images/projects/vardiya/vardiya-01.jpg"
-    text: "Drapierte Stoffschirme an den Dachbindern, mit projizierten Gesichtern"
+    text: "Drapierte Stoffbahnen an den Dachbindern, mit projizierten Gesichtern"
     credit: ""
   - image: "/images/projects/vardiya/vardiya-02.jpg"
-    text: "Projektionen auf den Stoffschirmen, darunter Kuben auf dem Boden"
-    credit: ""
-  - image: "/images/projects/vardiya/vardiya-03.jpg"
-    text: "Dunkle Kuben auf dem Holzboden, Licht der Projektionen"
-    credit: ""
-  - image: "/images/projects/vardiya/vardiya-04.jpg"
-    text: "Axonometrie des Pavillons mit den hängenden Schirmen und Arbeitsbereichen"
-    credit: ""
-  - image: "/images/projects/vardiya/vardiya-05.jpg"
-    text: "Axonometrie des Pavillons, Ausschnitt"
-    credit: ""
-  - image: "/images/projects/vardiya/vardiya-06.jpg"
-    text: "Axonometrie des Pavillons, Ausschnitt"
-    credit: ""
-  - image: "/images/projects/vardiya/vardiya-07.jpg"
-    text: "Besucher:innen unter den Stoffschirmen, Richtung Bogenfenster"
+    text: "Projizierte Gesichter auf den Stoffbahnen, Sitzblöcke auf dem Holzboden"
     credit: ""
   - image: "/images/projects/vardiya/vardiya-08.jpg"
-    text: "Studierende bei der Arbeit an einem langen Tisch unter den Schirmen"
+    text: "Studierende bei der Arbeit am langen Tisch, dahinter die Stoffbahnen"
+    credit: ""
+  - image: "/images/projects/vardiya/vardiya-04.jpg"
+    text: "Ausschnitt einer Axonometrie des Pavillons, das Dach geöffnet, mit Blick in den Innenraum"
     credit: ""
 ---
 
-Als Antwort auf das Thema Freespace der Biennale Architettura 2018 war <em>Vardiya / The Shift</em> ein Programm öffentlicher Veranstaltungen, das den Pavillon der Türkei in den Sale d'Armi des Arsenale in einen Ort für Begegnung, gemeinsames Arbeiten und kulturellen Austausch über Grenzen hinweg verwandelte. Auf einen offenen Aufruf kamen 452 Antworten; 122 Architekturstudierende aus 16 Ländern kamen in wöchentlichen Schichten in den Pavillon und erarbeiteten die sich verändernden Inhalte der Ausstellung. Über sechs Monate nahmen sie an dreizehn einwöchigen Workshops teil, an rund fünfzig online aus dem Pavillon übertragenen Gesprächsrunden und an Vorträgen von Gästen wie Emre Arolat, Eva Franch Gilabert, Juhani Pallasmaa, Jan Boelen und Refik Anadol. Videoinstallationen wurden auf drapierte Stoffschirme über dem Raum für Vorträge und Treffen projiziert. Aus dem Projekt gingen vier Bücher hervor: <em>Idea</em>, <em>Open Call</em>, <em>Conversations</em> und <em>Pavilion</em>. Kuratorisches Team: Kerem Piker, Erdem Tüzün, Cansu Cürgen, Yelta Köm, Nizam Onur Sönmez, Yağız Söylev; beauftragt von İKSV.
+Als Antwort auf das Thema Freespace der Biennale Architettura 2018 war <em>Vardiya / The Shift</em> ein Programm öffentlicher Veranstaltungen, das den Pavillon der Türkei in den Sale d'Armi des Arsenale in einen Ort für Begegnung, gemeinsames Arbeiten und kulturellen Austausch über Grenzen hinweg verwandelte. Auf einen offenen Aufruf gingen 452 Antworten ein; 122 Architekturstudierende aus 16 Ländern kamen in wöchentlichen Schichten in den Pavillon und erarbeiteten die sich verändernden Inhalte der Ausstellung. Über sechs Monate umfasste das Programm dreizehn einwöchige Workshops, rund fünfzig online aus dem Pavillon übertragene digitale Gesprächsrunden und Vorträge von Gästen wie Emre Arolat, Eva Franch Gilabert, Juhani Pallasmaa, Jan Boelen und Refik Anadol.
+
+Der Pavillon war als Treffpunkt angelegt, mit einer verstreuten, inklusiven räumlichen Ordnung, offen für Veränderungen. Drapierte Stoffbahnen an den Dachbindern trugen Videoprojektionen; graue Blöcke dienten als Sitzgelegenheiten, lose unter den Stoffbahnen verteilt und in gebogenen Reihen um einen langen Arbeitstisch. Aus dem Projekt gingen außerdem vier Bücher hervor: <em>Idea</em>, <em>Open Call</em>, <em>Conversations</em> und <em>Pavilion</em>.
+
+Kuratorisches Team: Kerem Piker (Kurator), Cansu Cürgen, Yelta Köm, Nizam Onur Sönmez, Yağız Söylev und Erdem Tüzün (assoziierte Kurator:innen). Ausstellungsgestaltung: KPM Kerem Piker Mimarlık. Filme: Sarraf Galeyan Mekanik (Can Tanyeli). Koordination: İKSV.
