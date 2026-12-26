@@ -15,10 +15,10 @@ team: "Elif Çak"
 photo: "Yelta Köm"
 summary: "Videoproduktion für Leaking time (2021) von Leman Sevda Darıcıoğlu, gezeigt in Tempo Incognito: On Flows, Rhythm, and Movement, kuratiert von Rana Öztürk im Depo, Istanbul."
 images:
-  - "/images/projects/leman-daricioglu-leaking-time/leman-daricioglu-leaking-time-01.jpg"
-  - "/images/projects/leman-daricioglu-leaking-time/leman-daricioglu-leaking-time-02.jpg"
-  - "/images/projects/leman-daricioglu-leaking-time/leman-daricioglu-leaking-time-03.jpg"
   - "/images/projects/leman-daricioglu-leaking-time/leman-daricioglu-leaking-time-04.jpg"
+  - "/images/projects/leman-daricioglu-leaking-time/leman-daricioglu-leaking-time-01.jpg"
+  - "/images/projects/leman-daricioglu-leaking-time/leman-daricioglu-leaking-time-03.jpg"
+  - "/images/projects/leman-daricioglu-leaking-time/leman-daricioglu-leaking-time-02.jpg"
 captions:
   - image: "/images/projects/leman-daricioglu-leaking-time/leman-daricioglu-leaking-time-01.jpg"
     text: "Leaking time, installation view, Tempo Incognito, Depo, Istanbul, 2021"
