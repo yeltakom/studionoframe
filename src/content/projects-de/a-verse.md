@@ -29,7 +29,6 @@ images:
   - "/images/projects/a-verse/a-verse-01.jpg"
   - "/images/projects/a-verse/a-verse-02.jpg"
   - "/images/projects/a-verse/a-verse-dwg-01.png"
-  - "/images/projects/a-verse/a-verse-dwg-03.png"
 captions:
   - image: "/images/projects/a-verse/a-verse-04.jpg"
     text: "Das Gerüst als Rahmen mit Satteldach über den Vitrinen, darin stehende Skulpturen"
@@ -69,9 +68,6 @@ captions:
     credit: ""
   - image: "/images/projects/a-verse/a-verse-dwg-01.png"
     text: "Explosionsaxonometrie: Galerie, Gerüsttürme, Stahlbeläge und Dachbinder"
-    credit: "Studio No Frame"
-  - image: "/images/projects/a-verse/a-verse-dwg-03.png"
-    text: "Detail: Gerüst-U-Rahmen, Grundriss 1:50 und Knoten 1:5"
     credit: "Studio No Frame"
 ---
 

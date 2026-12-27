@@ -29,7 +29,6 @@ images:
   - "/images/projects/tirailleurs/tirailleurs-06.jpg"
   - "/images/projects/tirailleurs/tirailleurs-10.jpg"
   - "/images/projects/tirailleurs/tirailleurs-09.jpg"
-  - "/images/projects/tirailleurs/tirailleurs-dwg-04.png"
 captions:
   - image: "/images/projects/tirailleurs/tirailleurs-02.jpg"
     text: "Pélagie Gbaguidi, The Architecture of Courage (2026)"
@@ -67,9 +66,6 @@ captions:
   - image: "/images/projects/tirailleurs/tirailleurs-09.jpg"
     text: "Slavs and Tatars, Reverse Dschihad (Urdu) (2015)"
     credit: "Photo: Hanna Wiedemann / HKW"
-  - image: "/images/projects/tirailleurs/tirailleurs-dwg-04.png"
-    text: "Detail: star-shaped timber frame for video works, plan and elevation of one arm"
-    credit: "Studio No Frame"
 ---
 
 Exhibition architecture for <em>Tirailleurs: Trials and Tribulations. From Cannon Fodder to Avant-Garde: The Forgotten Soldiers Who Freed Europe</em> at Haus der Kulturen der Welt (HKW), Berlin, curated by Paz Guevara and Bonaventure Soh Bejeng Ndikung. The exhibition reframes the marginalized histories of the Tirailleurs, soldiers recruited from the colonies, and their part in the liberation of Europe from National Socialism and in decolonial liberation movements. It brings together works by more than thirty artists, fourteen of them new commissions, with archival material, research by five art spaces and collectives, and a film programme.

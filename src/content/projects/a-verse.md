@@ -29,7 +29,6 @@ images:
   - "/images/projects/a-verse/a-verse-01.jpg"
   - "/images/projects/a-verse/a-verse-02.jpg"
   - "/images/projects/a-verse/a-verse-dwg-01.png"
-  - "/images/projects/a-verse/a-verse-dwg-03.png"
 captions:
   - image: "/images/projects/a-verse/a-verse-04.jpg"
     text: "The scaffold as a pitched frame over vitrines, with sculptures standing inside"
@@ -69,9 +68,6 @@ captions:
     credit: ""
   - image: "/images/projects/a-verse/a-verse-dwg-01.png"
     text: "Exploded axonometric: gallery, scaffold towers, steel decks and roof trusses"
-    credit: "Studio No Frame"
-  - image: "/images/projects/a-verse/a-verse-dwg-03.png"
-    text: "Detail: scaffold U-frame, plan 1:50 and node 1:5"
     credit: "Studio No Frame"
 ---
 
