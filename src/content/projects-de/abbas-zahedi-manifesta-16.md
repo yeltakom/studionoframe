@@ -28,7 +28,6 @@ images:
   - "/images/projects/abbas-zahedi-manifesta-16/abbas-zahedi-manifesta-16-06.jpg"
   - "/images/projects/abbas-zahedi-manifesta-16/abbas-zahedi-manifesta-16-07.jpg"
   - "/images/projects/abbas-zahedi-manifesta-16/abbas-zahedi-manifesta-16-dwg-01.png"
-  - "/images/projects/abbas-zahedi-manifesta-16/abbas-zahedi-manifesta-16-dwg-02.png"
 captions:
   - image: "/images/projects/abbas-zahedi-manifesta-16/abbas-zahedi-manifesta-16-01.jpg"
     text: "Das Kirchenschiff von oben: Pfeifengruppen und Schläuche im Kreis angeordnet. Ouranophobia 47051, 2026 © Abbas Zahedi"
@@ -65,9 +64,6 @@ captions:
     credit: "Photo © Manifesta 16 Ruhr / Ivan Erofeev"
   - image: "/images/projects/abbas-zahedi-manifesta-16/abbas-zahedi-manifesta-16-dwg-01.png"
     text: "Explosionsaxonometrie: Kirche, Schläuche und Sockel, Orgelpfeifengruppen"
-    credit: "Studio No Frame"
-  - image: "/images/projects/abbas-zahedi-manifesta-16/abbas-zahedi-manifesta-16-dwg-02.png"
-    text: "Detail: Orgelpfeifengruppe in Stahlringschellen, Ansicht und Grundriss"
     credit: "Studio No Frame"
 ---
 
